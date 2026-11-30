@@ -70,3 +70,7 @@ figure{margin:0}
 .pill{display:inline-flex;align-items:center;gap:6px;background:#eef2f5;border-radius:999px;padding:4px 6px 4px 12px;margin:3px;font-size:14px}
 .pill button{border:0;background:#d9e0e6;border-radius:50%;width:22px;height:22px;cursor:pointer;line-height:1}
 @media (max-width:520px){.row{grid-template-columns:1fr}.kv{grid-template-columns:110px 1fr}}
+
+.list .item.click{cursor:pointer}
+.list .item.click:hover{border-color:var(--brand2)}
+.list .item.click:focus-visible{outline:2px solid var(--brand2)}

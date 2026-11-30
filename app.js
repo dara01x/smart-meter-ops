@@ -290,10 +290,14 @@ async function submitForm(e) {
 /* ---------- Supervisor: my records ---------- */
 async function renderMine() {
   const m = $('#main'); m.innerHTML = `<p class="hint">${t('loading')}</p>`;
-  const { data, error } = await sb.from('installations').select('id,task_id,new_serial,area,status,review_note,submitted_at').eq('submitted_by', session.user.id).order('submitted_at', { ascending: false }).limit(100);
+  const { data, error } = await sb.from('installations').select('*').eq('submitted_by', session.user.id).order('submitted_at', { ascending: false }).limit(100);
   if (error) { m.innerHTML = `<div class="msg bad">${t('failed')}</div>`; return; }
-  m.innerHTML = data.length ? `<div class="list">${data.map((r) => `<div class="item"><div class="t"><span>${esc(r.new_serial)}</span><span class="chip ${r.status}">${t(r.status)}</span></div>
+  m.innerHTML = data.length ? `<div class="list">${data.map((r) => `<div class="item click" data-id="${r.id}" role="button" tabindex="0"><div class="t"><span>${esc(r.new_serial)}</span><span class="chip ${r.status}">${t(r.status)}</span></div>
     <div class="s">${esc(r.task_id)} · ${esc(r.area)} · ${fmtDate(r.submitted_at)}</div>${r.review_note ? `<div class="s">${t('reviewNote')}: ${esc(r.review_note)}</div>` : ''}</div>`).join('')}</div>` : `<p class="hint">${t('empty')}</p>`;
+  m.querySelectorAll('.item.click').forEach((el) => {
+    const open = () => openRecord(el.dataset.id, data, false);
+    el.onclick = open; el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
+  });
 }
 
 /* ---------- Office: records ---------- */
@@ -340,8 +344,8 @@ function exportCsv(list) {
   a.download = `installations-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
-async function openRecord(id) {
-  const r = records.find((x) => x.id === id); if (!r) return;
+async function openRecord(id, list = records, canReview = true) {
+  const r = list.find((x) => x.id === id); if (!r) return;
   const paths = [['photo_old', t('pOld')], ['photo_new', t('pNew')], ['photo_final', t('pFinal')]].filter(([k]) => r[k]);
   const { data: urls } = await sb.storage.from(BUCKET).createSignedUrls(paths.map(([k]) => r[k]), 3600);
   const urlOf = (p) => ((urls || []).find((u) => u.path === p) || {}).signedUrl;
@@ -351,8 +355,8 @@ async function openRecord(id) {
    <div class="kv">${kv.filter(([, v]) => v !== null && v !== undefined && v !== '').map(([k, v]) => `<div>${esc(k)}</div><div>${esc(v)}</div>`).join('')}</div>
    <p><a href="https://www.google.com/maps?q=${r.latitude},${r.longitude}" target="_blank" rel="noopener">Google Maps</a></p>
    <div class="photos">${paths.map(([k, l]) => { const u = urlOf(r[k]); return u ? `<figure><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt=""></a><figcaption>${l}</figcaption></figure>` : ''; }).join('')}</div>
-   <label>${t('reason')}</label><textarea id="rn">${esc(r.review_note || '')}</textarea><p class="err" id="re"></p>
-   <div class="tools" style="margin:12px 0 0"><button class="primary" style="flex:1" id="ap">${t('approve')}</button><button class="ghost" style="flex:1" id="rt">${t('returnIt')}</button><button class="ghost" id="cl">${t('close')}</button></div></div>`;
+   ${canReview ? `<label>${t('reason')}</label><textarea id="rn">${esc(r.review_note || '')}</textarea><p class="err" id="re"></p>` : ''}
+   <div class="tools" style="margin:12px 0 0">${canReview ? `<button class="primary" style="flex:1" id="ap">${t('approve')}</button><button class="ghost" style="flex:1" id="rt">${t('returnIt')}</button>` : ''}<button class="${canReview ? 'ghost' : 'primary'}" ${canReview ? '' : 'style="flex:1"'} id="cl">${t('close')}</button></div></div>`;
   document.body.appendChild(el);
   const close = () => el.remove();
   $('#cl', el).onclick = close; el.onclick = (e) => { if (e.target === el) close(); };
@@ -363,7 +367,7 @@ async function openRecord(id) {
     if (error) { $('#re', el).textContent = t('failed'); return; }
     Object.assign(r, { status, review_note: note || null }); close(); drawRecords();
   };
-  $('#ap', el).onclick = () => review('approved'); $('#rt', el).onclick = () => review('returned');
+  if (canReview) { $('#ap', el).onclick = () => review('approved'); $('#rt', el).onclick = () => review('returned'); }
 }
 
 /* ---------- Office: dropdown lists ---------- */
