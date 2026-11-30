@@ -1,0 +1,9 @@
+{
+  "name": "smart-meter-ops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "start": "node build.mjs && npx serve dist -l 8765" },
+  "dependencies": { "@supabase/supabase-js": "^2.45.4" },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}

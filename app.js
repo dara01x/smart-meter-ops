@@ -1,0 +1,360 @@
+import { createClient } from '@supabase/supabase-js';
+
+const SUPABASE_URL = 'https://mzpnehnsscveljagzopr.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_apI1S6mn-ykFMLt6s8cbjg_bfHlizmk';
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+const BUCKET = 'installation-photos';
+
+/* ---------- Words (English / Arabic) ---------- */
+const T = {
+  en: {
+    title: 'Smart Meter Installations', signIn: 'Sign in', email: 'Email', password: 'Password', signOut: 'Sign out',
+    badLogin: 'Wrong email or password.', noProfile: 'This account has no role yet. Ask the administrator.',
+    newInst: 'New installation', myRecords: 'My records', records: 'Records', lists: 'Lists',
+    team: 'Installation team', taskId: 'Task ID', account: 'Customer account number', cname: 'Customer name',
+    area: 'Location / Area', feeder: 'Feeder', transformer: 'Transformer', mtype: 'Meter type',
+    single_phase: 'Single phase', three_phase: 'Three phase', ct: 'CT meter',
+    oldSerial: 'Old meter serial number', oldReading: 'Old meter final reading (kWh)',
+    newSerial: 'New meter serial number', newReading: 'New meter initial reading (kWh)',
+    gps: 'GPS location', getGps: 'Get location', gpsWait: 'Getting location...', gpsOk: 'Accuracy',
+    photos: 'Photos', pOld: 'Old meter photo', pNew: 'New meter photo', pFinal: 'Final installation photo',
+    takePhoto: 'Take photo', retake: 'Change', notes: 'Notes or problems', submit: 'Submit installation',
+    sending: 'Sending...', sent: 'Saved. Thank you.', select: 'Choose...', optional: 'optional',
+    required: 'Please fill in', needGps: 'Please get the GPS location.', needPhoto: 'Please add the photo',
+    dupSerial: 'This new meter serial number is already registered.', failed: 'Could not send. Check the internet and try again.',
+    status: 'Status', pending: 'Pending', approved: 'Approved', returned: 'Returned',
+    empty: 'Nothing here yet.', search: 'Search...', all: 'All', exportCsv: 'Export to Excel',
+    approve: 'Approve', returnIt: 'Return', reason: 'Reason / note', close: 'Close', when: 'Date',
+    by: 'Submitted by', reviewNote: 'Review note', addValue: 'Add', feeders: 'Feeders', transformers: 'Transformers', teams: 'Teams',
+    newValue: 'New value', lang: 'عربي', loading: 'Loading...', ofLabel: 'of', needReason: 'Please write the reason for returning.',
+    lat: 'Latitude', lng: 'Longitude'
+  },
+  ar: {
+    title: 'تركيب العدادات الذكية', signIn: 'تسجيل الدخول', email: 'البريد الإلكتروني', password: 'كلمة المرور', signOut: 'خروج',
+    badLogin: 'البريد أو كلمة المرور غير صحيحة.', noProfile: 'هذا الحساب بلا صلاحية بعد. راجع المسؤول.',
+    newInst: 'تركيب جديد', myRecords: 'سجلاتي', records: 'السجلات', lists: 'القوائم',
+    team: 'فريق التركيب', taskId: 'رقم المهمة', account: 'رقم حساب المشترك', cname: 'اسم المشترك',
+    area: 'الموقع / المنطقة', feeder: 'المغذي', transformer: 'المحولة', mtype: 'نوع العداد',
+    single_phase: 'أحادي الطور', three_phase: 'ثلاثي الطور', ct: 'عداد CT',
+    oldSerial: 'الرقم التسلسلي للعداد القديم', oldReading: 'آخر قراءة للعداد القديم (ك.و.س)',
+    newSerial: 'الرقم التسلسلي للعداد الجديد', newReading: 'القراءة الأولى للعداد الجديد (ك.و.س)',
+    gps: 'موقع GPS', getGps: 'تحديد الموقع', gpsWait: 'جارٍ تحديد الموقع...', gpsOk: 'الدقة',
+    photos: 'الصور', pOld: 'صورة العداد القديم', pNew: 'صورة العداد الجديد', pFinal: 'صورة التركيب النهائي',
+    takePhoto: 'التقاط صورة', retake: 'تغيير', notes: 'ملاحظات أو مشاكل', submit: 'إرسال التركيب',
+    sending: 'جارٍ الإرسال...', sent: 'تم الحفظ. شكراً.', select: 'اختر...', optional: 'اختياري',
+    required: 'يرجى ملء', needGps: 'يرجى تحديد موقع GPS.', needPhoto: 'يرجى إضافة',
+    dupSerial: 'الرقم التسلسلي للعداد الجديد مسجل مسبقاً.', failed: 'تعذر الإرسال. تحقق من الإنترنت وحاول مرة أخرى.',
+    status: 'الحالة', pending: 'قيد المراجعة', approved: 'مقبول', returned: 'معاد',
+    empty: 'لا يوجد شيء بعد.', search: 'بحث...', all: 'الكل', exportCsv: 'تصدير إلى Excel',
+    approve: 'قبول', returnIt: 'إرجاع', reason: 'السبب / ملاحظة', close: 'إغلاق', when: 'التاريخ',
+    by: 'أرسله', reviewNote: 'ملاحظة المراجعة', addValue: 'إضافة', feeders: 'المغذيات', transformers: 'المحولات', teams: 'الفرق',
+    newValue: 'قيمة جديدة', lang: 'English', loading: 'جارٍ التحميل...', ofLabel: 'من', needReason: 'يرجى كتابة سبب الإرجاع.',
+    lat: 'خط العرض', lng: 'خط الطول'
+  }
+};
+let lang = localStorage.getItem('lang') || 'ar';
+const t = (k) => (T[lang] && T[lang][k]) || T.en[k] || k;
+
+/* ---------- Helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const digits = (s) => String(s ?? '').replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim();
+const num = (s) => { const v = digits(s).replace(',', '.'); return v === '' ? null : Number(v); };
+let toastTimer;
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3200); }
+function fmtDate(s) { try { return new Date(s).toLocaleString(lang === 'ar' ? 'ar-IQ-u-nu-latn' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' }); } catch { return s; } }
+function applyLang() { document.documentElement.lang = lang; document.body.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('title'); }
+
+/* ---------- State ---------- */
+let session = null, profile = null, tab = 'new', options = { team: [], feeder: [], transformer: [] };
+let gps = null, photos = { old: null, new: null, final: null }, formMsg = null, sending = false;
+let records = [], filter = { q: '', status: '' };
+
+/* ---------- Boot ---------- */
+const app = $('#app');
+sb.auth.onAuthStateChange((_e, s) => { session = s; });
+(async function boot() {
+  applyLang();
+  const { data } = await sb.auth.getSession();
+  session = data.session;
+  if (session) await afterLogin(); else renderLogin();
+})();
+
+async function afterLogin() {
+  const { data, error } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+  profile = data;
+  if (error || !profile) { renderLogin(t('noProfile')); await sb.auth.signOut(); return; }
+  await loadOptions();
+  tab = profile.role === 'office' ? 'records' : 'new';
+  renderShell();
+}
+
+async function loadOptions() {
+  const { data } = await sb.from('lookup_options').select('id,kind,value').order('value');
+  options = { team: [], feeder: [], transformer: [] };
+  (data || []).forEach((o) => options[o.kind].push(o));
+}
+
+/* ---------- Login ---------- */
+function renderLogin(err) {
+  applyLang();
+  app.innerHTML = `<div class="login"><h1>${t('title')}</h1><p class="hint">&nbsp;</p>
+  <form id="lf" class="card">
+    <label>${t('email')}<input id="em" type="email" autocomplete="username" required></label>
+    <label>${t('password')}<input id="pw" type="password" autocomplete="current-password" required></label>
+    ${err ? `<p class="err">${esc(err)}</p>` : ''}
+    <div style="height:14px"></div>
+    <button class="primary" id="lb">${t('signIn')}</button>
+  </form>
+  <p style="text-align:center"><button class="ghost small" id="lg">${t('lang')}</button></p></div>`;
+  $('#lg').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); renderLogin(); };
+  $('#lf').onsubmit = async (e) => {
+    e.preventDefault(); $('#lb').disabled = true;
+    const { data, error } = await sb.auth.signInWithPassword({ email: $('#em').value.trim(), password: $('#pw').value });
+    if (error) { renderLogin(t('badLogin')); return; }
+    session = data.session; await afterLogin();
+  };
+}
+
+/* ---------- Shell ---------- */
+function renderShell() {
+  applyLang();
+  const office = profile.role !== 'supervisor';
+  const tabs = [];
+  if (profile.role !== 'office') tabs.push(['new', t('newInst')], ['mine', t('myRecords')]);
+  if (office) tabs.push(['records', t('records')], ['lists', t('lists')]);
+  app.innerHTML = `<div class="top"><h1>${t('title')}</h1><button id="lg">${t('lang')}</button><button id="so">${t('signOut')}</button></div>
+  <div class="tabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+  <main id="main"></main>`;
+  $('#lg').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); renderShell(); };
+  $('#so').onclick = async () => { await sb.auth.signOut(); profile = null; renderLogin(); };
+  app.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => { tab = b.dataset.t; formMsg = null; renderShell(); }));
+  if (tab === 'new') renderForm(); else if (tab === 'mine') renderMine(); else if (tab === 'records') renderRecords(); else renderLists();
+}
+
+/* ---------- New installation form ---------- */
+function field(id, label, extra = '', req = true, type = 'text', mode = '') {
+  return `<label for="${id}">${label}${req ? ' <span class="req">*</span>' : ` <span class="hint">(${t('optional')})</span>`}</label><input id="${id}" type="${type}" ${mode ? `inputmode="${mode}"` : ''} autocomplete="off" ${extra}>`;
+}
+function photoBox(key, label, req) {
+  const p = photos[key];
+  return `<div class="photo"><div>${p ? `<img src="${p.url}" alt="">` : `<div class="ph">${t('photos')}</div>`}</div>
+    <div style="flex:1"><div style="font-weight:600;font-size:14px">${label}${req ? ' <span class="req" style="color:var(--bad)">*</span>' : ''}</div>
+    <label class="ghost small" style="display:inline-block;margin:6px 0 0;font-weight:500;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 12px">${p ? t('retake') : t('takePhoto')}
+    <input type="file" accept="image/*" capture="environment" data-ph="${key}"></label></div></div>`;
+}
+function datalist(id, kind) { return `<datalist id="${id}">${options[kind].map((o) => `<option value="${esc(o.value)}">`).join('')}</datalist>`; }
+
+function renderForm() {
+  const m = $('#main');
+  const teamOpts = options.team.map((o) => `<option ${profile.team === o.value ? 'selected' : ''}>${esc(o.value)}</option>`).join('');
+  m.innerHTML = `${formMsg ? `<div class="msg ${formMsg.ok ? 'ok' : 'bad'}">${esc(formMsg.text)}</div>` : ''}
+  <form id="f" novalidate>
+   <div class="card">
+    <label for="team">${t('team')} <span class="req">*</span></label>
+    <select id="team"><option value="">${t('select')}</option>${teamOpts}</select>
+    ${field('task_id', t('taskId'))}
+    ${field('account', t('account'), '', true, 'text', 'numeric')}
+    ${field('cname', t('cname'), '', false)}
+    ${field('area', t('area'))}
+    <div class="row"><div>${field('feeder', t('feeder'), 'list="dl-feeder"')}</div><div>${field('transformer', t('transformer'), 'list="dl-transformer"')}</div></div>
+    ${datalist('dl-feeder', 'feeder')}${datalist('dl-transformer', 'transformer')}
+    <label>${t('mtype')} <span class="req">*</span></label>
+    <div class="opts">${['single_phase', 'three_phase', 'ct'].map((v) => `<label><input type="radio" name="mtype" value="${v}">${t(v)}</label>`).join('')}</div>
+   </div>
+   <div class="card">
+    <div class="row"><div>${field('old_serial', t('oldSerial'), '', false)}</div><div>${field('old_reading', t('oldReading'), '', false, 'text', 'decimal')}</div></div>
+    <div class="row"><div>${field('new_serial', t('newSerial'))}</div><div>${field('new_reading', t('newReading'), '', true, 'text', 'decimal')}</div></div>
+   </div>
+   <div class="card">
+    <h2>${t('gps')} <span class="req" style="color:var(--bad)">*</span></h2>
+    <div class="gps"><button type="button" class="ghost" id="gpsb">${t('getGps')}</button><div class="val" id="gpsv"></div></div>
+   </div>
+   <div class="card">
+    <h2>${t('photos')}</h2>
+    ${photoBox('old', t('pOld'), false)}${photoBox('new', t('pNew'), true)}${photoBox('final', t('pFinal'), true)}
+   </div>
+   <div class="card"><label for="notes" style="margin-top:0">${t('notes')}</label><textarea id="notes"></textarea></div>
+   <p class="err" id="ferr"></p>
+   <button class="primary" id="sub">${t('submit')}</button>
+  </form>`;
+  paintGps();
+  $('#gpsb').onclick = getGps;
+  m.querySelectorAll('input[type=file]').forEach((inp) => (inp.onchange = onPhoto));
+  $('#f').onsubmit = submitForm;
+}
+
+function paintGps() {
+  const v = $('#gpsv'); if (!v) return;
+  v.textContent = gps ? `${gps.lat.toFixed(6)}, ${gps.lng.toFixed(6)}  (${t('gpsOk')} ±${Math.round(gps.acc)} m)` : '';
+}
+function getGps() {
+  const v = $('#gpsv'); v.textContent = t('gpsWait');
+  if (!navigator.geolocation) { v.textContent = t('needGps'); return; }
+  navigator.geolocation.getCurrentPosition(
+    (p) => { gps = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }; paintGps(); },
+    () => { v.textContent = t('needGps'); },
+    { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+  );
+}
+
+async function shrink(file, max = 1280, q = 0.72) {
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('image'))), 'image/jpeg', q));
+}
+async function onPhoto(e) {
+  const key = e.target.dataset.ph; const file = e.target.files[0]; if (!file) return;
+  try {
+    const blob = await shrink(file);
+    if (photos[key]) URL.revokeObjectURL(photos[key].url);
+    photos[key] = { blob, url: URL.createObjectURL(blob) };
+    const keep = readDraft(); renderForm(); writeDraft(keep);
+  } catch { toast(t('failed')); }
+}
+const DRAFT_IDS = ['team', 'task_id', 'account', 'cname', 'area', 'feeder', 'transformer', 'old_serial', 'old_reading', 'new_serial', 'new_reading', 'notes'];
+function readDraft() { const d = {}; DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el) d[i] = el.value; }); const r = document.querySelector('input[name=mtype]:checked'); d.mtype = r ? r.value : ''; return d; }
+function writeDraft(d) { DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el && d[i] !== undefined) el.value = d[i]; }); if (d.mtype) { const r = document.querySelector(`input[name=mtype][value=${d.mtype}]`); if (r) r.checked = true; } }
+
+async function submitForm(e) {
+  e.preventDefault(); if (sending) return;
+  const err = $('#ferr'); err.textContent = '';
+  const v = readDraft();
+  const need = [['team', t('team')], ['task_id', t('taskId')], ['account', t('account')], ['area', t('area')], ['feeder', t('feeder')], ['transformer', t('transformer')], ['new_serial', t('newSerial')], ['new_reading', t('newReading')]];
+  for (const [k, l] of need) if (!String(v[k] || '').trim()) { err.textContent = `${t('required')}: ${l}`; $('#' + k).focus(); return; }
+  if (!v.mtype) { err.textContent = `${t('required')}: ${t('mtype')}`; return; }
+  const newReading = num(v.new_reading), oldReading = num(v.old_reading);
+  if (newReading === null || Number.isNaN(newReading) || Number.isNaN(oldReading)) { err.textContent = `${t('required')}: ${t('newReading')}`; return; }
+  if (!gps) { err.textContent = t('needGps'); return; }
+  if (!photos.new) { err.textContent = `${t('needPhoto')}: ${t('pNew')}`; return; }
+  if (!photos.final) { err.textContent = `${t('needPhoto')}: ${t('pFinal')}`; return; }
+  if (digits(v.old_serial) && !photos.old) { err.textContent = `${t('needPhoto')}: ${t('pOld')}`; return; }
+
+  sending = true; $('#sub').disabled = true; $('#sub').textContent = t('sending');
+  const uid = session.user.id, cid = crypto.randomUUID();
+  try {
+    const paths = {};
+    for (const k of ['old', 'new', 'final']) {
+      if (!photos[k]) continue;
+      const path = `${uid}/${cid}/${k}.jpg`;
+      const { error } = await sb.storage.from(BUCKET).upload(path, photos[k].blob, { contentType: 'image/jpeg', upsert: true });
+      if (error) throw error;
+      paths[k] = path;
+    }
+    const row = {
+      client_id: cid, task_id: digits(v.task_id), team: v.team, customer_account: digits(v.account), customer_name: v.cname.trim() || null,
+      area: v.area.trim(), feeder: v.feeder.trim(), transformer: v.transformer.trim(), meter_type: v.mtype,
+      old_serial: digits(v.old_serial) || null, old_reading: oldReading, new_serial: digits(v.new_serial), new_reading: newReading,
+      latitude: gps.lat, longitude: gps.lng, gps_accuracy_m: Math.round(gps.acc),
+      photo_old: paths.old || null, photo_new: paths.new, photo_final: paths.final, notes: v.notes.trim() || null
+    };
+    const { error } = await sb.from('installations').insert(row);
+    if (error) throw error;
+    photos = { old: null, new: null, final: null }; gps = null;
+    formMsg = { ok: true, text: t('sent') };
+    sending = false; renderForm(); window.scrollTo(0, 0);
+  } catch (x) {
+    sending = false; $('#sub').disabled = false; $('#sub').textContent = t('submit');
+    err.textContent = x && x.code === '23505' ? t('dupSerial') : t('failed');
+  }
+}
+
+/* ---------- Supervisor: my records ---------- */
+async function renderMine() {
+  const m = $('#main'); m.innerHTML = `<p class="hint">${t('loading')}</p>`;
+  const { data, error } = await sb.from('installations').select('id,task_id,new_serial,area,status,review_note,submitted_at').eq('submitted_by', session.user.id).order('submitted_at', { ascending: false }).limit(100);
+  if (error) { m.innerHTML = `<div class="msg bad">${t('failed')}</div>`; return; }
+  m.innerHTML = data.length ? `<div class="list">${data.map((r) => `<div class="item"><div class="t"><span>${esc(r.new_serial)}</span><span class="chip ${r.status}">${t(r.status)}</span></div>
+    <div class="s">${esc(r.task_id)} · ${esc(r.area)} · ${fmtDate(r.submitted_at)}</div>${r.review_note ? `<div class="s">${t('reviewNote')}: ${esc(r.review_note)}</div>` : ''}</div>`).join('')}</div>` : `<p class="hint">${t('empty')}</p>`;
+}
+
+/* ---------- Office: records ---------- */
+async function renderRecords() {
+  const m = $('#main'); m.className = 'wide'; m.innerHTML = `<p class="hint">${t('loading')}</p>`;
+  const { data, error } = await sb.from('installations').select('*').order('submitted_at', { ascending: false }).limit(2000);
+  if (error) { m.innerHTML = `<div class="msg bad">${t('failed')}</div>`; return; }
+  records = data;
+  const names = await profileNames(records.map((r) => r.submitted_by));
+  records.forEach((r) => (r._by = names[r.submitted_by] || ''));
+  drawRecords();
+}
+async function profileNames(ids) {
+  const u = [...new Set(ids)]; if (!u.length) return {};
+  const { data } = await sb.from('profiles').select('id,full_name').in('id', u);
+  const o = {}; (data || []).forEach((p) => (o[p.id] = p.full_name)); return o;
+}
+function filtered() {
+  const q = filter.q.toLowerCase();
+  return records.filter((r) => (!filter.status || r.status === filter.status) &&
+    (!q || [r.task_id, r.customer_account, r.customer_name, r.new_serial, r.old_serial, r.area, r.feeder, r.transformer, r.team, r._by].some((x) => String(x || '').toLowerCase().includes(q))));
+}
+function drawRecords() {
+  const m = $('#main'); const list = filtered();
+  const keepFocus = document.activeElement && document.activeElement.id === 'q';
+  m.innerHTML = `<div class="tools"><input id="q" type="search" placeholder="${t('search')}" value="${esc(filter.q)}">
+   <select id="st"><option value="">${t('all')}</option>${['pending', 'approved', 'returned'].map((s) => `<option value="${s}" ${filter.status === s ? 'selected' : ''}>${t(s)}</option>`).join('')}</select>
+   <button class="ghost" id="ex">${t('exportCsv')}</button></div>
+   <p class="hint">${list.length} ${t('ofLabel')} ${records.length}</p>
+   <div class="scroll"><table class="tbl"><thead><tr><th>${t('when')}</th><th>${t('team')}</th><th>${t('taskId')}</th><th>${t('account')}</th><th>${t('newSerial')}</th><th>${t('area')}</th><th>${t('feeder')}</th><th>${t('transformer')}</th><th>${t('by')}</th><th>${t('status')}</th></tr></thead>
+   <tbody>${list.map((r) => `<tr class="click" data-id="${r.id}"><td>${fmtDate(r.submitted_at)}</td><td>${esc(r.team)}</td><td>${esc(r.task_id)}</td><td>${esc(r.customer_account)}</td><td>${esc(r.new_serial)}</td><td>${esc(r.area)}</td><td>${esc(r.feeder)}</td><td>${esc(r.transformer)}</td><td>${esc(r._by)}</td><td><span class="chip ${r.status}">${t(r.status)}</span></td></tr>`).join('')}</tbody></table></div>
+   ${list.length ? '' : `<p class="hint">${t('empty')}</p>`}`;
+  $('#q').oninput = (e) => { filter.q = e.target.value; drawRecords(); };
+  if (keepFocus) { const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  $('#st').onchange = (e) => { filter.status = e.target.value; drawRecords(); };
+  $('#ex').onclick = () => exportCsv(list);
+  m.querySelectorAll('tr.click').forEach((tr) => (tr.onclick = () => openRecord(tr.dataset.id)));
+}
+function exportCsv(list) {
+  const cols = [['submitted_at', 'Date'], ['team', 'Team'], ['task_id', 'Task ID'], ['customer_account', 'Account'], ['customer_name', 'Customer'], ['area', 'Area'], ['feeder', 'Feeder'], ['transformer', 'Transformer'], ['meter_type', 'Meter type'], ['old_serial', 'Old serial'], ['old_reading', 'Old reading'], ['new_serial', 'New serial'], ['new_reading', 'New reading'], ['latitude', 'Latitude'], ['longitude', 'Longitude'], ['gps_accuracy_m', 'GPS accuracy m'], ['_by', 'Submitted by'], ['status', 'Status'], ['review_note', 'Review note'], ['notes', 'Notes']];
+  const cell = (v) => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+  const csv = '﻿' + [cols.map((c) => cell(c[1])).join(',')].concat(list.map((r) => cols.map((c) => cell(c[0] === 'submitted_at' ? new Date(r.submitted_at).toISOString() : r[c[0]])).join(','))).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `installations-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+async function openRecord(id) {
+  const r = records.find((x) => x.id === id); if (!r) return;
+  const paths = [['photo_old', t('pOld')], ['photo_new', t('pNew')], ['photo_final', t('pFinal')]].filter(([k]) => r[k]);
+  const { data: urls } = await sb.storage.from(BUCKET).createSignedUrls(paths.map(([k]) => r[k]), 3600);
+  const urlOf = (p) => ((urls || []).find((u) => u.path === p) || {}).signedUrl;
+  const kv = [[t('when'), fmtDate(r.submitted_at)], [t('by'), r._by], [t('team'), r.team], [t('taskId'), r.task_id], [t('account'), r.customer_account], [t('cname'), r.customer_name], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer], [t('mtype'), t(r.meter_type)], [t('oldSerial'), r.old_serial], [t('oldReading'), r.old_reading], [t('newSerial'), r.new_serial], [t('newReading'), r.new_reading], [t('gps'), `${r.latitude}, ${r.longitude} (±${r.gps_accuracy_m ?? '?'} m)`], [t('notes'), r.notes], [t('reviewNote'), r.review_note]];
+  const el = document.createElement('div'); el.className = 'modal';
+  el.innerHTML = `<div class="box"><h3>${esc(r.new_serial)} <span class="chip ${r.status}">${t(r.status)}</span></h3>
+   <div class="kv">${kv.filter(([, v]) => v !== null && v !== undefined && v !== '').map(([k, v]) => `<div>${esc(k)}</div><div>${esc(v)}</div>`).join('')}</div>
+   <p><a href="https://www.google.com/maps?q=${r.latitude},${r.longitude}" target="_blank" rel="noopener">Google Maps</a></p>
+   <div class="photos">${paths.map(([k, l]) => { const u = urlOf(r[k]); return u ? `<figure><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt=""></a><figcaption>${l}</figcaption></figure>` : ''; }).join('')}</div>
+   <label>${t('reason')}</label><textarea id="rn">${esc(r.review_note || '')}</textarea><p class="err" id="re"></p>
+   <div class="tools" style="margin:12px 0 0"><button class="primary" style="flex:1" id="ap">${t('approve')}</button><button class="ghost" style="flex:1" id="rt">${t('returnIt')}</button><button class="ghost" id="cl">${t('close')}</button></div></div>`;
+  document.body.appendChild(el);
+  const close = () => el.remove();
+  $('#cl', el).onclick = close; el.onclick = (e) => { if (e.target === el) close(); };
+  const review = async (status) => {
+    const note = $('#rn', el).value.trim();
+    if (status === 'returned' && !note) { $('#re', el).textContent = t('needReason'); return; }
+    const { error } = await sb.from('installations').update({ status, review_note: note || null, reviewed_by: session.user.id, reviewed_at: new Date().toISOString() }).eq('id', r.id);
+    if (error) { $('#re', el).textContent = t('failed'); return; }
+    Object.assign(r, { status, review_note: note || null }); close(); drawRecords();
+  };
+  $('#ap', el).onclick = () => review('approved'); $('#rt', el).onclick = () => review('returned');
+}
+
+/* ---------- Office: dropdown lists ---------- */
+function renderLists() {
+  const m = $('#main'); m.className = 'wide';
+  const box = (kind, title) => `<div class="card"><h2>${title}</h2><div>${options[kind].map((o) => `<span class="pill">${esc(o.value)}<button data-del="${o.id}" aria-label="x">×</button></span>`).join('') || `<p class="hint">${t('empty')}</p>`}</div>
+    <div class="tools" style="margin:12px 0 0"><input data-new="${kind}" placeholder="${t('newValue')}"><button class="ghost" data-add="${kind}">${t('addValue')}</button></div></div>`;
+  m.innerHTML = `<div class="lists">${box('team', t('teams'))}${box('feeder', t('feeders'))}${box('transformer', t('transformers'))}</div>`;
+  m.querySelectorAll('[data-add]').forEach((b) => (b.onclick = async () => {
+    const kind = b.dataset.add; const inp = m.querySelector(`[data-new=${kind}]`); const value = inp.value.trim(); if (!value) return;
+    const { error } = await sb.from('lookup_options').insert({ kind, value });
+    if (error) { toast(error.code === '23505' ? 'Already in the list.' : t('failed')); return; }
+    await loadOptions(); renderLists();
+  }));
+  m.querySelectorAll('[data-del]').forEach((b) => (b.onclick = async () => {
+    const { error } = await sb.from('lookup_options').delete().eq('id', Number(b.dataset.del));
+    if (error) { toast(t('failed')); return; }
+    await loadOptions(); renderLists();
+  }));
+}
