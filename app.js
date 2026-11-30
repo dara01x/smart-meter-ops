@@ -27,7 +27,10 @@ const T = {
     approve: 'Approve', returnIt: 'Return', reason: 'Reason / note', close: 'Close', when: 'Date',
     by: 'Submitted by', reviewNote: 'Review note', addValue: 'Add', feeders: 'Feeders', transformers: 'Transformers', teams: 'Teams',
     newValue: 'New value', lang: 'عربي', loading: 'Loading...', ofLabel: 'of', needReason: 'Please write the reason for returning.',
-    lat: 'Latitude', lng: 'Longitude'
+    lat: 'Latitude', lng: 'Longitude',
+    createAccount: 'Create account', haveAccount: 'I already have an account', noAccount: 'New here? Create an account', fullName: 'Full name', teamCode: 'Team code',
+    signUp: 'Create account', wrongCode: 'Wrong team code, or details already used. Check and try again.', emailUsed: 'This email already has an account. Sign in instead.',
+    checkEmail: 'Account created. Check your email to confirm it, then sign in.', passShort: 'The password must have at least 8 characters.', fillAll: 'Please fill in every box.'
   },
   ar: {
     title: 'تركيب العدادات الذكية', signIn: 'تسجيل الدخول', email: 'البريد الإلكتروني', password: 'كلمة المرور', signOut: 'خروج',
@@ -49,7 +52,10 @@ const T = {
     approve: 'قبول', returnIt: 'إرجاع', reason: 'السبب / ملاحظة', close: 'إغلاق', when: 'التاريخ',
     by: 'أرسله', reviewNote: 'ملاحظة المراجعة', addValue: 'إضافة', feeders: 'المغذيات', transformers: 'المحولات', teams: 'الفرق',
     newValue: 'قيمة جديدة', lang: 'English', loading: 'جارٍ التحميل...', ofLabel: 'من', needReason: 'يرجى كتابة سبب الإرجاع.',
-    lat: 'خط العرض', lng: 'خط الطول'
+    lat: 'خط العرض', lng: 'خط الطول',
+    createAccount: 'إنشاء حساب', haveAccount: 'لدي حساب بالفعل', noAccount: 'جديد هنا؟ أنشئ حساباً', fullName: 'الاسم الكامل', teamCode: 'رمز الفريق',
+    signUp: 'إنشاء حساب', wrongCode: 'رمز الفريق خاطئ أو البيانات مستخدمة. تحقق وحاول مرة أخرى.', emailUsed: 'هذا البريد لديه حساب بالفعل. سجّل الدخول.',
+    checkEmail: 'تم إنشاء الحساب. تحقق من بريدك لتأكيده ثم سجّل الدخول.', passShort: 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.', fillAll: 'يرجى ملء جميع الحقول.'
   }
 };
 let lang = localStorage.getItem('lang') || 'ar';
@@ -95,24 +101,44 @@ async function loadOptions() {
   (data || []).forEach((o) => options[o.kind].push(o));
 }
 
-/* ---------- Login ---------- */
-function renderLogin(err) {
+/* ---------- Login and sign-up ---------- */
+async function renderLogin(err, mode = 'in', keep = {}) {
   applyLang();
+  let teams = [];
+  if (mode === 'up') {
+    const { data } = await sb.from('lookup_options').select('value').eq('kind', 'team').order('value');
+    teams = data || [];
+  }
+  const up = mode === 'up';
   app.innerHTML = `<div class="login"><h1>${t('title')}</h1><p class="hint">&nbsp;</p>
   <form id="lf" class="card">
-    <label>${t('email')}<input id="em" type="email" autocomplete="username" required></label>
-    <label>${t('password')}<input id="pw" type="password" autocomplete="current-password" required></label>
+    ${up ? `<label>${t('fullName')}<input id="fn" autocomplete="name" required value="${esc(keep.fn || '')}"></label>` : ''}
+    <label>${t('email')}<input id="em" type="email" autocomplete="username" required value="${esc(keep.em || '')}"></label>
+    <label>${t('password')}<input id="pw" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" required></label>
+    ${up ? `<label>${t('team')}<select id="tm" required><option value="">${t('select')}</option>${teams.map((o) => `<option ${keep.tm === o.value ? 'selected' : ''}>${esc(o.value)}</option>`).join('')}</select></label>
+    <label>${t('teamCode')}<input id="tc" autocomplete="off" autocapitalize="none" required value="${esc(keep.tc || '')}"></label>` : ''}
     ${err ? `<p class="err">${esc(err)}</p>` : ''}
     <div style="height:14px"></div>
-    <button class="primary" id="lb">${t('signIn')}</button>
+    <button class="primary" id="lb">${up ? t('signUp') : t('signIn')}</button>
   </form>
-  <p style="text-align:center"><button class="ghost small" id="lg">${t('lang')}</button></p></div>`;
-  $('#lg').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); renderLogin(); };
+  <p style="text-align:center"><button class="ghost small" id="sw">${up ? t('haveAccount') : t('noAccount')}</button> <button class="ghost small" id="lg">${t('lang')}</button></p></div>`;
+  const vals = () => ({ fn: $('#fn') ? $('#fn').value : '', em: $('#em').value, tm: $('#tm') ? $('#tm').value : '', tc: $('#tc') ? $('#tc').value : '' });
+  $('#lg').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); renderLogin(undefined, mode, vals()); };
+  $('#sw').onclick = () => renderLogin(undefined, up ? 'in' : 'up', { em: $('#em').value });
   $('#lf').onsubmit = async (e) => {
     e.preventDefault(); $('#lb').disabled = true;
-    const { data, error } = await sb.auth.signInWithPassword({ email: $('#em').value.trim(), password: $('#pw').value });
-    if (error) { renderLogin(t('badLogin')); return; }
-    session = data.session; await afterLogin();
+    const v = vals(); const pw = $('#pw').value;
+    if (!up) {
+      const { data, error } = await sb.auth.signInWithPassword({ email: v.em.trim(), password: pw });
+      if (error) { renderLogin(t('badLogin'), 'in', v); return; }
+      session = data.session; await afterLogin(); return;
+    }
+    if (!v.fn.trim() || !v.em.trim() || !v.tm || !v.tc.trim()) { renderLogin(t('fillAll'), 'up', v); return; }
+    if (pw.length < 8) { renderLogin(t('passShort'), 'up', v); return; }
+    const { data, error } = await sb.auth.signUp({ email: v.em.trim(), password: pw, options: { data: { full_name: v.fn.trim(), team: v.tm, team_code: v.tc.trim() } } });
+    if (error) { renderLogin(/already|registered/i.test(error.message) ? t('emailUsed') : t('wrongCode'), 'up', v); return; }
+    if (data.session) { session = data.session; await afterLogin(); }
+    else renderLogin(t('checkEmail'), 'in', { em: v.em });
   };
 }
 
