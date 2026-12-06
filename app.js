@@ -92,7 +92,7 @@ async function afterLogin() {
   profile = data;
   if (error || !profile) { renderLogin(t('noProfile')); await sb.auth.signOut(); return; }
   await loadOptions();
-  tab = profile.role === 'office' ? 'records' : 'new';
+  tab = ['office', 'viewer'].includes(profile.role) ? 'records' : 'new';
   renderShell();
 }
 
@@ -148,8 +148,10 @@ function renderShell() {
   applyLang();
   const office = profile.role !== 'supervisor';
   const tabs = [];
-  if (profile.role !== 'office') tabs.push(['new', t('newInst')], ['mine', t('myRecords')]);
-  if (office) tabs.push(['records', t('records')], ['lists', t('lists')]);
+  const viewer = profile.role === 'viewer';
+  if (!['office', 'viewer'].includes(profile.role)) tabs.push(['new', t('newInst')], ['mine', t('myRecords')]);
+  if (office) tabs.push(['records', t('records')]);
+  if (office && !viewer) tabs.push(['lists', t('lists')]);
   app.innerHTML = `<div class="top"><h1>${t('title')}</h1><button id="lg">${t('lang')}</button><button id="so">${t('signOut')}</button></div>
   <div class="tabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
   <main id="main"></main>`;
@@ -337,7 +339,7 @@ function drawRecords() {
   if (keepFocus) { const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   $('#st').onchange = (e) => { filter.status = e.target.value; drawRecords(); };
   $('#ex').onclick = () => exportCsv(list);
-  m.querySelectorAll('tr.click').forEach((tr) => (tr.onclick = () => openRecord(tr.dataset.id)));
+  m.querySelectorAll('tr.click').forEach((tr) => (tr.onclick = () => openRecord(tr.dataset.id, records, profile.role !== 'viewer')));
 }
 function exportCsv(list) {
   const cols = [['submitted_at', 'Date'], ['team', 'Team'], ['task_id', 'Installation No.'], ['customer_account', 'Account'], ['customer_name', 'Customer'], ['area', 'Area'], ['feeder', 'Feeder'], ['transformer', 'Transformer'], ['meter_type', 'Meter type'], ['old_serial', 'Old serial'], ['old_reading', 'Old reading'], ['new_serial', 'New serial'], ['new_reading', 'New reading'], ['latitude', 'Latitude'], ['longitude', 'Longitude'], ['gps_accuracy_m', 'GPS accuracy m'], ['_by', 'Submitted by'], ['status', 'Status'], ['review_note', 'Review note'], ['notes', 'Notes']];
