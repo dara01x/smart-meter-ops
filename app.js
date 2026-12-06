@@ -11,15 +11,15 @@ const T = {
     title: 'Smart Meter Installations', signIn: 'Sign in', email: 'Email', password: 'Password', signOut: 'Sign out',
     badLogin: 'Wrong email or password.', noProfile: 'This account has no role yet. Ask the administrator.',
     newInst: 'New installation', myRecords: 'My records', records: 'Records', lists: 'Lists',
-    team: 'Installation team', taskId: 'Task ID', account: 'Customer account number', cname: 'Customer name',
+    team: 'Installation team', taskId: 'Installation No.', account: 'Customer account number', cname: 'Customer name',
     area: 'Location / Area', feeder: 'Feeder', transformer: 'Transformer', mtype: 'Meter type',
     single_phase: 'Single phase', three_phase: 'Three phase', ct: 'CT meter',
     oldSerial: 'Old meter serial number', oldReading: 'Old meter final reading (kWh)',
     newSerial: 'New meter serial number', newReading: 'New meter initial reading (kWh)',
     gps: 'GPS location', getGps: 'Get location', gpsWait: 'Getting location...', gpsOk: 'Accuracy',
-    photos: 'Photos', pOld: 'Old meter photo', pNew: 'New meter photo', pFinal: 'Final installation photo',
+    photos: 'Photos', pOld: 'Old meter photo', pNew: 'New meter photo', pFinal: 'Final installation photo', pSealBottom: 'Bottom seal photo', pSealTop: 'Top seal photo', pCoupon: 'Coupon photo',
     takePhoto: 'Take photo', retake: 'Change', notes: 'Notes or problems', submit: 'Submit installation',
-    sending: 'Sending...', sent: 'Saved. Thank you.', select: 'Choose...', optional: 'optional',
+    sending: 'Sending...', sent: 'Saved. Thank you.', sentNo: 'Saved as {no}. Thank you.', select: 'Choose...', optional: 'optional',
     required: 'Please fill in', needGps: 'Please get the GPS location.', needPhoto: 'Please add the photo',
     dupSerial: 'This new meter serial number is already registered.', failed: 'Could not send. Check the internet and try again.',
     status: 'Status', pending: 'Pending', approved: 'Approved', returned: 'Returned',
@@ -36,15 +36,15 @@ const T = {
     title: 'تركيب العدادات الذكية', signIn: 'تسجيل الدخول', email: 'البريد الإلكتروني', password: 'كلمة المرور', signOut: 'خروج',
     badLogin: 'البريد أو كلمة المرور غير صحيحة.', noProfile: 'هذا الحساب بلا صلاحية بعد. راجع المسؤول.',
     newInst: 'تركيب جديد', myRecords: 'سجلاتي', records: 'السجلات', lists: 'القوائم',
-    team: 'فريق التركيب', taskId: 'رقم المهمة', account: 'رقم حساب المشترك', cname: 'اسم المشترك',
+    team: 'فريق التركيب', taskId: 'رقم التركيب', account: 'رقم حساب المشترك', cname: 'اسم المشترك',
     area: 'الموقع / المنطقة', feeder: 'المغذي', transformer: 'المحولة', mtype: 'نوع العداد',
     single_phase: 'أحادي الطور', three_phase: 'ثلاثي الطور', ct: 'عداد CT',
     oldSerial: 'الرقم التسلسلي للعداد القديم', oldReading: 'آخر قراءة للعداد القديم (ك.و.س)',
     newSerial: 'الرقم التسلسلي للعداد الجديد', newReading: 'القراءة الأولى للعداد الجديد (ك.و.س)',
     gps: 'موقع GPS', getGps: 'تحديد الموقع', gpsWait: 'جارٍ تحديد الموقع...', gpsOk: 'الدقة',
-    photos: 'الصور', pOld: 'صورة العداد القديم', pNew: 'صورة العداد الجديد', pFinal: 'صورة التركيب النهائي',
+    photos: 'الصور', pOld: 'صورة العداد القديم', pNew: 'صورة العداد الجديد', pFinal: 'صورة التركيب النهائي', pSealBottom: 'صورة رقم الختم السفلي', pSealTop: 'صورة رقم الختم العلوي', pCoupon: 'صورة رقم القسيمة',
     takePhoto: 'التقاط صورة', retake: 'تغيير', notes: 'ملاحظات أو مشاكل', submit: 'إرسال التركيب',
-    sending: 'جارٍ الإرسال...', sent: 'تم الحفظ. شكراً.', select: 'اختر...', optional: 'اختياري',
+    sending: 'جارٍ الإرسال...', sent: 'تم الحفظ. شكراً.', sentNo: 'تم الحفظ برقم {no}. شكراً.', select: 'اختر...', optional: 'اختياري',
     required: 'يرجى ملء', needGps: 'يرجى تحديد موقع GPS.', needPhoto: 'يرجى إضافة',
     dupSerial: 'الرقم التسلسلي للعداد الجديد مسجل مسبقاً.', failed: 'تعذر الإرسال. تحقق من الإنترنت وحاول مرة أخرى.',
     status: 'الحالة', pending: 'قيد المراجعة', approved: 'مقبول', returned: 'معاد',
@@ -73,7 +73,8 @@ function applyLang() { document.documentElement.lang = lang; document.body.dir =
 
 /* ---------- State ---------- */
 let session = null, profile = null, tab = 'new', options = { team: [], feeder: [], transformer: [] };
-let gps = null, photos = { old: null, new: null, final: null }, formMsg = null, sending = false;
+const NO_PHOTOS = { old: null, new: null, final: null, seal_bottom: null, seal_top: null, coupon: null };
+let gps = null, photos = { ...NO_PHOTOS }, formMsg = null, sending = false;
 let records = [], filter = { q: '', status: '' };
 
 /* ---------- Boot ---------- */
@@ -179,7 +180,6 @@ function renderForm() {
    <div class="card">
     <label for="team">${t('team')} <span class="req">*</span></label>
     <select id="team"><option value="">${t('select')}</option>${teamOpts}</select>
-    ${field('task_id', t('taskId'))}
     ${field('account', t('account'), '', true, 'text', 'numeric')}
     ${field('cname', t('cname'), '', false)}
     ${field('area', t('area'))}
@@ -199,6 +199,7 @@ function renderForm() {
    <div class="card">
     <h2>${t('photos')}</h2>
     ${photoBox('old', t('pOld'), false)}${photoBox('new', t('pNew'), true)}${photoBox('final', t('pFinal'), true)}
+    ${photoBox('seal_bottom', t('pSealBottom'), false)}${photoBox('seal_top', t('pSealTop'), false)}${photoBox('coupon', t('pCoupon'), false)}
    </div>
    <div class="card"><label for="notes" style="margin-top:0">${t('notes')}</label><textarea id="notes"></textarea></div>
    <p class="err" id="ferr"></p>
@@ -240,7 +241,7 @@ async function onPhoto(e) {
     const keep = readDraft(); renderForm(); writeDraft(keep);
   } catch { toast(t('failed')); }
 }
-const DRAFT_IDS = ['team', 'task_id', 'account', 'cname', 'area', 'feeder', 'transformer', 'old_serial', 'old_reading', 'new_serial', 'new_reading', 'notes'];
+const DRAFT_IDS = ['team', 'account', 'cname', 'area', 'feeder', 'transformer', 'old_serial', 'old_reading', 'new_serial', 'new_reading', 'notes'];
 function readDraft() { const d = {}; DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el) d[i] = el.value; }); const r = document.querySelector('input[name=mtype]:checked'); d.mtype = r ? r.value : ''; return d; }
 function writeDraft(d) { DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el && d[i] !== undefined) el.value = d[i]; }); if (d.mtype) { const r = document.querySelector(`input[name=mtype][value=${d.mtype}]`); if (r) r.checked = true; } }
 
@@ -248,7 +249,7 @@ async function submitForm(e) {
   e.preventDefault(); if (sending) return;
   const err = $('#ferr'); err.textContent = '';
   const v = readDraft();
-  const need = [['team', t('team')], ['task_id', t('taskId')], ['account', t('account')], ['area', t('area')], ['feeder', t('feeder')], ['transformer', t('transformer')], ['new_serial', t('newSerial')], ['new_reading', t('newReading')]];
+  const need = [['team', t('team')], ['account', t('account')], ['area', t('area')], ['feeder', t('feeder')], ['transformer', t('transformer')], ['new_serial', t('newSerial')], ['new_reading', t('newReading')]];
   for (const [k, l] of need) if (!String(v[k] || '').trim()) { err.textContent = `${t('required')}: ${l}`; $('#' + k).focus(); return; }
   if (!v.mtype) { err.textContent = `${t('required')}: ${t('mtype')}`; return; }
   const newReading = num(v.new_reading), oldReading = num(v.old_reading);
@@ -262,7 +263,7 @@ async function submitForm(e) {
   const uid = session.user.id, cid = crypto.randomUUID();
   try {
     const paths = {};
-    for (const k of ['old', 'new', 'final']) {
+    for (const k of Object.keys(NO_PHOTOS)) {
       if (!photos[k]) continue;
       const path = `${uid}/${cid}/${k}.jpg`;
       const { error } = await sb.storage.from(BUCKET).upload(path, photos[k].blob, { contentType: 'image/jpeg', upsert: true });
@@ -270,16 +271,17 @@ async function submitForm(e) {
       paths[k] = path;
     }
     const row = {
-      client_id: cid, task_id: digits(v.task_id), team: v.team, customer_account: digits(v.account), customer_name: v.cname.trim() || null,
+      client_id: cid, team: v.team, customer_account: digits(v.account), customer_name: v.cname.trim() || null,
       area: v.area.trim(), feeder: v.feeder.trim(), transformer: v.transformer.trim(), meter_type: v.mtype,
       old_serial: digits(v.old_serial) || null, old_reading: oldReading, new_serial: digits(v.new_serial), new_reading: newReading,
       latitude: gps.lat, longitude: gps.lng, gps_accuracy_m: Math.round(gps.acc),
-      photo_old: paths.old || null, photo_new: paths.new, photo_final: paths.final, notes: v.notes.trim() || null
+      photo_old: paths.old || null, photo_new: paths.new, photo_final: paths.final,
+      photo_seal_bottom: paths.seal_bottom || null, photo_seal_top: paths.seal_top || null, photo_coupon: paths.coupon || null, notes: v.notes.trim() || null
     };
-    const { error } = await sb.from('installations').insert(row);
+    const { data: saved, error } = await sb.from('installations').insert(row).select('task_id').single();
     if (error) throw error;
-    photos = { old: null, new: null, final: null }; gps = null;
-    formMsg = { ok: true, text: t('sent') };
+    photos = { ...NO_PHOTOS }; gps = null;
+    formMsg = { ok: true, text: saved && saved.task_id ? t('sentNo').replace('{no}', saved.task_id) : t('sent') };
     sending = false; renderForm(); window.scrollTo(0, 0);
   } catch (x) {
     sending = false; $('#sub').disabled = false; $('#sub').textContent = t('submit');
@@ -337,7 +339,7 @@ function drawRecords() {
   m.querySelectorAll('tr.click').forEach((tr) => (tr.onclick = () => openRecord(tr.dataset.id)));
 }
 function exportCsv(list) {
-  const cols = [['submitted_at', 'Date'], ['team', 'Team'], ['task_id', 'Task ID'], ['customer_account', 'Account'], ['customer_name', 'Customer'], ['area', 'Area'], ['feeder', 'Feeder'], ['transformer', 'Transformer'], ['meter_type', 'Meter type'], ['old_serial', 'Old serial'], ['old_reading', 'Old reading'], ['new_serial', 'New serial'], ['new_reading', 'New reading'], ['latitude', 'Latitude'], ['longitude', 'Longitude'], ['gps_accuracy_m', 'GPS accuracy m'], ['_by', 'Submitted by'], ['status', 'Status'], ['review_note', 'Review note'], ['notes', 'Notes']];
+  const cols = [['submitted_at', 'Date'], ['team', 'Team'], ['task_id', 'Installation No.'], ['customer_account', 'Account'], ['customer_name', 'Customer'], ['area', 'Area'], ['feeder', 'Feeder'], ['transformer', 'Transformer'], ['meter_type', 'Meter type'], ['old_serial', 'Old serial'], ['old_reading', 'Old reading'], ['new_serial', 'New serial'], ['new_reading', 'New reading'], ['latitude', 'Latitude'], ['longitude', 'Longitude'], ['gps_accuracy_m', 'GPS accuracy m'], ['_by', 'Submitted by'], ['status', 'Status'], ['review_note', 'Review note'], ['notes', 'Notes']];
   const cell = (v) => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
   const csv = '﻿' + [cols.map((c) => cell(c[1])).join(',')].concat(list.map((r) => cols.map((c) => cell(c[0] === 'submitted_at' ? new Date(r.submitted_at).toISOString() : r[c[0]])).join(','))).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -346,7 +348,7 @@ function exportCsv(list) {
 
 async function openRecord(id, list = records, canReview = true) {
   const r = list.find((x) => x.id === id); if (!r) return;
-  const paths = [['photo_old', t('pOld')], ['photo_new', t('pNew')], ['photo_final', t('pFinal')]].filter(([k]) => r[k]);
+  const paths = [['photo_old', t('pOld')], ['photo_new', t('pNew')], ['photo_final', t('pFinal')], ['photo_seal_bottom', t('pSealBottom')], ['photo_seal_top', t('pSealTop')], ['photo_coupon', t('pCoupon')]].filter(([k]) => r[k]);
   const { data: urls } = await sb.storage.from(BUCKET).createSignedUrls(paths.map(([k]) => r[k]), 3600);
   const urlOf = (p) => ((urls || []).find((u) => u.path === p) || {}).signedUrl;
   const kv = [[t('when'), fmtDate(r.submitted_at)], [t('by'), r._by], [t('team'), r.team], [t('taskId'), r.task_id], [t('account'), r.customer_account], [t('cname'), r.customer_name], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer], [t('mtype'), t(r.meter_type)], [t('oldSerial'), r.old_serial], [t('oldReading'), r.old_reading], [t('newSerial'), r.new_serial], [t('newReading'), r.new_reading], [t('gps'), `${r.latitude}, ${r.longitude} (±${r.gps_accuracy_m ?? '?'} m)`], [t('notes'), r.notes], [t('reviewNote'), r.review_note]];
