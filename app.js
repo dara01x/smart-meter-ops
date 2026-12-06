@@ -199,7 +199,7 @@ function renderForm() {
    <div class="card">
     <h2>${t('photos')}</h2>
     ${photoBox('old', t('pOld'), false)}${photoBox('new', t('pNew'), true)}${photoBox('final', t('pFinal'), true)}
-    ${photoBox('seal_bottom', t('pSealBottom'), false)}${photoBox('seal_top', t('pSealTop'), false)}${photoBox('coupon', t('pCoupon'), false)}
+    ${photoBox('seal_bottom', t('pSealBottom'), true)}${photoBox('seal_top', t('pSealTop'), true)}${photoBox('coupon', t('pCoupon'), true)}
    </div>
    <div class="card"><label for="notes" style="margin-top:0">${t('notes')}</label><textarea id="notes"></textarea></div>
    <p class="err" id="ferr"></p>
@@ -257,6 +257,7 @@ async function submitForm(e) {
   if (!gps) { err.textContent = t('needGps'); return; }
   if (!photos.new) { err.textContent = `${t('needPhoto')}: ${t('pNew')}`; return; }
   if (!photos.final) { err.textContent = `${t('needPhoto')}: ${t('pFinal')}`; return; }
+  for (const [k, l] of [['seal_bottom', 'pSealBottom'], ['seal_top', 'pSealTop'], ['coupon', 'pCoupon']]) if (!photos[k]) { err.textContent = `${t('needPhoto')}: ${t(l)}`; return; }
   if (digits(v.old_serial) && !photos.old) { err.textContent = `${t('needPhoto')}: ${t('pOld')}`; return; }
 
   sending = true; $('#sub').disabled = true; $('#sub').textContent = t('sending');
