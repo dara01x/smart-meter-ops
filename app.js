@@ -190,7 +190,7 @@ function renderForm() {
    </div>
    <div class="card">
     <div class="row"><div>${field('old_serial', t('oldSerial'), '', false)}</div><div>${field('old_reading', t('oldReading'), '', false, 'text', 'decimal')}</div></div>
-    <div class="row"><div>${field('new_serial', t('newSerial'))}</div><div>${field('new_reading', t('newReading'), '', true, 'text', 'decimal')}</div></div>
+    ${field('new_serial', t('newSerial'))}
    </div>
    <div class="card">
     <h2>${t('gps')} <span class="req" style="color:var(--bad)">*</span></h2>
@@ -241,7 +241,7 @@ async function onPhoto(e) {
     const keep = readDraft(); renderForm(); writeDraft(keep);
   } catch { toast(t('failed')); }
 }
-const DRAFT_IDS = ['team', 'account', 'cname', 'area', 'feeder', 'transformer', 'old_serial', 'old_reading', 'new_serial', 'new_reading', 'notes'];
+const DRAFT_IDS = ['team', 'account', 'cname', 'area', 'feeder', 'transformer', 'old_serial', 'old_reading', 'new_serial', 'notes'];
 function readDraft() { const d = {}; DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el) d[i] = el.value; }); const r = document.querySelector('input[name=mtype]:checked'); d.mtype = r ? r.value : ''; return d; }
 function writeDraft(d) { DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el && d[i] !== undefined) el.value = d[i]; }); if (d.mtype) { const r = document.querySelector(`input[name=mtype][value=${d.mtype}]`); if (r) r.checked = true; } }
 
@@ -249,11 +249,11 @@ async function submitForm(e) {
   e.preventDefault(); if (sending) return;
   const err = $('#ferr'); err.textContent = '';
   const v = readDraft();
-  const need = [['team', t('team')], ['account', t('account')], ['area', t('area')], ['feeder', t('feeder')], ['transformer', t('transformer')], ['new_serial', t('newSerial')], ['new_reading', t('newReading')]];
+  const need = [['team', t('team')], ['account', t('account')], ['area', t('area')], ['feeder', t('feeder')], ['transformer', t('transformer')], ['new_serial', t('newSerial')]];
   for (const [k, l] of need) if (!String(v[k] || '').trim()) { err.textContent = `${t('required')}: ${l}`; $('#' + k).focus(); return; }
   if (!v.mtype) { err.textContent = `${t('required')}: ${t('mtype')}`; return; }
-  const newReading = num(v.new_reading), oldReading = num(v.old_reading);
-  if (newReading === null || Number.isNaN(newReading) || Number.isNaN(oldReading)) { err.textContent = `${t('required')}: ${t('newReading')}`; return; }
+  const oldReading = num(v.old_reading);
+  if (Number.isNaN(oldReading)) { err.textContent = `${t('required')}: ${t('oldReading')}`; return; }
   if (!gps) { err.textContent = t('needGps'); return; }
   if (!photos.new) { err.textContent = `${t('needPhoto')}: ${t('pNew')}`; return; }
   if (!photos.final) { err.textContent = `${t('needPhoto')}: ${t('pFinal')}`; return; }
@@ -273,7 +273,7 @@ async function submitForm(e) {
     const row = {
       client_id: cid, team: v.team, customer_account: digits(v.account), customer_name: v.cname.trim() || null,
       area: v.area.trim(), feeder: v.feeder.trim(), transformer: v.transformer.trim(), meter_type: v.mtype,
-      old_serial: digits(v.old_serial) || null, old_reading: oldReading, new_serial: digits(v.new_serial), new_reading: newReading,
+      old_serial: digits(v.old_serial) || null, old_reading: oldReading, new_serial: digits(v.new_serial), 
       latitude: gps.lat, longitude: gps.lng, gps_accuracy_m: Math.round(gps.acc),
       photo_old: paths.old || null, photo_new: paths.new, photo_final: paths.final,
       photo_seal_bottom: paths.seal_bottom || null, photo_seal_top: paths.seal_top || null, photo_coupon: paths.coupon || null, notes: v.notes.trim() || null
