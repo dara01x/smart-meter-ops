@@ -8,6 +8,10 @@ const BUCKET = 'installation-photos';
 /* ---------- Words (English / Arabic) ---------- */
 const T = {
   en: {
+    company: 'Nawafith Alemaar', welcome: 'Welcome', signInHint: 'Sign in with your account.', signUpHint: 'Use the team code your supervisor gave you.',
+    s1: 'Customer and place', s2: 'The meter', tapPhoto: 'Tap to take', gpsFound: 'Location found', gpsHint: 'Stand at the meter, then tap.',
+    left: 'Left', ready: 'Ready to send', f1: '1 field', f2: '2 fields', fFew: 'fields', fMany: 'fields', ph1: '1 photo', ph2: '2 photos', phFew: 'photos', phMany: 'photos', gpsWord: 'GPS',
+    allTeams: 'All teams', pickRecord: 'Choose a record to see its details.', details: 'Details', openMap: 'Open map',
     title: 'Smart Meter Installations', signIn: 'Sign in', email: 'Email', password: 'Password', signOut: 'Sign out',
     badLogin: 'Wrong email or password.', noProfile: 'This account has no role yet. Ask the administrator.',
     newInst: 'New installation', myRecords: 'My records', records: 'Records', lists: 'Lists',
@@ -33,6 +37,10 @@ const T = {
     checkEmail: 'Account created. Check your email to confirm it, then sign in.', passShort: 'The password must have at least 8 characters.', fillAll: 'Please fill in every box.'
   },
   ar: {
+    company: 'نوافذ الإعمار', welcome: 'مرحباً بك', signInHint: 'سجّل الدخول بحسابك.', signUpHint: 'استخدم رمز الفريق الذي أعطاك إياه المشرف.',
+    s1: 'المشترك والموقع', s2: 'العداد', tapPhoto: 'اضغط للتصوير', gpsFound: 'تم تحديد الموقع', gpsHint: 'قف عند العداد ثم اضغط.',
+    left: 'بقي', ready: 'جاهز للإرسال', f1: 'حقل واحد', f2: 'حقلان', fFew: 'حقول', fMany: 'حقلاً', ph1: 'صورة واحدة', ph2: 'صورتان', phFew: 'صور', phMany: 'صورة', gpsWord: 'الموقع',
+    allTeams: 'كل الفرق', pickRecord: 'اختر سجلاً لترى تفاصيله.', details: 'التفاصيل', openMap: 'فتح الخريطة',
     title: 'تركيب العدادات الذكية', signIn: 'تسجيل الدخول', email: 'البريد الإلكتروني', password: 'كلمة المرور', signOut: 'خروج',
     badLogin: 'البريد أو كلمة المرور غير صحيحة.', noProfile: 'هذا الحساب بلا صلاحية بعد. راجع المسؤول.',
     newInst: 'تركيب جديد', myRecords: 'سجلاتي', records: 'السجلات', lists: 'القوائم',
@@ -68,14 +76,14 @@ const digits = (s) => String(s ?? '').replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦
 const num = (s) => { const v = digits(s).replace(',', '.'); return v === '' ? null : Number(v); };
 let toastTimer;
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3200); }
-function fmtDate(s) { try { return new Date(s).toLocaleString(lang === 'ar' ? 'ar-IQ-u-nu-latn' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' }); } catch { return s; } }
+function fmtDate(s) { try { return new Date(s).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Baghdad' }).replace(',', ''); } catch { return s; } }
 function applyLang() { document.documentElement.lang = lang; document.body.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('title'); }
 
 /* ---------- State ---------- */
 let session = null, profile = null, tab = 'new', options = { team: [], feeder: [], transformer: [] };
 const NO_PHOTOS = { old: null, new: null, final: null, seal_bottom: null, seal_top: null, coupon: null };
 let gps = null, photos = { ...NO_PHOTOS }, formMsg = null, sending = false;
-let records = [], filter = { q: '', status: '' };
+let records = [], filter = { q: '', status: '', team: '' };
 
 /* ---------- Boot ---------- */
 const app = $('#app');
@@ -102,6 +110,18 @@ async function loadOptions() {
   (data || []).forEach((o) => options[o.kind].push(o));
 }
 
+/* ---------- Icons ---------- */
+const ICONS = {
+  plus: '<path d="M12 5v14M5 12h14"/>', list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>', meter: '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 8h8M8 12h5"/><circle cx="15" cy="16" r="1.5"/>',
+  pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  note: '<path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/>', send: '<path d="M4 12l16-8-6 16-3-7z"/>', check: '<path d="M5 12l5 5 9-10"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', undo: '<path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 0 10h-2"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
+  dl: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'
+};
+const ic = (k) => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+const plural = (n, one, two, few, many) => (lang !== 'ar' ? `${n} ${n === 1 ? one : many}` : n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`);
+
 /* ---------- Login and sign-up ---------- */
 async function renderLogin(err, mode = 'in', keep = {}) {
   applyLang();
@@ -111,18 +131,18 @@ async function renderLogin(err, mode = 'in', keep = {}) {
     teams = data || [];
   }
   const up = mode === 'up';
-  app.innerHTML = `<div class="login"><h1>${t('title')}</h1><p class="hint">&nbsp;</p>
-  <form id="lf" class="card">
-    ${up ? `<label>${t('fullName')}<input id="fn" autocomplete="name" required value="${esc(keep.fn || '')}"></label>` : ''}
-    <label>${t('email')}<input id="em" type="email" autocomplete="username" required value="${esc(keep.em || '')}"></label>
-    <label>${t('password')}<input id="pw" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" required></label>
-    ${up ? `<label>${t('team')}<select id="tm" required><option value="">${t('select')}</option>${teams.map((o) => `<option ${keep.tm === o.value ? 'selected' : ''}>${esc(o.value)}</option>`).join('')}</select></label>
-    <label>${t('teamCode')}<input id="tc" autocomplete="off" autocapitalize="none" required value="${esc(keep.tc || '')}"></label>` : ''}
-    ${err ? `<p class="err">${esc(err)}</p>` : ''}
-    <div style="height:14px"></div>
-    <button class="primary" id="lb">${up ? t('signUp') : t('signIn')}</button>
-  </form>
-  <p style="text-align:center"><button class="ghost small" id="sw">${up ? t('haveAccount') : t('noAccount')}</button> <button class="ghost small" id="lg">${t('lang')}</button></p></div>`;
+  app.innerHTML = `<div class="signin"><div class="top"><span class="lg"><img src="logo.svg" alt=""></span><b>${t('title')}</b><small>${t('company')}</small></div>
+  <div class="sheet"><form id="lf" novalidate>
+    <h2>${up ? t('createAccount') : t('welcome')}</h2><p class="hint" style="margin:0 0 6px">${up ? t('signUpHint') : t('signInHint')}</p>
+    ${up ? `<label for="fn">${t('fullName')}</label><input id="fn" autocomplete="name" required value="${esc(keep.fn || '')}">` : ''}
+    <label for="em">${t('email')}</label><input id="em" type="email" autocomplete="username" required value="${esc(keep.em || '')}">
+    <label for="pw">${t('password')}</label><input id="pw" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" required>
+    ${up ? `<label for="tm">${t('team')}</label><select id="tm" required><option value="">${t('select')}</option>${teams.map((o) => `<option ${keep.tm === o.value ? 'selected' : ''}>${esc(o.value)}</option>`).join('')}</select>
+    <label for="tc">${t('teamCode')}</label><input id="tc" autocomplete="off" autocapitalize="none" required value="${esc(keep.tc || '')}">` : ''}
+    ${err ? `<div class="msg bad" style="margin:14px 0 0">${ic('alert')}<span>${esc(err)}</span></div>` : ''}
+    <button class="primary full" id="lb" style="margin-top:18px">${up ? t('signUp') : t('signIn')}</button>
+    <div class="links"><button type="button" class="ghost small" id="sw">${up ? t('haveAccount') : t('noAccount')}</button><button type="button" class="ghost small" id="lg">${t('lang')}</button></div>
+  </form></div></div>`;
   const vals = () => ({ fn: $('#fn') ? $('#fn').value : '', em: $('#em').value, tm: $('#tm') ? $('#tm').value : '', tc: $('#tc') ? $('#tc').value : '' });
   $('#lg').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); renderLogin(undefined, mode, vals()); };
   $('#sw').onclick = () => renderLogin(undefined, up ? 'in' : 'up', { em: $('#em').value });
@@ -147,14 +167,17 @@ async function renderLogin(err, mode = 'in', keep = {}) {
 function renderShell() {
   applyLang();
   const office = profile.role !== 'supervisor';
-  const tabs = [];
   const viewer = profile.role === 'viewer';
-  if (!['office', 'viewer'].includes(profile.role)) tabs.push(['new', t('newInst')], ['mine', t('myRecords')]);
-  if (office) tabs.push(['records', t('records')]);
-  if (office && !viewer) tabs.push(['lists', t('lists')]);
-  app.innerHTML = `<div class="top"><h1>${t('title')}</h1><button id="lg">${t('lang')}</button><button id="so">${t('signOut')}</button></div>
-  <div class="tabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+  const tabs = [];
+  if (!['office', 'viewer'].includes(profile.role)) tabs.push(['new', t('newInst'), 'plus'], ['mine', t('myRecords'), 'list']);
+  if (office) tabs.push(['records', t('records'), 'list']);
+  if (office && !viewer) tabs.push(['lists', t('lists'), 'gear']);
+  const initial = esc((profile.full_name || '?').trim().charAt(0));
+  app.innerHTML = `<header class="hd"><div class="in"><div class="r"><span class="lg"><img src="logo.svg" alt=""></span><span class="nm"><b>${t('title')}</b><small>${esc(profile.full_name || '')}</small></span>
+    <button class="hchip" id="lg">${t('lang')}</button><button class="hchip" id="so" title="${esc(profile.full_name || '')}">${t('signOut')}</button></div>
+    ${tabs.length > 1 ? `<nav class="tabs">${tabs.map(([k, l, i]) => `<button data-t="${k}" class="${tab === k ? 'on' : ''}">${ic(i)}${l}</button>`).join('')}</nav>` : ''}</div></header>
   <main id="main"></main>`;
+  void initial;
   $('#lg').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); renderShell(); };
   $('#so').onclick = async () => { await sb.auth.signOut(); profile = null; renderLogin(); };
   app.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => { tab = b.dataset.t; formMsg = null; renderShell(); }));
@@ -163,23 +186,23 @@ function renderShell() {
 
 /* ---------- New installation form ---------- */
 function field(id, label, extra = '', req = true, type = 'text', mode = '') {
-  return `<label for="${id}">${label}${req ? ' <span class="req">*</span>' : ` <span class="hint">(${t('optional')})</span>`}</label><input id="${id}" type="${type}" ${mode ? `inputmode="${mode}"` : ''} autocomplete="off" ${extra}>`;
+  return `<label for="${id}">${label}${req ? ' <span class="req">*</span>' : ` <span class="op">(${t('optional')})</span>`}</label><input id="${id}" type="${type}" ${mode ? `inputmode="${mode}"` : ''} autocomplete="off" ${extra}>`;
 }
-function photoBox(key, label, req) {
+function photoTile(key, label, req) {
   const p = photos[key];
-  return `<div class="photo"><div>${p ? `<img src="${p.url}" alt="">` : `<div class="ph">${t('photos')}</div>`}</div>
-    <div style="flex:1"><div style="font-weight:600;font-size:14px">${label}${req ? ' <span class="req" style="color:var(--bad)">*</span>' : ''}</div>
-    <label class="ghost small" style="display:inline-block;margin:6px 0 0;font-weight:500;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 12px">${p ? t('retake') : t('takePhoto')}
-    <input type="file" accept="image/*" capture="environment" data-ph="${key}"></label></div></div>`;
+  return `<label class="tile ${p ? 'done' : ''}">${p ? `<img src="${p.url}" alt="">` : ic('cam')}<b>${label}${req ? ' <span class="req">*</span>' : ''}</b>${p ? '' : `<span>${t('tapPhoto')}</span>`}
+    <input type="file" accept="image/*" capture="environment" data-ph="${key}"></label>`;
 }
 function datalist(id, kind) { return `<datalist id="${id}">${options[kind].map((o) => `<option value="${esc(o.value)}">`).join('')}</datalist>`; }
+const sec = (n, c, i, title, extra = '') => `<div class="sh"><span class="ti ${c}">${ic(i)}</span><b>${n}. ${title}</b>${extra}</div>`;
+const PHOTO_LIST = [['old', 'pOld', false], ['new', 'pNew', true], ['final', 'pFinal', true], ['seal_bottom', 'pSealBottom', true], ['seal_top', 'pSealTop', true], ['coupon', 'pCoupon', true]];
 
 function renderForm() {
-  const m = $('#main');
+  const m = $('#main'); m.className = '';
   const teamOpts = options.team.map((o) => `<option ${profile.team === o.value ? 'selected' : ''}>${esc(o.value)}</option>`).join('');
-  m.innerHTML = `${formMsg ? `<div class="msg ${formMsg.ok ? 'ok' : 'bad'}">${esc(formMsg.text)}</div>` : ''}
+  m.innerHTML = `${formMsg ? `<div class="msg ${formMsg.ok ? 'ok' : 'bad'}">${ic(formMsg.ok ? 'check' : 'alert')}<span>${esc(formMsg.text)}</span></div>` : ''}
   <form id="f" novalidate>
-   <div class="card">
+   <div class="card">${sec(1, 'c1', 'user', t('s1'))}
     <label for="team">${t('team')} <span class="req">*</span></label>
     <select id="team"><option value="">${t('select')}</option>${teamOpts}</select>
     ${field('account', t('account'), '', true, 'text', 'numeric')}
@@ -187,42 +210,61 @@ function renderForm() {
     ${field('area', t('area'))}
     <div class="row"><div>${field('feeder', t('feeder'), 'list="dl-feeder"')}</div><div>${field('transformer', t('transformer'), 'list="dl-transformer"')}</div></div>
     ${datalist('dl-feeder', 'feeder')}${datalist('dl-transformer', 'transformer')}
+   </div>
+   <div class="card">${sec(2, 'c2', 'meter', t('s2'))}
     <label>${t('mtype')} <span class="req">*</span></label>
     <div class="opts">${['single_phase', 'three_phase', 'ct'].map((v) => `<label><input type="radio" name="mtype" value="${v}">${t(v)}</label>`).join('')}</div>
-   </div>
-   <div class="card">
     <div class="row"><div>${field('old_serial', t('oldSerial'), '', false)}</div><div>${field('old_reading', t('oldReading'), '', false, 'text', 'decimal')}</div></div>
     ${field('new_serial', t('newSerial'))}
    </div>
-   <div class="card">
-    <h2>${t('gps')} <span class="req" style="color:var(--bad)">*</span></h2>
-    <div class="gps"><button type="button" class="ghost" id="gpsb">${t('getGps')}</button><div class="val" id="gpsv"></div></div>
+   <div class="card">${sec(3, 'c3', 'pin', t('gps'))}<button type="button" class="gpsb" id="gpsb"></button></div>
+   <div class="card">${sec(4, 'c4', 'cam', t('photos'), '<span class="cnt" id="pcount" dir="ltr"></span>')}
+    <div class="pg">${PHOTO_LIST.map(([k, l, r]) => photoTile(k, t(l), r)).join('')}</div>
    </div>
-   <div class="card">
-    <h2>${t('photos')}</h2>
-    ${photoBox('old', t('pOld'), false)}${photoBox('new', t('pNew'), true)}${photoBox('final', t('pFinal'), true)}
-    ${photoBox('seal_bottom', t('pSealBottom'), true)}${photoBox('seal_top', t('pSealTop'), true)}${photoBox('coupon', t('pCoupon'), true)}
-   </div>
-   <div class="card"><label for="notes" style="margin-top:0">${t('notes')}</label><textarea id="notes"></textarea></div>
-   <p class="err" id="ferr"></p>
-   <button class="primary" id="sub">${t('submit')}</button>
-  </form>`;
+   <div class="card">${sec(5, 'c5', 'note', t('notes'))}<textarea id="notes" aria-label="${t('notes')}"></textarea></div>
+   <p class="err" id="ferr" role="alert"></p>
+  </form>
+  <div class="sendbar"><div class="in"><span class="pr"><b id="left"></b><span class="bar"><i id="barf"></i></span></span>
+   <button class="primary gold" id="sub" form="f" type="submit">${ic('send')}${t('submit')}</button></div></div>`;
   paintGps();
   $('#gpsb').onclick = getGps;
   m.querySelectorAll('input[type=file]').forEach((inp) => (inp.onchange = onPhoto));
   $('#f').onsubmit = submitForm;
+  $('#f').addEventListener('input', paintLeft); $('#f').addEventListener('change', paintLeft);
+  paintLeft();
+}
+
+/** What is still missing before the form can be sent, said in the bar at the bottom. */
+function paintLeft() {
+  const left = $('#left'); if (!left) return;
+  const v = readDraft();
+  const fields = ['team', 'account', 'area', 'feeder', 'transformer', 'new_serial'].filter((k) => !String(v[k] || '').trim()).length + (v.mtype ? 0 : 1);
+  const need = PHOTO_LIST.filter(([k, , r]) => r || (k === 'old' && digits(v.old_serial))).map(([k]) => k);
+  const ph = need.filter((k) => !photos[k]).length;
+  const total = 7 + need.length + 1, done = total - fields - ph - (gps ? 0 : 1);
+  const parts = [];
+  if (fields) parts.push(plural(fields, t('f1'), t('f2'), t('fFew'), t('fMany')));
+  if (ph) parts.push(plural(ph, t('ph1'), t('ph2'), t('phFew'), t('phMany')));
+  if (!gps) parts.push(t('gpsWord'));
+  left.className = parts.length ? '' : 'ok';
+  left.textContent = parts.length ? `${t('left')}: ${parts.join(' · ')}` : t('ready');
+  $('#barf').style.width = `${Math.round((done / total) * 100)}%`;
+  const pc = $('#pcount'); if (pc) pc.textContent = `${need.length - ph} / ${need.length}`;
 }
 
 function paintGps() {
-  const v = $('#gpsv'); if (!v) return;
-  v.textContent = gps ? `${gps.lat.toFixed(6)}, ${gps.lng.toFixed(6)}  (${t('gpsOk')} ±${Math.round(gps.acc)} m)` : '';
+  const b = $('#gpsb'); if (!b) return;
+  if (gps) { b.className = 'gpsb ok'; b.innerHTML = `${ic('check')}<span><b>${t('gpsFound')}</b><span dir="ltr">${gps.lat.toFixed(6)}, ${gps.lng.toFixed(6)} · ±${Math.round(gps.acc)} m</span></span>`; }
+  else { b.className = 'gpsb'; b.innerHTML = `${ic('pin')}<span><b>${t('getGps')}</b><span>${t('gpsHint')}</span></span>`; }
+  paintLeft();
 }
 function getGps() {
-  const v = $('#gpsv'); v.textContent = t('gpsWait');
-  if (!navigator.geolocation) { v.textContent = t('needGps'); return; }
+  const b = $('#gpsb');
+  if (!navigator.geolocation) { toast(t('needGps')); return; }
+  b.className = 'gpsb wait'; b.innerHTML = `${ic('clock')}<span><b>${t('gpsWait')}</b></span>`;
   navigator.geolocation.getCurrentPosition(
     (p) => { gps = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }; paintGps(); },
-    () => { v.textContent = t('needGps'); },
+    () => { paintGps(); toast(t('needGps')); },
     { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
   );
 }
@@ -247,22 +289,23 @@ const DRAFT_IDS = ['team', 'account', 'cname', 'area', 'feeder', 'transformer', 
 function readDraft() { const d = {}; DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el) d[i] = el.value; }); const r = document.querySelector('input[name=mtype]:checked'); d.mtype = r ? r.value : ''; return d; }
 function writeDraft(d) { DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el && d[i] !== undefined) el.value = d[i]; }); if (d.mtype) { const r = document.querySelector(`input[name=mtype][value=${d.mtype}]`); if (r) r.checked = true; } }
 
+function showErr(msg) { const e = $('#ferr'); e.textContent = msg; e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
 async function submitForm(e) {
   e.preventDefault(); if (sending) return;
   const err = $('#ferr'); err.textContent = '';
   const v = readDraft();
   const need = [['team', t('team')], ['account', t('account')], ['area', t('area')], ['feeder', t('feeder')], ['transformer', t('transformer')], ['new_serial', t('newSerial')]];
-  for (const [k, l] of need) if (!String(v[k] || '').trim()) { err.textContent = `${t('required')}: ${l}`; $('#' + k).focus(); return; }
-  if (!v.mtype) { err.textContent = `${t('required')}: ${t('mtype')}`; return; }
+  for (const [k, l] of need) if (!String(v[k] || '').trim()) { showErr(`${t('required')}: ${l}`); $('#' + k).focus(); return; }
+  if (!v.mtype) { showErr(`${t('required')}: ${t('mtype')}`); return; }
   const oldReading = num(v.old_reading);
-  if (Number.isNaN(oldReading)) { err.textContent = `${t('required')}: ${t('oldReading')}`; return; }
-  if (!gps) { err.textContent = t('needGps'); return; }
-  if (!photos.new) { err.textContent = `${t('needPhoto')}: ${t('pNew')}`; return; }
-  if (!photos.final) { err.textContent = `${t('needPhoto')}: ${t('pFinal')}`; return; }
-  for (const [k, l] of [['seal_bottom', 'pSealBottom'], ['seal_top', 'pSealTop'], ['coupon', 'pCoupon']]) if (!photos[k]) { err.textContent = `${t('needPhoto')}: ${t(l)}`; return; }
-  if (digits(v.old_serial) && !photos.old) { err.textContent = `${t('needPhoto')}: ${t('pOld')}`; return; }
+  if (Number.isNaN(oldReading)) { showErr(`${t('required')}: ${t('oldReading')}`); return; }
+  if (!gps) { showErr(t('needGps')); return; }
+  if (!photos.new) { showErr(`${t('needPhoto')}: ${t('pNew')}`); return; }
+  if (!photos.final) { showErr(`${t('needPhoto')}: ${t('pFinal')}`); return; }
+  for (const [k, l] of [['seal_bottom', 'pSealBottom'], ['seal_top', 'pSealTop'], ['coupon', 'pCoupon']]) if (!photos[k]) { showErr(`${t('needPhoto')}: ${t(l)}`); return; }
+  if (digits(v.old_serial) && !photos.old) { showErr(`${t('needPhoto')}: ${t('pOld')}`); return; }
 
-  sending = true; $('#sub').disabled = true; $('#sub').textContent = t('sending');
+  sending = true; $('#sub').disabled = true; $('#sub').innerHTML = `${ic('clock')}${t('sending')}`;
   const uid = session.user.id, cid = crypto.randomUUID();
   try {
     const paths = {};
@@ -287,29 +330,32 @@ async function submitForm(e) {
     formMsg = { ok: true, text: saved && saved.task_id ? t('sentNo').replace('{no}', saved.task_id) : t('sent') };
     sending = false; renderForm(); window.scrollTo(0, 0);
   } catch (x) {
-    sending = false; $('#sub').disabled = false; $('#sub').textContent = t('submit');
+    sending = false; $('#sub').disabled = false; $('#sub').innerHTML = `${ic('send')}${t('submit')}`;
     err.textContent = x && x.code === '23505' ? t('dupSerial') : t('failed');
   }
 }
 
 /* ---------- Supervisor: my records ---------- */
 async function renderMine() {
-  const m = $('#main'); m.innerHTML = `<p class="hint">${t('loading')}</p>`;
+  const m = $('#main'); m.className = ''; m.innerHTML = `<p class="hint">${t('loading')}</p>`;
   const { data, error } = await sb.from('installations').select('*').eq('submitted_by', session.user.id).order('submitted_at', { ascending: false }).limit(100);
-  if (error) { m.innerHTML = `<div class="msg bad">${t('failed')}</div>`; return; }
-  m.innerHTML = data.length ? `<div class="list">${data.map((r) => `<div class="item click" data-id="${r.id}" role="button" tabindex="0"><div class="t"><span>${esc(r.new_serial)}</span><span class="chip ${r.status}">${t(r.status)}</span></div>
-    <div class="s">${esc(r.task_id)} · ${esc(r.area)} · ${fmtDate(r.submitted_at)}</div>${r.review_note ? `<div class="s">${t('reviewNote')}: ${esc(r.review_note)}</div>` : ''}</div>`).join('')}</div>` : `<p class="hint">${t('empty')}</p>`;
-  m.querySelectorAll('.item.click').forEach((el) => {
-    const open = () => openRecord(el.dataset.id, data, false);
-    el.onclick = open; el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
-  });
+  if (error) { m.innerHTML = `<div class="msg bad">${ic('alert')}<span>${t('failed')}</span></div>`; return; }
+  const n = (s) => data.filter((r) => r.status === s).length;
+  m.innerHTML = `<div class="sum"><div class="p"><b>${n('pending')}</b><span>${t('pending')}</span></div><div class="a"><b>${n('approved')}</b><span>${t('approved')}</span></div><div class="r"><b>${n('returned')}</b><span>${t('returned')}</span></div></div>
+   ${data.length ? data.map((r) => `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span class="chip ${r.status}">${t(r.status)}</span></span>
+     <span class="s">${esc(r.new_serial)}</span><span class="m2">${esc(r.area)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></span>
+     ${r.review_note ? `<span class="why ${r.status === 'returned' ? '' : 'note'}" style="display:block">${t('reviewNote')}: ${esc(r.review_note)}</span>` : ''}</button>`).join('') : `<p class="hint">${t('empty')}</p>`}`;
+  m.querySelectorAll('.rc').forEach((el) => (el.onclick = () => openRecord(el.dataset.id, data, false)));
 }
 
 /* ---------- Office: records ---------- */
+let selected = null;
+const wideScreen = () => window.matchMedia('(min-width: 1000px)').matches;
+const narrow = () => window.matchMedia('(max-width: 699px)').matches;
 async function renderRecords() {
   const m = $('#main'); m.className = 'wide'; m.innerHTML = `<p class="hint">${t('loading')}</p>`;
   const { data, error } = await sb.from('installations').select('*').order('submitted_at', { ascending: false }).limit(2000);
-  if (error) { m.innerHTML = `<div class="msg bad">${t('failed')}</div>`; return; }
+  if (error) { m.innerHTML = `<div class="msg bad">${ic('alert')}<span>${t('failed')}</span></div>`; return; }
   records = data;
   const names = await profileNames(records.map((r) => r.submitted_by));
   records.forEach((r) => (r._by = names[r.submitted_by] || ''));
@@ -320,26 +366,41 @@ async function profileNames(ids) {
   const { data } = await sb.from('profiles').select('id,full_name').in('id', u);
   const o = {}; (data || []).forEach((p) => (o[p.id] = p.full_name)); return o;
 }
-function filtered() {
+function matching(withStatus = true) {
   const q = filter.q.toLowerCase();
-  return records.filter((r) => (!filter.status || r.status === filter.status) &&
+  return records.filter((r) => (!withStatus || !filter.status || r.status === filter.status) && (!filter.team || r.team === filter.team) &&
     (!q || [r.task_id, r.customer_account, r.customer_name, r.new_serial, r.old_serial, r.area, r.feeder, r.transformer, r.team, r._by].some((x) => String(x || '').toLowerCase().includes(q))));
 }
+function filtered() { return matching(true); }
 function drawRecords() {
-  const m = $('#main'); const list = filtered();
+  const m = $('#main'); const list = filtered(); const base = matching(false);
   const keepFocus = document.activeElement && document.activeElement.id === 'q';
-  m.innerHTML = `<div class="tools"><input id="q" type="search" placeholder="${t('search')}" value="${esc(filter.q)}">
-   <select id="st"><option value="">${t('all')}</option>${['pending', 'approved', 'returned'].map((s) => `<option value="${s}" ${filter.status === s ? 'selected' : ''}>${t(s)}</option>`).join('')}</select>
-   <button class="ghost" id="ex">${t('exportCsv')}</button></div>
-   <p class="hint">${list.length} ${t('ofLabel')} ${records.length}</p>
-   <div class="scroll"><table class="tbl"><thead><tr><th>${t('when')}</th><th>${t('team')}</th><th>${t('taskId')}</th><th>${t('account')}</th><th>${t('newSerial')}</th><th>${t('area')}</th><th>${t('feeder')}</th><th>${t('transformer')}</th><th>${t('by')}</th><th>${t('status')}</th></tr></thead>
-   <tbody>${list.map((r) => `<tr class="click" data-id="${r.id}"><td>${fmtDate(r.submitted_at)}</td><td>${esc(r.team)}</td><td>${esc(r.task_id)}</td><td>${esc(r.customer_account)}</td><td>${esc(r.new_serial)}</td><td>${esc(r.area)}</td><td>${esc(r.feeder)}</td><td>${esc(r.transformer)}</td><td>${esc(r._by)}</td><td><span class="chip ${r.status}">${t(r.status)}</span></td></tr>`).join('')}</tbody></table></div>
-   ${list.length ? '' : `<p class="hint">${t('empty')}</p>`}`;
+  const teams = [...new Set(records.map((r) => r.team).filter(Boolean))].sort();
+  const kp = [['', t('all'), 'list', 'c1'], ['pending', t('pending'), 'clock', 'c2'], ['approved', t('approved'), 'check', 'c5'], ['returned', t('returned'), 'undo', 'cr']];
+  const count = (s) => (s ? base.filter((r) => r.status === s).length : base.length);
+  m.innerHTML = `<div class="rev"><div>
+   <div class="kp">${kp.map(([s, l, i, c]) => `<button data-st="${s}" class="${filter.status === s ? 'on' : ''}"><span class="ti ${c}" ${c === 'cr' ? 'style="background:var(--badbg);color:var(--bad)"' : ''}>${ic(i)}</span><span><b>${count(s)}</b><span>${l}</span></span></button>`).join('')}</div>
+   <div class="tools"><input id="q" type="search" placeholder="${t('search')}" value="${esc(filter.q)}" aria-label="${t('search')}">
+    <select id="tmf" aria-label="${t('team')}"><option value="">${t('allTeams')}</option>${teams.map((x) => `<option ${filter.team === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
+    <button class="ghost" id="ex">${ic('dl')}${t('exportCsv')}</button></div>
+   <p class="hint" style="margin:0 0 8px">${list.length} ${t('ofLabel')} ${records.length}</p>
+   ${narrow() ? `<div>${list.map((r) => `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span class="chip ${r.status}">${t(r.status)}</span></span>
+     <span class="s">${esc(r.new_serial)}</span><span class="m2">${esc(r.team)} · ${esc(r._by)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></span></button>`).join('')}</div>` : `<div class="scroll"><table class="tbl"><thead><tr><th>${t('taskId')}</th><th>${t('when')}</th><th>${t('team')}</th><th>${t('account')}</th><th>${t('newSerial')}</th><th>${t('area')}</th><th>${t('by')}</th><th>${t('status')}</th></tr></thead>
+   <tbody>${list.map((r) => `<tr class="click ${selected === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td><bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></td><td>${esc(r.team)}</td><td>${esc(r.customer_account)}</td><td>${esc(r.new_serial)}</td><td>${esc(r.area)}</td><td>${esc(r._by)}</td><td><span class="chip ${r.status}">${t(r.status)}</span></td></tr>`).join('')}</tbody></table></div>`}
+   ${list.length ? '' : `<p class="hint">${t('empty')}</p>`}
+  </div><aside class="rp" id="rp"></aside></div>`;
   $('#q').oninput = (e) => { filter.q = e.target.value; drawRecords(); };
   if (keepFocus) { const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
-  $('#st').onchange = (e) => { filter.status = e.target.value; drawRecords(); };
+  $('#tmf').onchange = (e) => { filter.team = e.target.value; drawRecords(); };
+  m.querySelectorAll('.kp button').forEach((b) => (b.onclick = () => { filter.status = b.dataset.st; drawRecords(); }));
   $('#ex').onclick = () => exportCsv(list);
-  m.querySelectorAll('tr.click').forEach((tr) => (tr.onclick = () => openRecord(tr.dataset.id, records, profile.role !== 'viewer')));
+  const canReview = profile.role !== 'viewer';
+  const open = (id) => { if (wideScreen()) { selected = id; drawRecords(); } else openRecord(id, records, canReview); };
+  m.querySelectorAll('.rc').forEach((el) => (el.onclick = () => open(el.dataset.id)));
+  m.querySelectorAll('tr.click').forEach((tr) => { tr.onclick = () => open(tr.dataset.id); tr.onkeydown = (e) => { if (e.key === 'Enter') open(tr.dataset.id); }; });
+  const rp = $('#rp'); const sel = records.find((r) => r.id === selected);
+  if (sel) renderDetail(rp, sel, canReview, null);
+  else rp.innerHTML = `<div class="empty">${ic('list')}<div>${t('pickRecord')}</div></div>`;
 }
 function exportCsv(list) {
   const cols = [['submitted_at', 'Date'], ['team', 'Team'], ['task_id', 'Installation No.'], ['customer_account', 'Account'], ['customer_name', 'Customer'], ['area', 'Area'], ['feeder', 'Feeder'], ['transformer', 'Transformer'], ['meter_type', 'Meter type'], ['old_serial', 'Old serial'], ['old_reading', 'Old reading'], ['new_serial', 'New serial'], ['new_reading', 'New reading'], ['latitude', 'Latitude'], ['longitude', 'Longitude'], ['gps_accuracy_m', 'GPS accuracy m'], ['_by', 'Submitted by'], ['status', 'Status'], ['review_note', 'Review note'], ['notes', 'Notes']];
@@ -349,30 +410,47 @@ function exportCsv(list) {
   a.download = `installations-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+/** A record's details, photos and (for the reviewer) Approve / Return / Edit, drawn into the side panel or a pop-up. */
+async function renderDetail(box, r, canReview, close) {
+  const paths = [['photo_old', t('pOld')], ['photo_new', t('pNew')], ['photo_final', t('pFinal')], ['photo_seal_bottom', t('pSealBottom')], ['photo_seal_top', t('pSealTop')], ['photo_coupon', t('pCoupon')]].filter(([k]) => r[k]);
+  box.innerHTML = `<div class="db"><p class="hint">${t('loading')}</p></div>`;
+  const { data: urls } = paths.length ? await sb.storage.from(BUCKET).createSignedUrls(paths.map(([k]) => r[k]), 3600) : { data: [] };
+  const urlOf = (p) => ((urls || []).find((u) => u.path === p) || {}).signedUrl;
+  const kv = [[t('account'), r.customer_account], [t('cname'), r.customer_name], [t('mtype'), t(r.meter_type)], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer],
+    [t('newSerial'), r.new_serial], [t('oldSerial'), r.old_serial], [t('oldReading'), r.old_reading], [t('newReading'), r.new_reading]].filter(([, v]) => v !== null && v !== undefined && v !== '');
+  box.innerHTML = `<div class="dh"><div class="t"><b>${esc(r.task_id)}</b><span style="display:flex;gap:8px;align-items:center"><span class="chip ${r.status}">${t(r.status)}</span>${close ? `<button class="ghost small" id="cl" aria-label="${t('close')}">${ic('x')}</button>` : ''}</span></div>
+     <div class="mm">${esc(r._by || '')}${r._by ? ' · ' : ''}${esc(r.team)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></div></div>
+   <div class="db"><span class="lab" style="margin-top:0">${t('details')}</span>
+    <div class="kv">${kv.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}
+     <div class="wide"><span>${t('gps')}</span><b><a class="maplink" href="https://www.google.com/maps?q=${r.latitude},${r.longitude}" target="_blank" rel="noopener">${t('openMap')} ↗</a> <span class="hint" dir="ltr">±${r.gps_accuracy_m ?? '?'} m</span></b></div>
+     ${r.notes ? `<div class="wide"><span>${t('notes')}</span><b>${esc(r.notes)}</b></div>` : ''}</div>
+    ${paths.length ? `<span class="lab">${t('photos')}</span><div class="photos">${paths.map(([k, l]) => { const u = urlOf(r[k]); return u ? `<figure><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(l)}"></a><figcaption>${esc(l)}</figcaption></figure>` : ''; }).join('')}</div>` : ''}
+    ${canReview ? `<label for="rn" class="lab">${t('reason')}</label><textarea id="rn">${esc(r.review_note || '')}</textarea><p class="err" id="re"></p>`
+      : r.review_note ? `<span class="lab">${t('reviewNote')}</span><p style="margin:0">${esc(r.review_note)}</p>` : ''}
+   </div>
+   ${canReview ? `<div class="df"><div class="rw"><button class="primary okb" id="ap">${ic('check')}${t('approve')}</button><button class="ghost bad" id="rt">${ic('undo')}${t('returnIt')}</button></div>
+     <button class="ghost" id="ed">${ic('pen')}${t('editDetails')}</button></div>` : ''}`;
+  if (close) $('#cl', box).onclick = close;
+  if (!canReview) return;
+  const review = async (status) => {
+    const note = $('#rn', box).value.trim();
+    if (status === 'returned' && !note) { $('#re', box).textContent = t('needReason'); return; }
+    const { error } = await sb.from('installations').update({ status, review_note: note || null, reviewed_by: session.user.id, reviewed_at: new Date().toISOString() }).eq('id', r.id);
+    if (error) { $('#re', box).textContent = t('failed'); return; }
+    Object.assign(r, { status, review_note: note || null }); toast(t('saved'));
+    if (close) close(); drawRecords();
+  };
+  $('#ap', box).onclick = () => review('approved'); $('#rt', box).onclick = () => review('returned');
+  $('#ed', box).onclick = () => { if (close) close(); editRecord(r); };
+}
 async function openRecord(id, list = records, canReview = true) {
   const r = list.find((x) => x.id === id); if (!r) return;
-  const paths = [['photo_old', t('pOld')], ['photo_new', t('pNew')], ['photo_final', t('pFinal')], ['photo_seal_bottom', t('pSealBottom')], ['photo_seal_top', t('pSealTop')], ['photo_coupon', t('pCoupon')]].filter(([k]) => r[k]);
-  const { data: urls } = await sb.storage.from(BUCKET).createSignedUrls(paths.map(([k]) => r[k]), 3600);
-  const urlOf = (p) => ((urls || []).find((u) => u.path === p) || {}).signedUrl;
-  const kv = [[t('when'), fmtDate(r.submitted_at)], [t('by'), r._by], [t('team'), r.team], [t('taskId'), r.task_id], [t('account'), r.customer_account], [t('cname'), r.customer_name], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer], [t('mtype'), t(r.meter_type)], [t('oldSerial'), r.old_serial], [t('oldReading'), r.old_reading], [t('newSerial'), r.new_serial], [t('newReading'), r.new_reading], [t('gps'), `${r.latitude}, ${r.longitude} (±${r.gps_accuracy_m ?? '?'} m)`], [t('notes'), r.notes], [t('reviewNote'), r.review_note]];
   const el = document.createElement('div'); el.className = 'modal';
-  el.innerHTML = `<div class="box"><h3>${esc(r.new_serial)} <span class="chip ${r.status}">${t(r.status)}</span></h3>
-   <div class="kv">${kv.filter(([, v]) => v !== null && v !== undefined && v !== '').map(([k, v]) => `<div>${esc(k)}</div><div>${esc(v)}</div>`).join('')}</div>
-   <p><a href="https://www.google.com/maps?q=${r.latitude},${r.longitude}" target="_blank" rel="noopener">Google Maps</a></p>
-   <div class="photos">${paths.map(([k, l]) => { const u = urlOf(r[k]); return u ? `<figure><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt=""></a><figcaption>${l}</figcaption></figure>` : ''; }).join('')}</div>
-   ${canReview ? `<label>${t('reason')}</label><textarea id="rn">${esc(r.review_note || '')}</textarea><p class="err" id="re"></p>` : ''}
-   <div class="tools" style="margin:12px 0 0">${canReview ? `<button class="primary" style="flex:1" id="ap">${t('approve')}</button><button class="ghost" style="flex:1" id="rt">${t('returnIt')}</button><button class="ghost" id="ed">${t('editDetails')}</button>` : ''}<button class="${canReview ? 'ghost' : 'primary'}" ${canReview ? '' : 'style="flex:1"'} id="cl">${t('close')}</button></div></div>`;
+  el.innerHTML = '<div class="box"></div>';
   document.body.appendChild(el);
   const close = () => el.remove();
-  $('#cl', el).onclick = close; el.onclick = (e) => { if (e.target === el) close(); };
-  const review = async (status) => {
-    const note = $('#rn', el).value.trim();
-    if (status === 'returned' && !note) { $('#re', el).textContent = t('needReason'); return; }
-    const { error } = await sb.from('installations').update({ status, review_note: note || null, reviewed_by: session.user.id, reviewed_at: new Date().toISOString() }).eq('id', r.id);
-    if (error) { $('#re', el).textContent = t('failed'); return; }
-    Object.assign(r, { status, review_note: note || null }); close(); drawRecords();
-  };
-  if (canReview) { $('#ap', el).onclick = () => review('approved'); $('#rt', el).onclick = () => review('returned'); $('#ed', el).onclick = () => { close(); editRecord(r); }; }
+  el.onclick = (e) => { if (e.target === el) close(); };
+  await renderDetail($('.box', el), r, canReview, close);
 }
 
 /* ---------- Office: correct a record's typed details ---------- */
@@ -386,7 +464,7 @@ function editRecord(r) {
     : k === 'team'
       ? `<label for="e-team">${t('team')} <span class="req">*</span></label><select id="e-team">${[...new Set([r.team, ...options.team.map((o) => o.value)])].map((v) => `<option ${v === r.team ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`
       : `<label for="e-${k}">${t(l)}${EDIT_REQUIRED.includes(k) ? ' <span class="req">*</span>' : ''}</label><input id="e-${k}" value="${esc(r[k] ?? '')}" ${k === 'feeder' ? 'list="dl-feeder"' : k === 'transformer' ? 'list="dl-transformer"' : ''} autocomplete="off">`;
-  el.innerHTML = `<div class="box"><h3>${t('editDetails')} · ${esc(r.task_id)}</h3>
+  el.innerHTML = `<div class="box pad"><h3>${t('editDetails')} · ${esc(r.task_id)}</h3>
    ${EDIT_FIELDS.map(([k, l]) => inp(k, l)).join('')}
    <label>${t('mtype')} <span class="req">*</span></label>
    <div class="opts">${['single_phase', 'three_phase', 'ct'].map((v) => `<label><input type="radio" name="e-mtype" value="${v}" ${r.meter_type === v ? 'checked' : ''}>${t(v)}</label>`).join('')}</div>
