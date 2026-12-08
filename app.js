@@ -105,9 +105,15 @@ async function afterLogin() {
 }
 
 async function loadOptions() {
-  const { data } = await sb.from('lookup_options').select('id,kind,value').order('value');
+  // One request per list: the database answers at most 1,000 rows per request, and transformers alone are near that.
   options = { team: [], feeder: [], transformer: [] };
-  (data || []).forEach((o) => options[o.kind].push(o));
+  await Promise.all(Object.keys(options).map(async (kind) => {
+    for (let from = 0; ; from += 1000) {
+      const { data } = await sb.from('lookup_options').select('id,kind,value').eq('kind', kind).order('value').range(from, from + 999);
+      options[kind].push(...(data || []));
+      if (!data || data.length < 1000) break;
+    }
+  }));
 }
 
 /* ---------- Icons ---------- */
