@@ -11,7 +11,7 @@ const T = {
     company: 'Nawafith Alemaar', welcome: 'Welcome', signInHint: 'Sign in with your account.', signUpHint: 'Use the team code your supervisor gave you.',
     s1: 'Customer and place', s2: 'The meter', tapPhoto: 'Tap to take', gpsFound: 'Location found', gpsHint: 'Stand at the meter, then tap.',
     left: 'Left', ready: 'Ready to send', f1: '1 field', f2: '2 fields', fFew: 'fields', fMany: 'fields', ph1: '1 photo', ph2: '2 photos', phFew: 'photos', phMany: 'photos', gpsWord: 'GPS',
-    allTeams: 'All teams', pickRecord: 'Choose a record to see its details.', details: 'Details', openMap: 'Open map',
+    from: 'From', to: 'To', today: 'Today', clearDates: 'Clear dates', allTeams: 'All teams', pickRecord: 'Choose a record to see its details.', details: 'Details', openMap: 'Open map',
     title: 'Smart Meter Installations', signIn: 'Sign in', email: 'Email', password: 'Password', signOut: 'Sign out',
     badLogin: 'Wrong email or password.', noProfile: 'This account has no role yet. Ask the administrator.',
     newInst: 'New installation', myRecords: 'My records', records: 'Records', lists: 'Lists',
@@ -40,7 +40,7 @@ const T = {
     company: 'نوافذ الإعمار', welcome: 'مرحباً بك', signInHint: 'سجّل الدخول بحسابك.', signUpHint: 'استخدم رمز الفريق الذي أعطاك إياه المشرف.',
     s1: 'المشترك والموقع', s2: 'العداد', tapPhoto: 'اضغط للتصوير', gpsFound: 'تم تحديد الموقع', gpsHint: 'قف عند العداد ثم اضغط.',
     left: 'بقي', ready: 'جاهز للإرسال', f1: 'حقل واحد', f2: 'حقلان', fFew: 'حقول', fMany: 'حقلاً', ph1: 'صورة واحدة', ph2: 'صورتان', phFew: 'صور', phMany: 'صورة', gpsWord: 'الموقع',
-    allTeams: 'كل الفرق', pickRecord: 'اختر سجلاً لترى تفاصيله.', details: 'التفاصيل', openMap: 'فتح الخريطة',
+    from: 'من', to: 'إلى', today: 'اليوم', clearDates: 'مسح التاريخ', allTeams: 'كل الفرق', pickRecord: 'اختر سجلاً لترى تفاصيله.', details: 'التفاصيل', openMap: 'فتح الخريطة',
     title: 'تركيب العدادات الذكية', signIn: 'تسجيل الدخول', email: 'البريد الإلكتروني', password: 'كلمة المرور', signOut: 'خروج',
     badLogin: 'البريد أو كلمة المرور غير صحيحة.', noProfile: 'هذا الحساب بلا صلاحية بعد. راجع المسؤول.',
     newInst: 'تركيب جديد', myRecords: 'سجلاتي', records: 'السجلات', lists: 'القوائم',
@@ -83,7 +83,7 @@ function applyLang() { document.documentElement.lang = lang; document.body.dir =
 let session = null, profile = null, tab = 'new', options = { team: [], feeder: [], transformer: [] };
 const NO_PHOTOS = { old: null, new: null, final: null, seal_bottom: null, seal_top: null, coupon: null };
 let gps = null, photos = { ...NO_PHOTOS }, formMsg = null, sending = false;
-let records = [], filter = { q: '', status: '', team: '' };
+let records = [], filter = { q: '', status: '', team: '', from: '', to: '' };
 
 /* ---------- Boot ---------- */
 const app = $('#app');
@@ -372,9 +372,12 @@ async function profileNames(ids) {
   const { data } = await sb.from('profiles').select('id,full_name').in('id', u);
   const o = {}; (data || []).forEach((p) => (o[p.id] = p.full_name)); return o;
 }
+/** The Iraq date of a record (YYYY-MM-DD), for the date filter. */
+const iraqDate = (iso) => new Date(new Date(iso).getTime() + 3 * 3600 * 1000).toISOString().slice(0, 10);
 function matching(withStatus = true) {
   const q = filter.q.toLowerCase();
   return records.filter((r) => (!withStatus || !filter.status || r.status === filter.status) && (!filter.team || r.team === filter.team) &&
+    (!filter.from || iraqDate(r.submitted_at) >= filter.from) && (!filter.to || iraqDate(r.submitted_at) <= filter.to) &&
     (!q || [r.task_id, r.customer_account, r.customer_name, r.new_serial, r.old_serial, r.area, r.feeder, r.transformer, r.team, r._by].some((x) => String(x || '').toLowerCase().includes(q))));
 }
 function filtered() { return matching(true); }
@@ -388,6 +391,8 @@ function drawRecords() {
    <div class="kp">${kp.map(([s, l, i, c]) => `<button data-st="${s}" class="${filter.status === s ? 'on' : ''}"><span class="ti ${c}" ${c === 'cr' ? 'style="background:var(--badbg);color:var(--bad)"' : ''}>${ic(i)}</span><span><b>${count(s)}</b><span>${l}</span></span></button>`).join('')}</div>
    <div class="tools"><input id="q" type="search" placeholder="${t('search')}" value="${esc(filter.q)}" aria-label="${t('search')}">
     <select id="tmf" aria-label="${t('team')}"><option value="">${t('allTeams')}</option>${teams.map((x) => `<option ${filter.team === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
+    <span class="dates"><label for="df">${t('from')}</label><input id="df" type="date" value="${filter.from}"><label for="dt">${t('to')}</label><input id="dt" type="date" value="${filter.to}">
+     <button class="ghost small" id="dtoday">${t('today')}</button>${filter.from || filter.to ? `<button class="ghost small" id="dclr" aria-label="${t('clearDates')}">${ic('x')}</button>` : ''}</span>
     <button class="ghost" id="ex">${ic('dl')}${t('exportCsv')}</button></div>
    <p class="hint" style="margin:0 0 8px">${list.length} ${t('ofLabel')} ${records.length}</p>
    ${narrow() ? `<div>${list.map((r) => `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span class="chip ${r.status}">${t(r.status)}</span></span>
@@ -398,6 +403,10 @@ function drawRecords() {
   $('#q').oninput = (e) => { filter.q = e.target.value; drawRecords(); };
   if (keepFocus) { const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   $('#tmf').onchange = (e) => { filter.team = e.target.value; drawRecords(); };
+  $('#df').onchange = (e) => { filter.from = e.target.value; drawRecords(); };
+  $('#dt').onchange = (e) => { filter.to = e.target.value; drawRecords(); };
+  $('#dtoday').onclick = () => { filter.from = filter.to = iraqDate(new Date().toISOString()); drawRecords(); };
+  if ($('#dclr')) $('#dclr').onclick = () => { filter.from = filter.to = ''; drawRecords(); };
   m.querySelectorAll('.kp button').forEach((b) => (b.onclick = () => { filter.status = b.dataset.st; drawRecords(); }));
   $('#ex').onclick = () => exportCsv(list);
   const canReview = profile.role !== 'viewer';
