@@ -24,7 +24,7 @@ const T = {
     dupSerial: 'This new meter serial number is already registered.', failed: 'Could not send. Check the internet and try again.',
     status: 'Status', pending: 'Pending', approved: 'Approved', returned: 'Returned',
     empty: 'Nothing here yet.', search: 'Search...', all: 'All', exportCsv: 'Export to Excel',
-    approve: 'Approve', returnIt: 'Return', reason: 'Reason / note', close: 'Close', when: 'Date',
+    editDetails: 'Edit details', save: 'Save', cancel: 'Cancel', saved: 'Saved.', approve: 'Approve', returnIt: 'Return', reason: 'Reason / note', close: 'Close', when: 'Date',
     by: 'Submitted by', reviewNote: 'Review note', addValue: 'Add', feeders: 'Feeders', transformers: 'Transformers', teams: 'Teams',
     newValue: 'New value', lang: 'عربي', loading: 'Loading...', ofLabel: 'of', needReason: 'Please write the reason for returning.',
     lat: 'Latitude', lng: 'Longitude',
@@ -49,7 +49,7 @@ const T = {
     dupSerial: 'الرقم التسلسلي للعداد الجديد مسجل مسبقاً.', failed: 'تعذر الإرسال. تحقق من الإنترنت وحاول مرة أخرى.',
     status: 'الحالة', pending: 'قيد المراجعة', approved: 'مقبول', returned: 'معاد',
     empty: 'لا يوجد شيء بعد.', search: 'بحث...', all: 'الكل', exportCsv: 'تصدير إلى Excel',
-    approve: 'قبول', returnIt: 'إرجاع', reason: 'السبب / ملاحظة', close: 'إغلاق', when: 'التاريخ',
+    editDetails: 'تعديل البيانات', save: 'حفظ', cancel: 'إلغاء', saved: 'تم الحفظ.', approve: 'قبول', returnIt: 'إرجاع', reason: 'السبب / ملاحظة', close: 'إغلاق', when: 'التاريخ',
     by: 'أرسله', reviewNote: 'ملاحظة المراجعة', addValue: 'إضافة', feeders: 'المغذيات', transformers: 'المحولات', teams: 'الفرق',
     newValue: 'قيمة جديدة', lang: 'English', loading: 'جارٍ التحميل...', ofLabel: 'من', needReason: 'يرجى كتابة سبب الإرجاع.',
     lat: 'خط العرض', lng: 'خط الطول',
@@ -361,7 +361,7 @@ async function openRecord(id, list = records, canReview = true) {
    <p><a href="https://www.google.com/maps?q=${r.latitude},${r.longitude}" target="_blank" rel="noopener">Google Maps</a></p>
    <div class="photos">${paths.map(([k, l]) => { const u = urlOf(r[k]); return u ? `<figure><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt=""></a><figcaption>${l}</figcaption></figure>` : ''; }).join('')}</div>
    ${canReview ? `<label>${t('reason')}</label><textarea id="rn">${esc(r.review_note || '')}</textarea><p class="err" id="re"></p>` : ''}
-   <div class="tools" style="margin:12px 0 0">${canReview ? `<button class="primary" style="flex:1" id="ap">${t('approve')}</button><button class="ghost" style="flex:1" id="rt">${t('returnIt')}</button>` : ''}<button class="${canReview ? 'ghost' : 'primary'}" ${canReview ? '' : 'style="flex:1"'} id="cl">${t('close')}</button></div></div>`;
+   <div class="tools" style="margin:12px 0 0">${canReview ? `<button class="primary" style="flex:1" id="ap">${t('approve')}</button><button class="ghost" style="flex:1" id="rt">${t('returnIt')}</button><button class="ghost" id="ed">${t('editDetails')}</button>` : ''}<button class="${canReview ? 'ghost' : 'primary'}" ${canReview ? '' : 'style="flex:1"'} id="cl">${t('close')}</button></div></div>`;
   document.body.appendChild(el);
   const close = () => el.remove();
   $('#cl', el).onclick = close; el.onclick = (e) => { if (e.target === el) close(); };
@@ -372,7 +372,45 @@ async function openRecord(id, list = records, canReview = true) {
     if (error) { $('#re', el).textContent = t('failed'); return; }
     Object.assign(r, { status, review_note: note || null }); close(); drawRecords();
   };
-  if (canReview) { $('#ap', el).onclick = () => review('approved'); $('#rt', el).onclick = () => review('returned'); }
+  if (canReview) { $('#ap', el).onclick = () => review('approved'); $('#rt', el).onclick = () => review('returned'); $('#ed', el).onclick = () => { close(); editRecord(r); }; }
+}
+
+/* ---------- Office: correct a record's typed details ---------- */
+const EDIT_FIELDS = [['team', 'team'], ['customer_account', 'account'], ['customer_name', 'cname'], ['area', 'area'], ['feeder', 'feeder'], ['transformer', 'transformer'],
+  ['old_serial', 'oldSerial'], ['old_reading', 'oldReading'], ['new_serial', 'newSerial'], ['notes', 'notes']];
+const EDIT_REQUIRED = ['team', 'customer_account', 'area', 'feeder', 'transformer', 'new_serial'];
+function editRecord(r) {
+  const el = document.createElement('div'); el.className = 'modal';
+  const inp = (k, l) => k === 'notes'
+    ? `<label for="e-${k}">${t(l)}</label><textarea id="e-${k}">${esc(r[k] ?? '')}</textarea>`
+    : k === 'team'
+      ? `<label for="e-team">${t('team')} <span class="req">*</span></label><select id="e-team">${[...new Set([r.team, ...options.team.map((o) => o.value)])].map((v) => `<option ${v === r.team ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`
+      : `<label for="e-${k}">${t(l)}${EDIT_REQUIRED.includes(k) ? ' <span class="req">*</span>' : ''}</label><input id="e-${k}" value="${esc(r[k] ?? '')}" ${k === 'feeder' ? 'list="dl-feeder"' : k === 'transformer' ? 'list="dl-transformer"' : ''} autocomplete="off">`;
+  el.innerHTML = `<div class="box"><h3>${t('editDetails')} · ${esc(r.task_id)}</h3>
+   ${EDIT_FIELDS.map(([k, l]) => inp(k, l)).join('')}
+   <label>${t('mtype')} <span class="req">*</span></label>
+   <div class="opts">${['single_phase', 'three_phase', 'ct'].map((v) => `<label><input type="radio" name="e-mtype" value="${v}" ${r.meter_type === v ? 'checked' : ''}>${t(v)}</label>`).join('')}</div>
+   ${datalist('dl-feeder', 'feeder')}${datalist('dl-transformer', 'transformer')}
+   <p class="err" id="ee"></p>
+   <div class="tools" style="margin:12px 0 0"><button class="primary" style="flex:1" id="es">${t('save')}</button><button class="ghost" style="flex:1" id="ec">${t('cancel')}</button></div></div>`;
+  document.body.appendChild(el);
+  const close = () => el.remove();
+  $('#ec', el).onclick = close;
+  $('#es', el).onclick = async () => {
+    const err = $('#ee', el); err.textContent = '';
+    const v = {}; EDIT_FIELDS.forEach(([k]) => (v[k] = $('#e-' + k, el).value));
+    for (const [k, l] of EDIT_FIELDS) if (EDIT_REQUIRED.includes(k) && !String(v[k]).trim()) { err.textContent = `${t('required')}: ${t(l)}`; return; }
+    const old = num(v.old_reading); if (Number.isNaN(old)) { err.textContent = `${t('required')}: ${t('oldReading')}`; return; }
+    const mt = el.querySelector('input[name=e-mtype]:checked');
+    const row = { team: v.team, customer_account: digits(v.customer_account), customer_name: v.customer_name.trim() || null, area: v.area.trim(),
+      feeder: v.feeder.trim(), transformer: v.transformer.trim(), meter_type: mt ? mt.value : r.meter_type, old_serial: digits(v.old_serial) || null,
+      old_reading: old, new_serial: digits(v.new_serial), notes: v.notes.trim() || null };
+    $('#es', el).disabled = true;
+    const { error } = await sb.from('installations').update(row).eq('id', r.id);
+    $('#es', el).disabled = false;
+    if (error) { err.textContent = error.code === '23505' ? t('dupSerial') : t('failed'); return; }
+    Object.assign(r, row); close(); toast(t('saved')); drawRecords();
+  };
 }
 
 /* ---------- Office: dropdown lists ---------- */
