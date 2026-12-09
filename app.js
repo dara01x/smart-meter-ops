@@ -15,7 +15,7 @@ const T = {
     title: 'Smart Meter Installations', signIn: 'Sign in', email: 'Email', password: 'Password', signOut: 'Sign out',
     badLogin: 'Wrong email or password.', noProfile: 'This account has no role yet. Ask the administrator.',
     newInst: 'New installation', myRecords: 'My records', records: 'Records', lists: 'Lists',
-    team: 'Installation team', taskId: 'Installation No.', account: 'Customer account number', cname: 'Customer name',
+    team: 'Installation team', technician: 'Technician name', taskId: 'Installation No.', account: 'Customer account number', cname: 'Customer name',
     area: 'Location / Area', feeder: 'Feeder', transformer: 'Transformer', mtype: 'Meter type',
     single_phase: 'Single phase', three_phase: 'Three phase', ct: 'CT meter',
     oldSerial: 'Old meter serial number', oldReading: 'Old meter final reading (kWh)',
@@ -44,7 +44,7 @@ const T = {
     title: 'تركيب العدادات الذكية', signIn: 'تسجيل الدخول', email: 'البريد الإلكتروني', password: 'كلمة المرور', signOut: 'خروج',
     badLogin: 'البريد أو كلمة المرور غير صحيحة.', noProfile: 'هذا الحساب بلا صلاحية بعد. راجع المسؤول.',
     newInst: 'تركيب جديد', myRecords: 'سجلاتي', records: 'السجلات', lists: 'القوائم',
-    team: 'فريق التركيب', taskId: 'رقم التركيب', account: 'رقم حساب المشترك', cname: 'اسم المشترك',
+    team: 'فريق التركيب', technician: 'اسم الفني', taskId: 'رقم التركيب', account: 'رقم حساب المشترك', cname: 'اسم المشترك',
     area: 'الموقع / المنطقة', feeder: 'المغذي', transformer: 'المحولة', mtype: 'نوع العداد',
     single_phase: 'أحادي الطور', three_phase: 'ثلاثي الطور', ct: 'عداد CT',
     oldSerial: 'الرقم التسلسلي للعداد القديم', oldReading: 'آخر قراءة للعداد القديم (ك.و.س)',
@@ -201,7 +201,7 @@ function photoTile(key, label, req) {
 }
 function datalist(id, kind) { return `<datalist id="${id}">${options[kind].map((o) => `<option value="${esc(o.value)}">`).join('')}</datalist>`; }
 const sec = (n, c, i, title, extra = '') => `<div class="sh"><span class="ti ${c}">${ic(i)}</span><b>${n}. ${title}</b>${extra}</div>`;
-const PHOTO_LIST = [['old', 'pOld', false], ['new', 'pNew', true], ['final', 'pFinal', true], ['seal_bottom', 'pSealBottom', true], ['seal_top', 'pSealTop', true], ['coupon', 'pCoupon', true]];
+const PHOTO_LIST = [['old', 'pOld', false], ['new', 'pNew', true], ['final', 'pFinal', true], ['seal_top', 'pSealTop', true], ['seal_bottom', 'pSealBottom', true], ['coupon', 'pCoupon', true]];
 
 function renderForm() {
   const m = $('#main'); m.className = '';
@@ -211,6 +211,7 @@ function renderForm() {
    <div class="card">${sec(1, 'c1', 'user', t('s1'))}
     <label for="team">${t('team')} <span class="req">*</span></label>
     <select id="team"><option value="">${t('select')}</option>${teamOpts}</select>
+    ${field('technician', t('technician'))}
     ${field('account', t('account'), '', true, 'text', 'numeric')}
     ${field('cname', t('cname'), '', false)}
     ${field('area', t('area'))}
@@ -220,8 +221,8 @@ function renderForm() {
    <div class="card">${sec(2, 'c2', 'meter', t('s2'))}
     <label>${t('mtype')} <span class="req">*</span></label>
     <div class="opts">${['single_phase', 'three_phase', 'ct'].map((v) => `<label><input type="radio" name="mtype" value="${v}">${t(v)}</label>`).join('')}</div>
-    <div class="row"><div>${field('old_serial', t('oldSerial'), '', false)}</div><div>${field('old_reading', t('oldReading'), '', false, 'text', 'decimal')}</div></div>
-    ${field('new_serial', t('newSerial'))}
+    <div class="row"><div>${field('old_serial', t('oldSerial'), '', false, 'text', 'numeric')}</div><div>${field('old_reading', t('oldReading'), '', false, 'text', 'decimal')}</div></div>
+    ${field('new_serial', t('newSerial'), '', true, 'text', 'numeric')}
    </div>
    <div class="card">${sec(3, 'c3', 'pin', t('gps'))}<button type="button" class="gpsb" id="gpsb"></button></div>
    <div class="card">${sec(4, 'c4', 'cam', t('photos'), '<span class="cnt" id="pcount" dir="ltr"></span>')}
@@ -244,7 +245,7 @@ function renderForm() {
 function paintLeft() {
   const left = $('#left'); if (!left) return;
   const v = readDraft();
-  const fields = ['team', 'account', 'area', 'feeder', 'transformer', 'new_serial'].filter((k) => !String(v[k] || '').trim()).length + (v.mtype ? 0 : 1);
+  const fields = ['team', 'technician', 'account', 'area', 'feeder', 'transformer', 'new_serial'].filter((k) => !String(v[k] || '').trim()).length + (v.mtype ? 0 : 1);
   const need = PHOTO_LIST.filter(([k, , r]) => r || (k === 'old' && digits(v.old_serial))).map(([k]) => k);
   const ph = need.filter((k) => !photos[k]).length;
   const total = 7 + need.length + 1, done = total - fields - ph - (gps ? 0 : 1);
@@ -291,7 +292,7 @@ async function onPhoto(e) {
     const keep = readDraft(); renderForm(); writeDraft(keep);
   } catch { toast(t('failed')); }
 }
-const DRAFT_IDS = ['team', 'account', 'cname', 'area', 'feeder', 'transformer', 'old_serial', 'old_reading', 'new_serial', 'notes'];
+const DRAFT_IDS = ['team', 'technician', 'account', 'cname', 'area', 'feeder', 'transformer', 'old_serial', 'old_reading', 'new_serial', 'notes'];
 function readDraft() { const d = {}; DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el) d[i] = el.value; }); const r = document.querySelector('input[name=mtype]:checked'); d.mtype = r ? r.value : ''; return d; }
 function writeDraft(d) { DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el && d[i] !== undefined) el.value = d[i]; }); if (d.mtype) { const r = document.querySelector(`input[name=mtype][value=${d.mtype}]`); if (r) r.checked = true; } }
 
@@ -300,7 +301,7 @@ async function submitForm(e) {
   e.preventDefault(); if (sending) return;
   const err = $('#ferr'); err.textContent = '';
   const v = readDraft();
-  const need = [['team', t('team')], ['account', t('account')], ['area', t('area')], ['feeder', t('feeder')], ['transformer', t('transformer')], ['new_serial', t('newSerial')]];
+  const need = [['team', t('team')], ['technician', t('technician')], ['account', t('account')], ['area', t('area')], ['feeder', t('feeder')], ['transformer', t('transformer')], ['new_serial', t('newSerial')]];
   for (const [k, l] of need) if (!String(v[k] || '').trim()) { showErr(`${t('required')}: ${l}`); $('#' + k).focus(); return; }
   if (!v.mtype) { showErr(`${t('required')}: ${t('mtype')}`); return; }
   const oldReading = num(v.old_reading);
@@ -308,7 +309,7 @@ async function submitForm(e) {
   if (!gps) { showErr(t('needGps')); return; }
   if (!photos.new) { showErr(`${t('needPhoto')}: ${t('pNew')}`); return; }
   if (!photos.final) { showErr(`${t('needPhoto')}: ${t('pFinal')}`); return; }
-  for (const [k, l] of [['seal_bottom', 'pSealBottom'], ['seal_top', 'pSealTop'], ['coupon', 'pCoupon']]) if (!photos[k]) { showErr(`${t('needPhoto')}: ${t(l)}`); return; }
+  for (const [k, l] of [['seal_top', 'pSealTop'], ['seal_bottom', 'pSealBottom'], ['coupon', 'pCoupon']]) if (!photos[k]) { showErr(`${t('needPhoto')}: ${t(l)}`); return; }
   if (digits(v.old_serial) && !photos.old) { showErr(`${t('needPhoto')}: ${t('pOld')}`); return; }
 
   sending = true; $('#sub').disabled = true; $('#sub').innerHTML = `${ic('clock')}${t('sending')}`;
@@ -323,7 +324,7 @@ async function submitForm(e) {
       paths[k] = path;
     }
     const row = {
-      client_id: cid, team: v.team, customer_account: digits(v.account), customer_name: v.cname.trim() || null,
+      client_id: cid, team: v.team, technician: v.technician.trim(), customer_account: digits(v.account), customer_name: v.cname.trim() || null,
       area: v.area.trim(), feeder: v.feeder.trim(), transformer: v.transformer.trim(), meter_type: v.mtype,
       old_serial: digits(v.old_serial) || null, old_reading: oldReading, new_serial: digits(v.new_serial), 
       latitude: gps.lat, longitude: gps.lng, gps_accuracy_m: Math.round(gps.acc),
@@ -378,7 +379,7 @@ function matching(withStatus = true) {
   const q = filter.q.toLowerCase();
   return records.filter((r) => (!withStatus || !filter.status || r.status === filter.status) && (!filter.team || r.team === filter.team) && (!filter.mtype || r.meter_type === filter.mtype) &&
     (!filter.from || iraqDate(r.submitted_at) >= filter.from) && (!filter.to || iraqDate(r.submitted_at) <= filter.to) &&
-    (!q || [r.task_id, r.customer_account, r.customer_name, r.new_serial, r.old_serial, r.area, r.feeder, r.transformer, r.team, r._by].some((x) => String(x || '').toLowerCase().includes(q))));
+    (!q || [r.task_id, r.customer_account, r.customer_name, r.new_serial, r.old_serial, r.area, r.feeder, r.transformer, r.team, r.technician, r._by].some((x) => String(x || '').toLowerCase().includes(q))));
 }
 function filtered() { return matching(true); }
 function drawRecords() {
@@ -420,7 +421,7 @@ function drawRecords() {
   else rp.innerHTML = `<div class="empty">${ic('list')}<div>${t('pickRecord')}</div></div>`;
 }
 function exportCsv(list) {
-  const cols = [['submitted_at', 'Date'], ['team', 'Team'], ['task_id', 'Installation No.'], ['customer_account', 'Account'], ['customer_name', 'Customer'], ['area', 'Area'], ['feeder', 'Feeder'], ['transformer', 'Transformer'], ['meter_type', 'Meter type'], ['old_serial', 'Old serial'], ['old_reading', 'Old reading'], ['new_serial', 'New serial'], ['new_reading', 'New reading'], ['latitude', 'Latitude'], ['longitude', 'Longitude'], ['gps_accuracy_m', 'GPS accuracy m'], ['_by', 'Submitted by'], ['status', 'Status'], ['review_note', 'Review note'], ['notes', 'Notes']];
+  const cols = [['submitted_at', 'Date'], ['team', 'Team'], ['technician', 'Technician'], ['task_id', 'Installation No.'], ['customer_account', 'Account'], ['customer_name', 'Customer'], ['area', 'Area'], ['feeder', 'Feeder'], ['transformer', 'Transformer'], ['meter_type', 'Meter type'], ['old_serial', 'Old serial'], ['old_reading', 'Old reading'], ['new_serial', 'New serial'], ['new_reading', 'New reading'], ['latitude', 'Latitude'], ['longitude', 'Longitude'], ['gps_accuracy_m', 'GPS accuracy m'], ['_by', 'Submitted by'], ['status', 'Status'], ['review_note', 'Review note'], ['notes', 'Notes']];
   const cell = (v) => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
   const csv = '﻿' + [cols.map((c) => cell(c[1])).join(',')].concat(list.map((r) => cols.map((c) => cell(c[0] === 'submitted_at' ? new Date(r.submitted_at).toISOString() : r[c[0]])).join(','))).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -429,11 +430,11 @@ function exportCsv(list) {
 
 /** A record's details, photos and (for the reviewer) Approve / Return / Edit, drawn into the side panel or a pop-up. */
 async function renderDetail(box, r, canReview, close, nav) {
-  const paths = [['photo_old', t('pOld')], ['photo_new', t('pNew')], ['photo_final', t('pFinal')], ['photo_seal_bottom', t('pSealBottom')], ['photo_seal_top', t('pSealTop')], ['photo_coupon', t('pCoupon')]].filter(([k]) => r[k]);
+  const paths = [['photo_old', t('pOld')], ['photo_new', t('pNew')], ['photo_final', t('pFinal')], ['photo_seal_top', t('pSealTop')], ['photo_seal_bottom', t('pSealBottom')], ['photo_coupon', t('pCoupon')]].filter(([k]) => r[k]);
   box.innerHTML = `<div class="db"><p class="hint">${t('loading')}</p></div>`;
   const { data: urls } = paths.length ? await sb.storage.from(BUCKET).createSignedUrls(paths.map(([k]) => r[k]), 3600) : { data: [] };
   const urlOf = (p) => ((urls || []).find((u) => u.path === p) || {}).signedUrl;
-  const kv = [[t('account'), r.customer_account], [t('cname'), r.customer_name], [t('mtype'), t(r.meter_type)], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer],
+  const kv = [[t('technician'), r.technician], [t('account'), r.customer_account], [t('cname'), r.customer_name], [t('mtype'), t(r.meter_type)], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer],
     [t('newSerial'), r.new_serial], [t('oldSerial'), r.old_serial], [t('oldReading'), r.old_reading], [t('newReading'), r.new_reading]].filter(([, v]) => v !== null && v !== undefined && v !== '');
   box.innerHTML = `<div class="dh"><div class="t"><b>${esc(r.task_id)}</b><span style="display:flex;gap:8px;align-items:center">${nav ? `<span class="nv"><button class="ghost small" id="pv" aria-label="${t('prevRec')}" title="${t('prevRec')}" ${nav.prev ? '' : 'disabled'}>${ic('chevl')}</button><span class="hint" dir="ltr">${nav.n} / ${nav.total}</span><button class="ghost small" id="nx" aria-label="${t('nextRec')}" title="${t('nextRec')}" ${nav.next ? '' : 'disabled'}>${ic('chevr')}</button></span>` : ''}<span class="chip ${r.status}">${t(r.status)}</span>${close ? `<button class="ghost small" id="cl" aria-label="${t('close')}">${ic('x')}</button>` : ''}</span></div>
      <div class="mm">${esc(r._by || '')}${r._by ? ' · ' : ''}${esc(r.team)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></div></div>
@@ -488,7 +489,7 @@ async function openRecord(id, list = records, canReview = true) {
 }
 
 /* ---------- Office: correct a record's typed details ---------- */
-const EDIT_FIELDS = [['team', 'team'], ['customer_account', 'account'], ['customer_name', 'cname'], ['area', 'area'], ['feeder', 'feeder'], ['transformer', 'transformer'],
+const EDIT_FIELDS = [['team', 'team'], ['technician', 'technician'], ['customer_account', 'account'], ['customer_name', 'cname'], ['area', 'area'], ['feeder', 'feeder'], ['transformer', 'transformer'],
   ['old_serial', 'oldSerial'], ['old_reading', 'oldReading'], ['new_serial', 'newSerial'], ['notes', 'notes']];
 const EDIT_REQUIRED = ['team', 'customer_account', 'area', 'feeder', 'transformer', 'new_serial'];
 function editRecord(r) {
@@ -497,7 +498,7 @@ function editRecord(r) {
     ? `<label for="e-${k}">${t(l)}</label><textarea id="e-${k}">${esc(r[k] ?? '')}</textarea>`
     : k === 'team'
       ? `<label for="e-team">${t('team')} <span class="req">*</span></label><select id="e-team">${[...new Set([r.team, ...options.team.map((o) => o.value)])].map((v) => `<option ${v === r.team ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`
-      : `<label for="e-${k}">${t(l)}${EDIT_REQUIRED.includes(k) ? ' <span class="req">*</span>' : ''}</label><input id="e-${k}" value="${esc(r[k] ?? '')}" ${k === 'feeder' ? 'list="dl-feeder"' : k === 'transformer' ? 'list="dl-transformer"' : ''} autocomplete="off">`;
+      : `<label for="e-${k}">${t(l)}${EDIT_REQUIRED.includes(k) ? ' <span class="req">*</span>' : ''}</label><input id="e-${k}" value="${esc(r[k] ?? '')}" ${['customer_account', 'old_serial', 'new_serial'].includes(k) ? 'inputmode="numeric"' : k === 'old_reading' ? 'inputmode="decimal"' : ''} ${k === 'feeder' ? 'list="dl-feeder"' : k === 'transformer' ? 'list="dl-transformer"' : ''} autocomplete="off">`;
   el.innerHTML = `<div class="box pad"><h3>${t('editDetails')} · ${esc(r.task_id)}</h3>
    ${EDIT_FIELDS.map(([k, l]) => inp(k, l)).join('')}
    <label>${t('mtype')} <span class="req">*</span></label>
@@ -514,7 +515,7 @@ function editRecord(r) {
     for (const [k, l] of EDIT_FIELDS) if (EDIT_REQUIRED.includes(k) && !String(v[k]).trim()) { err.textContent = `${t('required')}: ${t(l)}`; return; }
     const old = num(v.old_reading); if (Number.isNaN(old)) { err.textContent = `${t('required')}: ${t('oldReading')}`; return; }
     const mt = el.querySelector('input[name=e-mtype]:checked');
-    const row = { team: v.team, customer_account: digits(v.customer_account), customer_name: v.customer_name.trim() || null, area: v.area.trim(),
+    const row = { team: v.team, technician: v.technician.trim() || null, customer_account: digits(v.customer_account), customer_name: v.customer_name.trim() || null, area: v.area.trim(),
       feeder: v.feeder.trim(), transformer: v.transformer.trim(), meter_type: mt ? mt.value : r.meter_type, old_serial: digits(v.old_serial) || null,
       old_reading: old, new_serial: digits(v.new_serial), notes: v.notes.trim() || null };
     $('#es', el).disabled = true;
