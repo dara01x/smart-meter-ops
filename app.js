@@ -28,7 +28,7 @@ const T = {
     dupSerial: 'This new meter serial number is already registered.', failed: 'Could not send. Check the internet and try again.',
     status: 'Status', pending: 'Pending', approved: 'Approved', returned: 'Returned',
     empty: 'Nothing here yet.', search: 'Search...', all: 'All', exportCsv: 'Export to Excel',
-    editDetails: 'Edit details', save: 'Save', cancel: 'Cancel', saved: 'Saved.', approve: 'Approve', returnIt: 'Return', reason: 'Reason / note', close: 'Close', when: 'Date',
+    prevRec: 'Previous', nextRec: 'Next', editDetails: 'Edit details', save: 'Save', cancel: 'Cancel', saved: 'Saved.', approve: 'Approve', returnIt: 'Return', reason: 'Reason / note', close: 'Close', when: 'Date',
     by: 'Submitted by', reviewNote: 'Review note', addValue: 'Add', feeders: 'Feeders', transformers: 'Transformers', teams: 'Teams',
     newValue: 'New value', lang: 'عربي', loading: 'Loading...', ofLabel: 'of', needReason: 'Please write the reason for returning.',
     lat: 'Latitude', lng: 'Longitude',
@@ -57,7 +57,7 @@ const T = {
     dupSerial: 'الرقم التسلسلي للعداد الجديد مسجل مسبقاً.', failed: 'تعذر الإرسال. تحقق من الإنترنت وحاول مرة أخرى.',
     status: 'الحالة', pending: 'قيد المراجعة', approved: 'مقبول', returned: 'معاد',
     empty: 'لا يوجد شيء بعد.', search: 'بحث...', all: 'الكل', exportCsv: 'تصدير إلى Excel',
-    editDetails: 'تعديل البيانات', save: 'حفظ', cancel: 'إلغاء', saved: 'تم الحفظ.', approve: 'قبول', returnIt: 'إرجاع', reason: 'السبب / ملاحظة', close: 'إغلاق', when: 'التاريخ',
+    prevRec: 'السابق', nextRec: 'التالي', editDetails: 'تعديل البيانات', save: 'حفظ', cancel: 'إلغاء', saved: 'تم الحفظ.', approve: 'قبول', returnIt: 'إرجاع', reason: 'السبب / ملاحظة', close: 'إغلاق', when: 'التاريخ',
     by: 'أرسله', reviewNote: 'ملاحظة المراجعة', addValue: 'إضافة', feeders: 'المغذيات', transformers: 'المحولات', teams: 'الفرق',
     newValue: 'قيمة جديدة', lang: 'English', loading: 'جارٍ التحميل...', ofLabel: 'من', needReason: 'يرجى كتابة سبب الإرجاع.',
     lat: 'خط العرض', lng: 'خط الطول',
@@ -123,7 +123,7 @@ const ICONS = {
   pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   note: '<path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/>', send: '<path d="M4 12l16-8-6 16-3-7z"/>', check: '<path d="M5 12l5 5 9-10"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', undo: '<path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 0 10h-2"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
-  dl: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'
+  chevl: '<path d="M15 5l-7 7 7 7"/>', chevr: '<path d="M9 5l7 7-7 7"/>', dl: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'
 };
 const ic = (k) => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 const plural = (n, one, two, few, many) => (lang !== 'ar' ? `${n} ${n === 1 ? one : many}` : n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`);
@@ -412,11 +412,11 @@ function drawRecords() {
   m.querySelectorAll('.kp button').forEach((b) => (b.onclick = () => { filter.status = b.dataset.st; drawRecords(); }));
   $('#ex').onclick = () => exportCsv(list);
   const canReview = profile.role !== 'viewer';
-  const open = (id) => { if (wideScreen()) { selected = id; drawRecords(); } else openRecord(id, records, canReview); };
+  const open = (id) => { if (wideScreen()) { selected = id; drawRecords(); } else openRecord(id, list, canReview); };
   m.querySelectorAll('.rc').forEach((el) => (el.onclick = () => open(el.dataset.id)));
   m.querySelectorAll('tr.click').forEach((tr) => { tr.onclick = () => open(tr.dataset.id); tr.onkeydown = (e) => { if (e.key === 'Enter') open(tr.dataset.id); }; });
   const rp = $('#rp'); const sel = records.find((r) => r.id === selected);
-  if (sel) renderDetail(rp, sel, canReview, null);
+  if (sel) renderDetail(rp, sel, canReview, null, navFor(list, sel.id, (id) => { selected = id; drawRecords(); }));
   else rp.innerHTML = `<div class="empty">${ic('list')}<div>${t('pickRecord')}</div></div>`;
 }
 function exportCsv(list) {
@@ -428,14 +428,14 @@ function exportCsv(list) {
 }
 
 /** A record's details, photos and (for the reviewer) Approve / Return / Edit, drawn into the side panel or a pop-up. */
-async function renderDetail(box, r, canReview, close) {
+async function renderDetail(box, r, canReview, close, nav) {
   const paths = [['photo_old', t('pOld')], ['photo_new', t('pNew')], ['photo_final', t('pFinal')], ['photo_seal_bottom', t('pSealBottom')], ['photo_seal_top', t('pSealTop')], ['photo_coupon', t('pCoupon')]].filter(([k]) => r[k]);
   box.innerHTML = `<div class="db"><p class="hint">${t('loading')}</p></div>`;
   const { data: urls } = paths.length ? await sb.storage.from(BUCKET).createSignedUrls(paths.map(([k]) => r[k]), 3600) : { data: [] };
   const urlOf = (p) => ((urls || []).find((u) => u.path === p) || {}).signedUrl;
   const kv = [[t('account'), r.customer_account], [t('cname'), r.customer_name], [t('mtype'), t(r.meter_type)], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer],
     [t('newSerial'), r.new_serial], [t('oldSerial'), r.old_serial], [t('oldReading'), r.old_reading], [t('newReading'), r.new_reading]].filter(([, v]) => v !== null && v !== undefined && v !== '');
-  box.innerHTML = `<div class="dh"><div class="t"><b>${esc(r.task_id)}</b><span style="display:flex;gap:8px;align-items:center"><span class="chip ${r.status}">${t(r.status)}</span>${close ? `<button class="ghost small" id="cl" aria-label="${t('close')}">${ic('x')}</button>` : ''}</span></div>
+  box.innerHTML = `<div class="dh"><div class="t"><b>${esc(r.task_id)}</b><span style="display:flex;gap:8px;align-items:center">${nav ? `<span class="nv"><button class="ghost small" id="pv" aria-label="${t('prevRec')}" title="${t('prevRec')}" ${nav.prev ? '' : 'disabled'}>${ic('chevl')}</button><span class="hint" dir="ltr">${nav.n} / ${nav.total}</span><button class="ghost small" id="nx" aria-label="${t('nextRec')}" title="${t('nextRec')}" ${nav.next ? '' : 'disabled'}>${ic('chevr')}</button></span>` : ''}<span class="chip ${r.status}">${t(r.status)}</span>${close ? `<button class="ghost small" id="cl" aria-label="${t('close')}">${ic('x')}</button>` : ''}</span></div>
      <div class="mm">${esc(r._by || '')}${r._by ? ' · ' : ''}${esc(r.team)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></div></div>
    <div class="db"><span class="lab" style="margin-top:0">${t('details')}</span>
     <div class="kv">${kv.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}
@@ -448,6 +448,7 @@ async function renderDetail(box, r, canReview, close) {
    ${canReview ? `<div class="df"><div class="rw"><button class="primary okb" id="ap">${ic('check')}${t('approve')}</button><button class="ghost bad" id="rt">${ic('undo')}${t('returnIt')}</button></div>
      <button class="ghost" id="ed">${ic('pen')}${t('editDetails')}</button></div>` : ''}`;
   if (close) $('#cl', box).onclick = close;
+  if (nav) { if (nav.prev) $('#pv', box).onclick = nav.prev; if (nav.next) $('#nx', box).onclick = nav.next; }
   if (!canReview) return;
   const review = async (status) => {
     const note = $('#rn', box).value.trim();
@@ -460,14 +461,30 @@ async function renderDetail(box, r, canReview, close) {
   $('#ap', box).onclick = () => review('approved'); $('#rt', box).onclick = () => review('returned');
   $('#ed', box).onclick = () => { if (close) close(); editRecord(r); };
 }
+/** Previous / Next through the list as it is shown now (same filters and order). */
+function navFor(list, id, go) {
+  const i = list.findIndex((x) => x.id === id); if (i < 0) return null;
+  return { n: i + 1, total: list.length, prev: i > 0 ? () => go(list[i - 1].id) : null, next: i < list.length - 1 ? () => go(list[i + 1].id) : null };
+}
 async function openRecord(id, list = records, canReview = true) {
-  const r = list.find((x) => x.id === id); if (!r) return;
+  if (!list.find((x) => x.id === id)) return;
   const el = document.createElement('div'); el.className = 'modal';
   el.innerHTML = '<div class="box"></div>';
   document.body.appendChild(el);
-  const close = () => el.remove();
+  const close = () => { document.removeEventListener('keydown', onKey); el.remove(); };
   el.onclick = (e) => { if (e.target === el) close(); };
-  await renderDetail($('.box', el), r, canReview, close);
+  let cur = id;
+  const show = () => renderDetail($('.box', el), list.find((x) => x.id === cur), canReview, close, navFor(list, cur, (nid) => { cur = nid; show(); }));
+  const onKey = (e) => {
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''))) return;
+    const nv = navFor(list, cur, (nid) => { cur = nid; show(); }); if (!nv) return;
+    const rtl = document.body.dir === 'rtl';
+    if (e.key === 'Escape') close();
+    else if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft') && nv.prev) nv.prev();
+    else if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight') && nv.next) nv.next();
+  };
+  document.addEventListener('keydown', onKey);
+  await show();
 }
 
 /* ---------- Office: correct a record's typed details ---------- */
