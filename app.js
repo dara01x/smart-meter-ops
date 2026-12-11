@@ -32,6 +32,14 @@ const T = {
     by: 'Submitted by', reviewNote: 'Review note', addValue: 'Add', feeders: 'Feeders', transformers: 'Transformers', teams: 'Teams',
     newValue: 'New value', lang: 'عربي', loading: 'Loading...', ofLabel: 'of', needReason: 'Please write the reason for returning.',
     lat: 'Latitude', lng: 'Longitude',
+    encT: 'Encroachment customer', encS: 'No account number · pays for the meter', phone: 'Customer phone number', phoneH: '11 digits starting with 07', s6: 'Payment', plan: 'How they pay', p1: 'In full', p2: '2 instalments', p3: '3 instalments', each: 'each',
+    sched: 'Payment plan', nowLbl: 'Taken now', dueOn: 'Due', gotIt: 'I received the first payment from the customer', rcpt: 'Receipt number', encBadge: 'Encroachment', sentEnc: 'Saved as {no}. First payment recorded.',
+    needPhone: 'The phone must be 11 digits starting with 07.', needPlan: 'Choose how the customer pays.', needGot: 'Confirm that you received the first payment.',
+    payTab: 'Payments', paidW: 'Paid', leftW: 'Left', nextW: 'Next', owe: 'Still owes', late: 'Overdue', paidAll: 'Paid in full', received: 'Received', remain: 'Left to collect', allPlans: 'All plans', searchPay: 'Search by name, phone, meter or installation number...',
+    colNo: 'Installation No.', colCust: 'Customer', colPhone: 'Phone', colMeter: 'Meter number', colPlan: 'Plan', colNext: 'Next due', instW: 'Instalments', instN: 'Instalment {i} of {n}', atInstall: 'Taken at installation', dueWord: 'Due',
+    paidOn: 'Paid', lateD: '{n} days overdue', record: 'Record payment', recordT: 'Record instalment {i} of {n}', amountW: 'Amount', fixedAmt: 'The instalment amount is fixed', dateRecv: 'Date received', noteW: 'Note',
+    saveP: 'Save payment', cancelP: 'Cancel this payment', cancelWhy: 'Why is it cancelled?', cancelDo: 'Cancel payment', historyW: 'History', logPaid: 'Paid', logCancelled: 'Cancelled', installedOn: 'Installed on', photosW: 'Installation photos', callW: 'Call',
+    plansT: 'Encroachment payment plans', plansHint: 'Amount of each instalment (IQD). Changing it affects new customers only.', onePlan: 'In full', twoPlan: '2 instalments', threePlan: '3 instalments', failedPay: 'Could not save. Check the details and try again.',
     createAccount: 'Create account', haveAccount: 'I already have an account', noAccount: 'New here? Create an account', fullName: 'Full name', teamCode: 'Team code',
     signUp: 'Create account', wrongCode: 'Wrong team code, or details already used. Check and try again.', emailUsed: 'This email already has an account. Sign in instead.',
     checkEmail: 'Account created. Check your email to confirm it, then sign in.', passShort: 'The password must have at least 8 characters.', fillAll: 'Please fill in every box.'
@@ -61,6 +69,14 @@ const T = {
     by: 'أرسله', reviewNote: 'ملاحظة المراجعة', addValue: 'إضافة', feeders: 'المغذيات', transformers: 'المحولات', teams: 'الفرق',
     newValue: 'قيمة جديدة', lang: 'English', loading: 'جارٍ التحميل...', ofLabel: 'من', needReason: 'يرجى كتابة سبب الإرجاع.',
     lat: 'خط العرض', lng: 'خط الطول',
+    encT: 'مشترك تجاوز', encS: 'بدون رقم حساب · يدفع ثمن العداد', phone: 'رقم هاتف المشترك', phoneH: '11 رقماً تبدأ بـ 07', s6: 'الدفع', plan: 'طريقة الدفع', p1: 'كامل', p2: 'دفعتان', p3: '3 دفعات', each: 'لكل دفعة',
+    sched: 'جدول الدفع', nowLbl: 'تُستلم الآن', dueOn: 'تستحق', gotIt: 'استلمت الدفعة الأولى من المشترك', rcpt: 'رقم الوصل', encBadge: 'تجاوز', sentEnc: 'تم الحفظ برقم {no}. سُجّلت الدفعة الأولى.',
+    needPhone: 'الهاتف يجب أن يكون 11 رقماً تبدأ بـ 07.', needPlan: 'اختر طريقة الدفع.', needGot: 'أكّد أنك استلمت الدفعة الأولى.',
+    payTab: 'الدفعات', paidW: 'مدفوع', leftW: 'متبقٍ', nextW: 'القادمة', owe: 'عليه أقساط', late: 'متأخر', paidAll: 'مسدد بالكامل', received: 'المستلم', remain: 'المتبقي', allPlans: 'كل طرق الدفع', searchPay: 'بحث بالاسم أو الهاتف أو رقم العداد أو رقم التركيب...',
+    colNo: 'رقم التركيب', colCust: 'المشترك', colPhone: 'الهاتف', colMeter: 'رقم العداد', colPlan: 'الطريقة', colNext: 'القادمة', instW: 'الدفعات', instN: 'الدفعة {i} من {n}', atInstall: 'استُلمت عند التركيب', dueWord: 'تستحق',
+    paidOn: 'دُفعت', lateD: 'متأخر {n} يوماً', record: 'تسجيل دفعة', recordT: 'تسجيل الدفعة {i} من {n}', amountW: 'المبلغ', fixedAmt: 'مبلغ الدفعة ثابت', dateRecv: 'تاريخ الاستلام', noteW: 'ملاحظة',
+    saveP: 'حفظ الدفعة', cancelP: 'إلغاء هذه الدفعة', cancelWhy: 'لماذا تُلغى؟', cancelDo: 'إلغاء الدفعة', historyW: 'السجل', logPaid: 'دفعة', logCancelled: 'إلغاء', installedOn: 'تاريخ التركيب', photosW: 'صور التركيب', callW: 'اتصال',
+    plansT: 'خطط دفع التجاوزات', plansHint: 'مبلغ كل دفعة (د.ع). التغيير يخص المشتركين الجدد فقط.', onePlan: 'كامل', twoPlan: 'دفعتان', threePlan: '3 دفعات', failedPay: 'تعذر الحفظ. تحقق من البيانات وحاول مرة أخرى.',
     createAccount: 'إنشاء حساب', haveAccount: 'لدي حساب بالفعل', noAccount: 'جديد هنا؟ أنشئ حساباً', fullName: 'الاسم الكامل', teamCode: 'رمز الفريق',
     signUp: 'إنشاء حساب', wrongCode: 'رمز الفريق خاطئ أو البيانات مستخدمة. تحقق وحاول مرة أخرى.', emailUsed: 'هذا البريد لديه حساب بالفعل. سجّل الدخول.',
     checkEmail: 'تم إنشاء الحساب. تحقق من بريدك لتأكيده ثم سجّل الدخول.', passShort: 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.', fillAll: 'يرجى ملء جميع الحقول.'
@@ -83,6 +99,7 @@ function applyLang() { document.documentElement.lang = lang; document.body.dir =
 let session = null, profile = null, tab = 'new', options = { team: [], feeder: [], transformer: [] };
 const NO_PHOTOS = { old: null, new: null, final: null, seal_bottom: null, seal_top: null, coupon: null };
 let gps = null, photos = { ...NO_PHOTOS }, formMsg = null, sending = false;
+let plans = { 1: 462500, 2: 231250, 3: 154000 }, enc = { on: false, plan: 0, got: false }, payRows = [], payFilter = { status: '', q: '', team: '', plan: '' }, paySel = null;
 let records = [], filter = { q: '', status: '', team: '', mtype: '', from: '', to: '' };
 
 /* ---------- Boot ---------- */
@@ -100,11 +117,16 @@ async function afterLogin() {
   profile = data;
   if (error || !profile) { renderLogin(t('noProfile')); await sb.auth.signOut(); return; }
   await loadOptions();
-  tab = ['office', 'viewer'].includes(profile.role) ? 'records' : 'new';
+  tab = profile.role === 'payments' ? 'pay' : ['office', 'viewer'].includes(profile.role) ? 'records' : 'new';
   renderShell();
 }
 
+async function loadPlans() {
+  const { data } = await sb.from('encroachment_plans').select('instalments,amount_each');
+  (data || []).forEach((p) => { plans[p.instalments] = p.amount_each; });
+}
 async function loadOptions() {
+  await loadPlans();
   // One request per list: the database answers at most 1,000 rows per request, and transformers alone are near that.
   options = { team: [], feeder: [], transformer: [] };
   await Promise.all(Object.keys(options).map(async (kind) => {
@@ -123,7 +145,7 @@ const ICONS = {
   pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   note: '<path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/>', send: '<path d="M4 12l16-8-6 16-3-7z"/>', check: '<path d="M5 12l5 5 9-10"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', undo: '<path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 0 10h-2"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
-  chevl: '<path d="M15 5l-7 7 7 7"/>', chevr: '<path d="M9 5l7 7-7 7"/>', dl: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'
+  chevl: '<path d="M15 5l-7 7 7 7"/>', chevr: '<path d="M9 5l7 7-7 7"/>', dl: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>', cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'
 };
 const ic = (k) => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 const plural = (n, one, two, few, many) => (lang !== 'ar' ? `${n} ${n === 1 ? one : many}` : n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`);
@@ -172,11 +194,12 @@ async function renderLogin(err, mode = 'in', keep = {}) {
 /* ---------- Shell ---------- */
 function renderShell() {
   applyLang();
-  const office = profile.role !== 'supervisor';
-  const viewer = profile.role === 'viewer';
+  const payer = profile.role === 'payments', viewer = profile.role === 'viewer';
+  const office = profile.role !== 'supervisor' && !payer;
   const tabs = [];
-  if (!['office', 'viewer'].includes(profile.role)) tabs.push(['new', t('newInst'), 'plus'], ['mine', t('myRecords'), 'list']);
+  if (!['office', 'viewer', 'payments'].includes(profile.role)) tabs.push(['new', t('newInst'), 'plus'], ['mine', t('myRecords'), 'list']);
   if (office) tabs.push(['records', t('records'), 'list']);
+  if (payer || profile.role === 'admin') tabs.push(['pay', t('payTab'), 'cash']);
   if (office && !viewer) tabs.push(['lists', t('lists'), 'gear']);
   const initial = esc((profile.full_name || '?').trim().charAt(0));
   app.innerHTML = `<header class="hd"><div class="in"><div class="r"><span class="lg"><img src="logo.svg" alt=""></span><span class="nm"><b>${t('title')}</b><small>${esc(profile.full_name || '')}</small></span>
@@ -187,7 +210,7 @@ function renderShell() {
   $('#lg').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); renderShell(); };
   $('#so').onclick = async () => { await sb.auth.signOut(); profile = null; renderLogin(); };
   app.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => { tab = b.dataset.t; formMsg = null; renderShell(); }));
-  if (tab === 'new') renderForm(); else if (tab === 'mine') renderMine(); else if (tab === 'records') renderRecords(); else renderLists();
+  if (tab === 'new') renderForm(); else if (tab === 'mine') renderMine(); else if (tab === 'records') renderRecords(); else if (tab === 'pay') renderPay(); else renderLists();
 }
 
 /* ---------- New installation form ---------- */
@@ -212,8 +235,10 @@ function renderForm() {
     <label for="team">${t('team')} <span class="req">*</span></label>
     <select id="team"><option value="">${t('select')}</option>${teamOpts}</select>
     ${field('technician', t('technician'))}
-    ${field('account', t('account'), '', true, 'text', 'numeric')}
-    ${field('cname', t('cname'), '', false)}
+    <label class="swr"><span class="x"><b>${t('encT')}</b><span>${t('encS')}</span></span><input type="checkbox" id="enc" ${enc.on ? 'checked' : ''}><span class="tg"></span></label>
+    <label for="account">${t('account')} <span id="accstar"></span></label><input id="account" type="text" inputmode="numeric" autocomplete="off">
+    <label for="cname">${t('cname')} <span id="namestar"></span></label><input id="cname" type="text" autocomplete="off">
+    <div id="encPhone">${field('phone', t('phone'), 'dir="ltr"', true, 'tel', 'numeric')}<p class="hint">${t('phoneH')}</p></div>
     ${field('area', t('area'))}
     <div class="row"><div>${field('feeder', t('feeder'), 'list="dl-feeder"')}</div><div>${field('transformer', t('transformer'), 'list="dl-transformer"')}</div></div>
     ${datalist('dl-feeder', 'feeder')}${datalist('dl-transformer', 'transformer')}
@@ -224,6 +249,12 @@ function renderForm() {
     <div class="row"><div>${field('old_serial', t('oldSerial'), '', false, 'text', 'numeric')}</div><div>${field('old_reading', t('oldReading'), '', false, 'text', 'decimal')}</div></div>
     ${field('new_serial', t('newSerial'), '', true, 'text', 'numeric')}
    </div>
+   <div class="card enc" id="encPay"><div class="sh"><span class="ti c6">${ic('cash')}</span><b>${t('s6')}</b><span class="cnt">${t('encBadge')}</span></div>
+    <label>${t('plan')} <span class="req">*</span></label>
+    <div class="opts">${[1, 2, 3].map((p) => `<label><input type="radio" name="plan" value="${p}" ${enc.plan === p ? 'checked' : ''}>${t('p' + p)}<small>${money(p === 1 ? plans[1] : plans[p])}${p > 1 ? ' ' + t('each') : ''}</small></label>`).join('')}</div>
+    <div id="sched"></div>
+    <label class="ck"><input type="checkbox" id="got" ${enc.got ? 'checked' : ''}><i></i><span id="gotT"></span></label>
+    ${field('receipt', t('rcpt'), 'inputmode="numeric" dir="ltr"', false)}</div>
    <div class="card">${sec(3, 'c3', 'pin', t('gps'))}<button type="button" class="gpsb" id="gpsb"></button></div>
    <div class="card">${sec(4, 'c4', 'cam', t('photos'), '<span class="cnt" id="pcount" dir="ltr"></span>')}
     <div class="pg">${PHOTO_LIST.map(([k, l, r]) => photoTile(k, t(l), r)).join('')}</div>
@@ -233,7 +264,10 @@ function renderForm() {
   </form>
   <div class="sendbar"><div class="in"><span class="pr"><b id="left"></b><span class="bar"><i id="barf"></i></span></span>
    <button class="primary gold" id="sub" form="f" type="submit">${ic('send')}${t('submit')}</button></div></div>`;
-  paintGps();
+  paintGps(); paintEnc();
+  $('#enc').onchange = (e) => { enc.on = e.target.checked; if (!enc.on) { enc.plan = 0; enc.got = false; } paintEnc(); paintLeft(); };
+  m.querySelectorAll('input[name=plan]').forEach((r) => (r.onchange = () => { enc.plan = Number(r.value); paintEnc(); paintLeft(); }));
+  $('#got').onchange = (e) => { enc.got = e.target.checked; paintLeft(); };
   $('#gpsb').onclick = getGps;
   m.querySelectorAll('input[type=file]').forEach((inp) => (inp.onchange = onPhoto));
   $('#f').onsubmit = submitForm;
@@ -241,14 +275,31 @@ function renderForm() {
   paintLeft();
 }
 
+const money = (n) => `<bdi dir="ltr">${Number(n).toLocaleString('en-US')}</bdi> ${lang === 'ar' ? 'د.ع' : 'IQD'}`;
+const plusMonths = (iso, k) => { const [y, m, d] = iso.split('-').map(Number); const last = new Date(Date.UTC(y, m + k, 0)).getUTCDate(); const x = new Date(Date.UTC(y, m - 1 + k, Math.min(d, last))); return x.toISOString().slice(0, 10); };
+const dmy = (iso) => iso.split('-').reverse().join('/');
+const cleanPhone = (s) => digits(s).replace(/[\s\-()]/g, '').replace(/^(\+|00)?964/, '0');
+/** Shows or hides the encroachment parts of the form and fills the plan's schedule. */
+function paintEnc() {
+  const on = enc.on;
+  $('#encPhone').hidden = !on; $('#encPay').hidden = !on;
+  $('#accstar').innerHTML = on ? `<span class="op">(${t('optional')})</span>` : '<span class="req">*</span>';
+  $('#namestar').innerHTML = on ? '<span class="req">*</span>' : `<span class="op">(${t('optional')})</span>`;
+  const sc = $('#sched'), p = enc.plan;
+  if (!on || !p) { sc.innerHTML = ''; $('#gotT').textContent = t('gotIt'); return; }
+  const today = iraqDate(new Date().toISOString());
+  sc.innerHTML = `<span class="lab">${t('sched')}</span>` + Array.from({ length: p }, (_, i) => `<div class="ins ${i ? '' : 'now'}"><span class="n">${i + 1}</span><span class="x"><b>${i ? `${t('dueOn')} <bdi dir="ltr">${dmy(plusMonths(today, i))}</bdi>` : t('nowLbl')}</b></span><span class="a">${money(plans[p])}</span></div>`).join('');
+  $('#gotT').innerHTML = `${t('gotIt')}: ${money(plans[p])}`;
+}
+
 /** What is still missing before the form can be sent, said in the bar at the bottom. */
 function paintLeft() {
   const left = $('#left'); if (!left) return;
   const v = readDraft();
-  const fields = ['team', 'technician', 'account', 'area', 'feeder', 'transformer', 'new_serial'].filter((k) => !String(v[k] || '').trim()).length + (v.mtype ? 0 : 1);
+  const fields = ['team', 'technician', ...(enc.on ? ['cname', 'phone'] : ['account']), 'area', 'feeder', 'transformer', 'new_serial'].filter((k) => !String(v[k] || '').trim()).length + (v.mtype ? 0 : 1) + (enc.on ? (enc.plan ? 0 : 1) + (enc.got ? 0 : 1) : 0);
   const need = PHOTO_LIST.filter(([k, , r]) => r || (k === 'old' && digits(v.old_serial))).map(([k]) => k);
   const ph = need.filter((k) => !photos[k]).length;
-  const total = 7 + need.length + 1, done = total - fields - ph - (gps ? 0 : 1);
+  const total = 7 + (enc.on ? 3 : 0) + need.length + 1, done = total - fields - ph - (gps ? 0 : 1);
   const parts = [];
   if (fields) parts.push(plural(fields, t('f1'), t('f2'), t('fFew'), t('fMany')));
   if (ph) parts.push(plural(ph, t('ph1'), t('ph2'), t('phFew'), t('phMany')));
@@ -289,10 +340,10 @@ async function onPhoto(e) {
     const blob = await shrink(file);
     if (photos[key]) URL.revokeObjectURL(photos[key].url);
     photos[key] = { blob, url: URL.createObjectURL(blob) };
-    const keep = readDraft(); renderForm(); writeDraft(keep);
+    const keep = readDraft(); renderForm(); writeDraft(keep); paintLeft();
   } catch { toast(t('failed')); }
 }
-const DRAFT_IDS = ['team', 'technician', 'account', 'cname', 'area', 'feeder', 'transformer', 'old_serial', 'old_reading', 'new_serial', 'notes'];
+const DRAFT_IDS = ['phone', 'receipt', 'team', 'technician', 'account', 'cname', 'area', 'feeder', 'transformer', 'old_serial', 'old_reading', 'new_serial', 'notes'];
 function readDraft() { const d = {}; DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el) d[i] = el.value; }); const r = document.querySelector('input[name=mtype]:checked'); d.mtype = r ? r.value : ''; return d; }
 function writeDraft(d) { DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el && d[i] !== undefined) el.value = d[i]; }); if (d.mtype) { const r = document.querySelector(`input[name=mtype][value=${d.mtype}]`); if (r) r.checked = true; } }
 
@@ -301,9 +352,14 @@ async function submitForm(e) {
   e.preventDefault(); if (sending) return;
   const err = $('#ferr'); err.textContent = '';
   const v = readDraft();
-  const need = [['team', t('team')], ['technician', t('technician')], ['account', t('account')], ['area', t('area')], ['feeder', t('feeder')], ['transformer', t('transformer')], ['new_serial', t('newSerial')]];
+  const need = [['team', t('team')], ['technician', t('technician')], ...(enc.on ? [['cname', t('cname')], ['phone', t('phone')]] : [['account', t('account')]]), ['area', t('area')], ['feeder', t('feeder')], ['transformer', t('transformer')], ['new_serial', t('newSerial')]];
   for (const [k, l] of need) if (!String(v[k] || '').trim()) { showErr(`${t('required')}: ${l}`); $('#' + k).focus(); return; }
   if (!v.mtype) { showErr(`${t('required')}: ${t('mtype')}`); return; }
+  if (enc.on) {
+    if (!/^07[0-9]{9}$/.test(cleanPhone(v.phone))) { showErr(t('needPhone')); $('#phone').focus(); return; }
+    if (!enc.plan) { showErr(t('needPlan')); return; }
+    if (!enc.got) { showErr(t('needGot')); return; }
+  }
   const oldReading = num(v.old_reading);
   if (Number.isNaN(oldReading)) { showErr(`${t('required')}: ${t('oldReading')}`); return; }
   if (!gps) { showErr(t('needGps')); return; }
@@ -331,10 +387,12 @@ async function submitForm(e) {
       photo_old: paths.old || null, photo_new: paths.new, photo_final: paths.final,
       photo_seal_bottom: paths.seal_bottom || null, photo_seal_top: paths.seal_top || null, photo_coupon: paths.coupon || null, notes: v.notes.trim() || null
     };
+    if (enc.on) Object.assign(row, { is_encroachment: true, customer_phone: cleanPhone(v.phone), payment_plan: enc.plan, first_receipt_no: digits(v.receipt) || null });
     const { data: saved, error } = await sb.from('installations').insert(row).select('task_id').single();
     if (error) throw error;
     photos = { ...NO_PHOTOS }; gps = null;
-    formMsg = { ok: true, text: saved && saved.task_id ? t('sentNo').replace('{no}', saved.task_id) : t('sent') };
+    formMsg = { ok: true, text: saved && saved.task_id ? t(enc.on ? 'sentEnc' : 'sentNo').replace('{no}', saved.task_id) : t('sent') };
+    enc = { on: false, plan: 0, got: false };
     sending = false; renderForm(); window.scrollTo(0, 0);
   } catch (x) {
     sending = false; $('#sub').disabled = false; $('#sub').innerHTML = `${ic('send')}${t('submit')}`;
@@ -347,9 +405,15 @@ async function renderMine() {
   const m = $('#main'); m.className = ''; m.innerHTML = `<p class="hint">${t('loading')}</p>`;
   const { data, error } = await sb.from('installations').select('*').eq('submitted_by', session.user.id).order('submitted_at', { ascending: false }).limit(100);
   if (error) { m.innerHTML = `<div class="msg bad">${ic('alert')}<span>${t('failed')}</span></div>`; return; }
-  const n = (s) => data.filter((r) => r.status === s).length;
+  const n = (s) => data.filter((r) => r.status === s && !r.is_encroachment).length;
+  const encIds = data.filter((r) => r.is_encroachment).map((r) => r.id);
+  const pays = {};
+  if (encIds.length) { const { data: pr } = await sb.from('encroachment_payments').select('installation_id,amount,paid_on').in('installation_id', encIds); (pr || []).forEach((p) => { const o = pays[p.installation_id] || (pays[p.installation_id] = { paid: 0, left: 0 }); if (p.paid_on) o.paid += p.amount; else o.left += p.amount; }); }
+  const encCard = (r) => { const p = pays[r.id] || { paid: 0, left: 0 }; const tot = p.paid + p.left || 1; return `<button class="rc enc" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span class="chip enc">${t('encBadge')}</span></span>
+     <span class="s">${esc(r.new_serial)}</span><span class="m2">${esc(r.customer_name || '')} · <bdi dir="ltr">${esc(r.customer_phone || '')}</bdi></span>
+     <span class="m2">${t('paidW')} ${money(p.paid)} · ${t('leftW')} ${money(p.left)}</span><span class="prog"><i style="width:${Math.round((p.paid / tot) * 100)}%"></i></span></button>`; };
   m.innerHTML = `<div class="sum"><div class="p"><b>${n('pending')}</b><span>${t('pending')}</span></div><div class="a"><b>${n('approved')}</b><span>${t('approved')}</span></div><div class="r"><b>${n('returned')}</b><span>${t('returned')}</span></div></div>
-   ${data.length ? data.map((r) => `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span class="chip ${r.status}">${t(r.status)}</span></span>
+   ${data.length ? data.map((r) => r.is_encroachment ? encCard(r) : `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b>${statusChip(r)}</span>
      <span class="s">${esc(r.new_serial)}</span><span class="m2">${esc(r.area)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></span>
      ${r.review_note ? `<span class="why ${r.status === 'returned' ? '' : 'note'}" style="display:block">${t('reviewNote')}: ${esc(r.review_note)}</span>` : ''}</button>`).join('') : `<p class="hint">${t('empty')}</p>`}`;
   m.querySelectorAll('.rc').forEach((el) => (el.onclick = () => openRecord(el.dataset.id, data, false)));
@@ -361,7 +425,9 @@ const wideScreen = () => window.matchMedia('(min-width: 1000px)').matches;
 const narrow = () => window.matchMedia('(max-width: 699px)').matches;
 async function renderRecords() {
   const m = $('#main'); m.className = 'wide'; m.innerHTML = `<p class="hint">${t('loading')}</p>`;
-  const { data, error } = await sb.from('installations').select('*').order('submitted_at', { ascending: false }).limit(2000);
+  let q = sb.from('installations').select('*').order('submitted_at', { ascending: false }).limit(2000);
+  if (profile.role !== 'viewer') q = q.eq('is_encroachment', false);
+  const { data, error } = await q;
   if (error) { m.innerHTML = `<div class="msg bad">${ic('alert')}<span>${t('failed')}</span></div>`; return; }
   records = data;
   const names = await profileNames(records.map((r) => r.submitted_by));
@@ -397,9 +463,9 @@ function drawRecords() {
      <button class="ghost small" id="dtoday">${t('today')}</button>${filter.from || filter.to ? `<button class="ghost small" id="dclr" aria-label="${t('clearDates')}">${ic('x')}</button>` : ''}</span>
     <button class="ghost" id="ex">${ic('dl')}${t('exportCsv')}</button></div>
    <p class="hint" style="margin:0 0 8px">${list.length} ${t('ofLabel')} ${records.length}</p>
-   ${narrow() ? `<div>${list.map((r) => `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span class="chip ${r.status}">${t(r.status)}</span></span>
+   ${narrow() ? `<div>${list.map((r) => `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b>${statusChip(r)}</span>
      <span class="s">${esc(r.new_serial)}</span><span class="m2">${esc(r.team)} · ${esc(r._by)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></span></button>`).join('')}</div>` : `<div class="scroll"><table class="tbl"><thead><tr><th>${t('taskId')}</th><th>${t('when')}</th><th>${t('team')}</th><th>${t('account')}</th><th>${t('newSerial')}</th><th>${t('area')}</th><th>${t('by')}</th><th>${t('status')}</th></tr></thead>
-   <tbody>${list.map((r) => `<tr class="click ${selected === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td><bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></td><td>${esc(r.team)}</td><td>${esc(r.customer_account)}</td><td>${esc(r.new_serial)}</td><td>${esc(r.area)}</td><td>${esc(r._by)}</td><td><span class="chip ${r.status}">${t(r.status)}</span></td></tr>`).join('')}</tbody></table></div>`}
+   <tbody>${list.map((r) => `<tr class="click ${selected === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td><bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></td><td>${esc(r.team)}</td><td>${esc(r.customer_account)}</td><td>${esc(r.new_serial)}</td><td>${esc(r.area)}</td><td>${esc(r._by)}</td><td>${statusChip(r)}</td></tr>`).join('')}</tbody></table></div>`}
    ${list.length ? '' : `<p class="hint">${t('empty')}</p>`}
   </div><aside class="rp" id="rp"></aside></div>`;
   $('#q').oninput = (e) => { filter.q = e.target.value; drawRecords(); };
@@ -420,8 +486,9 @@ function drawRecords() {
   if (sel) renderDetail(rp, sel, canReview, null, navFor(list, sel.id, (id) => { selected = id; drawRecords(); }));
   else rp.innerHTML = `<div class="empty">${ic('list')}<div>${t('pickRecord')}</div></div>`;
 }
+const statusChip = (r) => (r.is_encroachment ? `<span class="chip enc">${t('encBadge')}</span>` : `<span class="chip ${r.status}">${t(r.status)}</span>`);
 function exportCsv(list) {
-  const cols = [['submitted_at', 'Date'], ['team', 'Team'], ['technician', 'Technician'], ['task_id', 'Installation No.'], ['customer_account', 'Account'], ['customer_name', 'Customer'], ['area', 'Area'], ['feeder', 'Feeder'], ['transformer', 'Transformer'], ['meter_type', 'Meter type'], ['old_serial', 'Old serial'], ['old_reading', 'Old reading'], ['new_serial', 'New serial'], ['new_reading', 'New reading'], ['latitude', 'Latitude'], ['longitude', 'Longitude'], ['gps_accuracy_m', 'GPS accuracy m'], ['_by', 'Submitted by'], ['status', 'Status'], ['review_note', 'Review note'], ['notes', 'Notes']];
+  const cols = [['submitted_at', 'Date'], ['team', 'Team'], ['technician', 'Technician'], ['task_id', 'Installation No.'], ['customer_account', 'Account'], ['customer_name', 'Customer'], ['customer_phone', 'Customer phone'], ['payment_plan', 'Encroachment plan'], ['area', 'Area'], ['feeder', 'Feeder'], ['transformer', 'Transformer'], ['meter_type', 'Meter type'], ['old_serial', 'Old serial'], ['old_reading', 'Old reading'], ['new_serial', 'New serial'], ['new_reading', 'New reading'], ['latitude', 'Latitude'], ['longitude', 'Longitude'], ['gps_accuracy_m', 'GPS accuracy m'], ['_by', 'Submitted by'], ['status', 'Status'], ['review_note', 'Review note'], ['notes', 'Notes']];
   const cell = (v) => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
   const csv = '﻿' + [cols.map((c) => cell(c[1])).join(',')].concat(list.map((r) => cols.map((c) => cell(c[0] === 'submitted_at' ? new Date(r.submitted_at).toISOString() : r[c[0]])).join(','))).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -434,9 +501,9 @@ async function renderDetail(box, r, canReview, close, nav) {
   box.innerHTML = `<div class="db"><p class="hint">${t('loading')}</p></div>`;
   const { data: urls } = paths.length ? await sb.storage.from(BUCKET).createSignedUrls(paths.map(([k]) => r[k]), 3600) : { data: [] };
   const urlOf = (p) => ((urls || []).find((u) => u.path === p) || {}).signedUrl;
-  const kv = [[t('technician'), r.technician], [t('account'), r.customer_account], [t('cname'), r.customer_name], [t('mtype'), t(r.meter_type)], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer],
+  const kv = [[t('technician'), r.technician], [t('account'), r.customer_account], [t('cname'), r.customer_name], [t('phone'), r.is_encroachment ? r.customer_phone : null], [t('plan'), r.is_encroachment && r.payment_plan ? t('p' + r.payment_plan) : null], [t('mtype'), t(r.meter_type)], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer],
     [t('newSerial'), r.new_serial], [t('oldSerial'), r.old_serial], [t('oldReading'), r.old_reading], [t('newReading'), r.new_reading]].filter(([, v]) => v !== null && v !== undefined && v !== '');
-  box.innerHTML = `<div class="dh"><div class="t"><b>${esc(r.task_id)}</b><span style="display:flex;gap:8px;align-items:center">${nav ? `<span class="nv"><button class="ghost small" id="pv" aria-label="${t('prevRec')}" title="${t('prevRec')}" ${nav.prev ? '' : 'disabled'}>${ic('chevl')}</button><span class="hint" dir="ltr">${nav.n} / ${nav.total}</span><button class="ghost small" id="nx" aria-label="${t('nextRec')}" title="${t('nextRec')}" ${nav.next ? '' : 'disabled'}>${ic('chevr')}</button></span>` : ''}<span class="chip ${r.status}">${t(r.status)}</span>${close ? `<button class="ghost small" id="cl" aria-label="${t('close')}">${ic('x')}</button>` : ''}</span></div>
+  box.innerHTML = `<div class="dh"><div class="t"><b>${esc(r.task_id)}</b><span style="display:flex;gap:8px;align-items:center">${nav ? `<span class="nv"><button class="ghost small" id="pv" aria-label="${t('prevRec')}" title="${t('prevRec')}" ${nav.prev ? '' : 'disabled'}>${ic('chevl')}</button><span class="hint" dir="ltr">${nav.n} / ${nav.total}</span><button class="ghost small" id="nx" aria-label="${t('nextRec')}" title="${t('nextRec')}" ${nav.next ? '' : 'disabled'}>${ic('chevr')}</button></span>` : ''}${statusChip(r)}${close ? `<button class="ghost small" id="cl" aria-label="${t('close')}">${ic('x')}</button>` : ''}</span></div>
      <div class="mm">${esc(r._by || '')}${r._by ? ' · ' : ''}${esc(r.team)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></div></div>
    <div class="db"><span class="lab" style="margin-top:0">${t('details')}</span>
     <div class="kv">${kv.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}
@@ -526,12 +593,142 @@ function editRecord(r) {
   };
 }
 
+
+/* ---------- Payments officer: encroachment payments ---------- */
+const PAY_ORDER = { late: 0, owe: 1, paid: 2 };
+const payChip = (r) => `<span class="chip ${r.pay_status}">${r.pay_status === 'late' ? t('lateD').replace('{n}', r.days_overdue) : t(r.pay_status === 'paid' ? 'paidAll' : 'owe')}</span>`;
+async function renderPay() {
+  const m = $('#main'); m.className = 'wide'; m.innerHTML = `<p class="hint">${t('loading')}</p>`;
+  const rows = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await sb.from('encroachment_accounts').select('*').order('submitted_at', { ascending: false }).range(from, from + 999);
+    if (error) { m.innerHTML = `<div class="msg bad">${ic('alert')}<span>${t('failed')}</span></div>`; return; }
+    rows.push(...data); if (data.length < 1000) break;
+  }
+  payRows = rows; drawPay();
+}
+function payList() {
+  const w = (payFilter.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return payRows.filter((r) => (!payFilter.team || r.team === payFilter.team) && (!payFilter.plan || String(r.payment_plan) === payFilter.plan)
+    && (!w.length || w.every((x) => `${r.customer_name} ${r.customer_phone} ${r.new_serial} ${r.task_id}`.toLowerCase().includes(x))));
+}
+function drawPay() {
+  const m = $('#main'); const base = payList();
+  const list = base.filter((r) => !payFilter.status || (payFilter.status === 'owe' ? r.pay_status !== 'paid' : r.pay_status === payFilter.status))
+    .sort((a, b) => PAY_ORDER[a.pay_status] - PAY_ORDER[b.pay_status] || String(a.next_due || '9').localeCompare(String(b.next_due || '9')));
+  const cnt = { '': base.length, owe: base.filter((r) => r.pay_status !== 'paid').length, late: base.filter((r) => r.pay_status === 'late').length, paid: base.filter((r) => r.pay_status === 'paid').length };
+  const kp = [['', t('all'), 'list', 'c1'], ['owe', t('owe'), 'clock', 'c2'], ['late', t('late'), 'alert', 'cr'], ['paid', t('paidAll'), 'check', 'c5']];
+  const got = base.reduce((a, r) => a + r.paid, 0), left = base.reduce((a, r) => a + r.left_to_pay, 0);
+  const teams = [...new Set(payRows.map((r) => r.team).filter(Boolean))].sort();
+  const keepFocus = document.activeElement && document.activeElement.id === 'pq';
+  const tel = (r) => `<a class="tel" href="tel:${esc(r.customer_phone)}">${ic('phone')}<bdi dir="ltr">${esc(r.customer_phone)}</bdi></a>`;
+  m.innerHTML = `<div class="rev"><div>
+   <div class="kp">${kp.map(([s, l, i, c]) => `<button data-st="${s}" class="${payFilter.status === s ? 'on' : ''}"><span class="ti ${c}" ${c === 'cr' ? 'style="background:var(--badbg);color:var(--bad)"' : ''}>${ic(i)}</span><span><b>${cnt[s]}</b><span>${l}</span></span></button>`).join('')}</div>
+   <div class="money"><div class="g"><span>${t('received')}</span><b>${money(got)}</b></div><div><span>${t('remain')}</span><b>${money(left)}</b></div></div>
+   <div class="tools"><input id="pq" type="search" placeholder="${t('searchPay')}" value="${esc(payFilter.q)}" aria-label="${t('searchPay')}">
+    <select id="ptm" aria-label="${t('team')}"><option value="">${t('allTeams')}</option>${teams.map((x) => `<option ${payFilter.team === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
+    <select id="ppl" aria-label="${t('plan')}"><option value="">${t('allPlans')}</option>${[1, 2, 3].map((p) => `<option value="${p}" ${payFilter.plan === String(p) ? 'selected' : ''}>${t('p' + p)}</option>`).join('')}</select>
+    <button class="ghost" id="pex">${ic('dl')}${t('exportCsv')}</button></div>
+   <p class="hint" style="margin:0 0 8px">${list.length} ${t('ofLabel')} ${payRows.length}</p>
+   ${narrow() ? list.map((r) => `<button class="rc ${r.pay_status === 'late' ? 'returned' : r.pay_status === 'paid' ? 'approved' : 'pending'}" data-id="${r.id}"><span class="t"><b>${esc(r.customer_name)}</b>${payChip(r)}</span>
+     <span class="m2">${esc(r.task_id)} · ${t('colMeter')} <bdi dir="ltr">${esc(r.new_serial)}</bdi></span><span class="m2">${tel(r)}</span>
+     <span class="m2">${r.next_due ? `${t('nextW')}: ${dmy(r.next_due)} · ` : ''}${t('leftW')} ${money(r.left_to_pay)}</span></button>`).join('')
+     : `<div class="scroll"><table class="tbl"><thead><tr>${['colNo', 'colCust', 'colPhone', 'colMeter', 'colPlan', 'leftW', 'colNext', 'status'].map((k) => `<th>${t(k)}</th>`).join('')}</tr></thead>
+     <tbody>${list.map((r) => `<tr class="click ${paySel === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td>${esc(r.customer_name)}</td><td><bdi dir="ltr">${esc(r.customer_phone)}</bdi></td><td><bdi dir="ltr">${esc(r.new_serial)}</bdi></td><td>${t('p' + r.payment_plan)}</td><td>${r.left_to_pay ? Number(r.left_to_pay).toLocaleString('en-US') : '—'}</td><td class="${r.pay_status === 'late' ? 'lt' : ''}">${r.next_due ? `<bdi dir="ltr">${dmy(r.next_due)}</bdi>` : '—'}</td><td>${payChip(r)}</td></tr>`).join('')}</tbody></table></div>`}
+   ${list.length ? '' : `<p class="hint">${t('empty')}</p>`}
+  </div><aside class="rp" id="rp"></aside></div>`;
+  $('#pq').oninput = (e) => { payFilter.q = e.target.value; drawPay(); };
+  if (keepFocus) { const q = $('#pq'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  $('#ptm').onchange = (e) => { payFilter.team = e.target.value; drawPay(); };
+  $('#ppl').onchange = (e) => { payFilter.plan = e.target.value; drawPay(); };
+  m.querySelectorAll('.kp button').forEach((b) => (b.onclick = () => { payFilter.status = b.dataset.st; drawPay(); }));
+  $('#pex').onclick = () => exportPay(list);
+  const open = (id) => { if (wideScreen()) { paySel = id; drawPay(); } else openPay(id); };
+  m.querySelectorAll('.rc').forEach((el) => (el.onclick = () => open(el.dataset.id)));
+  m.querySelectorAll('tr.click').forEach((tr) => { tr.onclick = () => open(tr.dataset.id); tr.onkeydown = (e) => { if (e.key === 'Enter') open(tr.dataset.id); }; });
+  const rp = $('#rp'), sel = payRows.find((r) => r.id === paySel);
+  if (sel) renderPayDetail(rp, sel, null); else rp.innerHTML = `<div class="empty">${ic('cash')}<div>${t('pickRecord')}</div></div>`;
+}
+function exportPay(list) {
+  const cell = (v) => { let x = String(v ?? ''); if (/^[=+\-@]/.test(x)) x = "'" + x; return `"${x.replace(/"/g, '""')}"`; };
+  const cols = [['task_id', 'Installation No.'], ['customer_name', 'Customer'], ['customer_phone', 'Phone'], ['new_serial', 'Meter number'], ['team', 'Team'], ['payment_plan', 'Instalments'], ['paid', 'Paid'], ['left_to_pay', 'Left'], ['next_due', 'Next due'], ['pay_status', 'Status']];
+  const csv = '﻿' + [cols.map((c) => cell(c[1])).join(',')].concat(list.map((r) => cols.map((c) => cell(r[c[0]])).join(','))).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `encroachment-payments-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function openPay(id) {
+  const r = payRows.find((x) => x.id === id); if (!r) return;
+  const el = document.createElement('div'); el.className = 'modal'; el.innerHTML = '<div class="box"></div>'; document.body.appendChild(el);
+  const close = () => el.remove(); el.onclick = (e) => { if (e.target === el) close(); };
+  renderPayDetail($('.box', el), r, close);
+}
+async function renderPayDetail(box, r, close) {
+  box.innerHTML = `<div class="db"><p class="hint">${t('loading')}</p></div>`;
+  const [{ data: ps }, { data: inst }, { data: log }] = await Promise.all([
+    sb.from('encroachment_payments').select('*').eq('installation_id', r.id).order('n'),
+    sb.from('installations').select('photo_old,photo_new,photo_final,photo_seal_top,photo_seal_bottom,photo_coupon').eq('id', r.id).maybeSingle(),
+    sb.from('encroachment_payment_log').select('*').order('at', { ascending: false }).limit(200)]);
+  const pays = ps || [], mine = new Set(pays.map((p) => p.id));
+  const logs = (log || []).filter((l) => mine.has(l.payment_id));
+  const photoKeys = [['photo_old', 'pOld'], ['photo_new', 'pNew'], ['photo_final', 'pFinal'], ['photo_seal_top', 'pSealTop'], ['photo_seal_bottom', 'pSealBottom'], ['photo_coupon', 'pCoupon']].filter(([k]) => inst && inst[k]);
+  const { data: urls } = photoKeys.length ? await sb.storage.from(BUCKET).createSignedUrls(photoKeys.map(([k]) => inst[k]), 3600) : { data: [] };
+  const urlOf = (p) => ((urls || []).find((u) => u.path === p) || {}).signedUrl;
+  const next = pays.find((p) => !p.paid_on), lastPaid = [...pays].reverse().find((p) => p.paid_on);
+  const rows = pays.map((p) => { const late = !p.paid_on && p === next && r.pay_status === 'late';
+    return `<div class="ins ${p.paid_on ? 'done' : late ? 'late' : ''}"><span class="n">${p.paid_on ? '✓' : p.n}</span><span class="x"><b>${t('instN').replace('{i}', p.n).replace('{n}', p.of_n)}</b>
+      <span>${p.paid_on ? `${t('paidOn')} <bdi dir="ltr">${dmy(p.paid_on)}</bdi>${p.receipt_no ? ` · #${esc(p.receipt_no)}` : ''}` : `${t('dueWord')} <bdi dir="ltr">${dmy(p.due_date)}</bdi>`}${late ? ` · <b class="lt">${t('lateD').replace('{n}', r.days_overdue)}</b>` : ''}</span></span><span class="a">${money(p.amount)}</span></div>`; }).join('');
+  box.innerHTML = `<div class="dh"><div class="t"><b>${esc(r.customer_name)}</b><span style="display:flex;gap:8px;align-items:center">${payChip(r)}${close ? `<button class="ghost small" id="cl" aria-label="${t('close')}">${ic('x')}</button>` : ''}</span></div>
+    <div class="mm">${esc(r.task_id)} · ${esc(r.team)} · ${t('installedOn')} <bdi dir="ltr">${dmy(r.installed_on)}</bdi></div></div>
+   <div class="db"><div class="kv"><div><span>${t('colPhone')}</span><b><a class="tel" href="tel:${esc(r.customer_phone)}">${ic('phone')}<bdi dir="ltr">${esc(r.customer_phone)}</bdi></a></b></div><div><span>${t('colMeter')}</span><b dir="ltr" style="display:block;text-align:start">${esc(r.new_serial)}</b></div>
+    <div><span>${t('paidW')}</span><b>${money(r.paid)}</b></div><div><span>${t('leftW')}</span><b>${money(r.left_to_pay)}</b></div></div>
+    <span class="lab">${t('instW')} · ${t('p' + r.payment_plan)}</span>${rows}
+    ${logs.length ? `<span class="lab">${t('historyW')}</span>${logs.map((l) => `<p class="hint" style="margin:0 0 4px"><bdi dir="ltr">${fmtDate(l.at)}</bdi> · ${t(l.action === 'paid' ? 'logPaid' : 'logCancelled')} ${money(l.amount)}${l.note ? ` · ${l.note === 'At installation' ? t('atInstall') : esc(l.note)}` : ''}</p>`).join('')}` : ''}
+    ${photoKeys.length ? `<span class="lab">${t('photosW')}</span><div class="photos">${photoKeys.map(([k, l]) => { const u = urlOf(inst[k]); return u ? `<figure><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${t(l)}"></a><figcaption>${t(l)}</figcaption></figure>` : ''; }).join('')}</div>` : ''}</div>
+   <div class="df">${next ? `<button class="primary" id="rec">${ic('cash')}${t('record')} · ${money(next.amount)}</button>` : ''}${lastPaid ? `<button class="ghost bad" id="cnl">${ic('undo')}${t('cancelP')}</button>` : ''}</div>`;
+  if (close) $('#cl', box).onclick = close;
+  const after = async () => { if (close) close(); await renderPay(); if (!close) { const x = payRows.find((q) => q.id === r.id); if (x) renderPayDetail($('#rp'), x, null); } };
+  if (next) $('#rec', box).onclick = () => payDialog('rec', next, r, after);
+  if (lastPaid) $('#cnl', box).onclick = () => payDialog('cancel', lastPaid, r, after);
+}
+function payDialog(kind, p, r, after) {
+  const el = document.createElement('div'); el.className = 'modal';
+  const today = iraqDate(new Date().toISOString());
+  el.innerHTML = kind === 'rec'
+    ? `<div class="box pad"><h3>${t('recordT').replace('{i}', p.n).replace('{n}', p.of_n)}</h3><p class="hint" style="margin:0 0 6px">${esc(r.customer_name)} · ${esc(r.task_id)}</p>
+       <label>${t('amountW')}</label><input value="${Number(p.amount).toLocaleString('en-US')}" dir="ltr" readonly style="background:#f4f6fa;font-weight:600"><p class="hint">${t('fixedAmt')}</p>
+       <div class="row"><div><label for="pd">${t('dateRecv')} <span class="req">*</span></label><input id="pd" type="date" value="${today}" min="${r.installed_on}" max="${today}"></div><div>${field('pr', t('rcpt'), 'dir="ltr"', false)}</div></div>
+       ${field('pn', t('noteW'), '', false)}<p class="err" id="pe"></p>
+       <div class="tools" style="margin:12px 0 0"><button class="primary okb" style="flex:1" id="ps">${ic('check')}${t('saveP')}</button><button class="ghost" id="pc">${t('cancel')}</button></div></div>`
+    : `<div class="box pad"><h3>${t('cancelP')}</h3><p class="hint" style="margin:0 0 6px">${esc(r.customer_name)} · ${t('instN').replace('{i}', p.n).replace('{n}', p.of_n)} · ${money(p.amount)}</p>
+       ${field('pn', t('cancelWhy'), '', true)}<p class="err" id="pe"></p>
+       <div class="tools" style="margin:12px 0 0"><button class="primary" style="flex:1;background:var(--bad)" id="ps">${t('cancelDo')}</button><button class="ghost" id="pc">${t('cancel')}</button></div></div>`;
+  document.body.appendChild(el);
+  const close = () => el.remove(); $('#pc', el).onclick = close;
+  $('#ps', el).onclick = async () => {
+    const err = $('#pe', el); err.textContent = '';
+    let res;
+    if (kind === 'rec') { const d = $('#pd', el).value; if (!d) { err.textContent = `${t('required')}: ${t('dateRecv')}`; return; } $('#ps', el).disabled = true; res = await sb.rpc('record_encroachment_payment', { p_payment: p.id, p_paid_on: d, p_receipt: digits($('#pr', el).value) || null, p_note: $('#pn', el).value.trim() || null }); }
+    else { const why = $('#pn', el).value.trim(); if (!why) { err.textContent = `${t('required')}: ${t('cancelWhy')}`; return; } $('#ps', el).disabled = true; res = await sb.rpc('cancel_encroachment_payment', { p_payment: p.id, p_reason: why }); }
+    $('#ps', el).disabled = false;
+    if (res.error) { err.textContent = t('failedPay'); return; }
+    close(); toast(t('saved')); after();
+  };
+}
+
 /* ---------- Office: dropdown lists ---------- */
 function renderLists() {
   const m = $('#main'); m.className = 'wide';
   const box = (kind, title) => `<div class="card"><h2>${title}</h2><div>${options[kind].map((o) => `<span class="pill">${esc(o.value)}<button data-del="${o.id}" aria-label="x">×</button></span>`).join('') || `<p class="hint">${t('empty')}</p>`}</div>
     <div class="tools" style="margin:12px 0 0"><input data-new="${kind}" placeholder="${t('newValue')}"><button class="ghost" data-add="${kind}">${t('addValue')}</button></div></div>`;
-  m.innerHTML = `<div class="lists">${box('team', t('teams'))}${box('feeder', t('feeders'))}${box('transformer', t('transformers'))}</div>`;
+  const planBox = profile.role === 'admin' ? `<div class="card"><h2>${t('plansT')}</h2><p class="hint" style="margin:0 0 6px">${t('plansHint')}</p>${[1, 2, 3].map((p) => `<label for="pl${p}">${t(['onePlan', 'twoPlan', 'threePlan'][p - 1])}</label><div class="tools" style="margin:0"><input id="pl${p}" inputmode="numeric" dir="ltr" value="${Number(plans[p]).toLocaleString('en-US')}"><button class="ghost" data-plan="${p}">${t('save')}</button></div>`).join('')}</div>` : '';
+  m.innerHTML = `<div class="lists">${box('team', t('teams'))}${box('feeder', t('feeders'))}${box('transformer', t('transformers'))}${planBox}</div>`;
+  m.querySelectorAll('[data-plan]').forEach((b) => (b.onclick = async () => {
+    const p = Number(b.dataset.plan), v = Number(digits($('#pl' + p).value).replace(/,/g, ''));
+    if (!(v >= 1000)) { toast(t('failed')); return; }
+    const { error } = await sb.from('encroachment_plans').update({ amount_each: v, updated_at: new Date().toISOString() }).eq('instalments', p);
+    if (error) { toast(t('failed')); return; }
+    plans[p] = v; toast(t('saved')); renderLists();
+  }));
   m.querySelectorAll('[data-add]').forEach((b) => (b.onclick = async () => {
     const kind = b.dataset.add; const inp = m.querySelector(`[data-new=${kind}]`); const value = inp.value.trim(); if (!value) return;
     const { error } = await sb.from('lookup_options').insert({ kind, value });

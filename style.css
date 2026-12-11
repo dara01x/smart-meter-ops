@@ -189,3 +189,33 @@ button.small{padding:6px 10px;font-size:13px;min-height:34px}
 @media (max-width:420px){.row{grid-template-columns:1fr}}
 
 .nv{display:flex;align-items:center;gap:4px}.nv button{padding:5px 8px}.nv button:disabled{opacity:.35;cursor:default}[dir=rtl] .nv svg{transform:scaleX(-1)}
+
+/* encroachment payments (2026-12-11) */
+:root{--gold-soft:#f6ead4}
+.c6{background:var(--gold1);color:var(--gold7)}
+.chip.enc{background:var(--gold1);color:var(--gold7)}.chip.owe{background:var(--bluebg);color:var(--blue)}.chip.late{background:var(--badbg);color:var(--bad)}.chip.paid{background:var(--okbg);color:var(--ok)}
+.rc.enc::before{background:var(--gold)}
+.swr{display:flex;align-items:center;gap:12px;border:1.5px solid var(--gold);background:var(--gold1);border-radius:14px;padding:11px 12px;margin:10px 0 2px;cursor:pointer;position:relative;color:var(--ink);font-weight:400;font-size:inherit}
+.swr .x{flex:1}.swr b{display:block;font-size:14px}.swr .x span{font-size:12.5px;color:var(--gold7)}
+.swr input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.swr .tg{width:46px;height:28px;border-radius:999px;background:#c9ced6;position:relative;flex:none;transition:background .15s}
+.swr .tg::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:inset .15s}
+.swr input:checked~.tg{background:var(--gold)}.swr input:checked~.tg::after{inset-inline-start:21px}
+.swr input:focus-visible~.tg{box-shadow:0 0 0 3px rgba(5,30,57,.2)}
+.card.enc{border-color:var(--gold)}
+.opts small{display:block;font-weight:400;font-size:11.5px;color:var(--soft);margin-top:2px}
+.opts label:has(input[name=plan]){flex-direction:column}
+.ins{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-top:6px;background:#fff}
+.ins .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#f4f6fa;flex:none}
+.ins.now .n{background:var(--gold);color:var(--navy)}.ins.done .n{background:var(--okbg);color:var(--ok)}.ins.late{border-color:#f3c1bd;background:var(--badbg)}.ins.late .n{background:#fff;color:var(--bad)}
+.ins .x{flex:1;min-width:0}.ins b{display:block;font-size:13.5px}.ins .x span{font-size:12px;color:var(--soft)}.ins .a{font-weight:600;font-size:13.5px;white-space:nowrap}
+.ck{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;position:relative}
+.ck input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.ck i{width:22px;height:22px;border-radius:6px;border:1.5px solid #9aa9ba;display:grid;place-items:center;flex:none;font-style:normal;font-size:13px;color:#fff}
+.ck input:checked+i{background:var(--navy);border-color:var(--navy)}.ck input:checked+i::after{content:"✓"}
+.ck input:focus-visible+i{box-shadow:0 0 0 3px rgba(5,30,57,.2)}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.money div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow)}
+.money span{font-size:12px;color:var(--soft);display:block}.money b{font-size:18px}.money .g b{color:var(--ok)}
+.tel{color:var(--blue);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:5px}.tel svg{width:15px;height:15px}
+.prog{display:block;height:6px;border-radius:6px;background:var(--line);margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok)}
+.tbl td.lt,.lt{color:var(--bad);font-weight:600}
