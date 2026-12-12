@@ -219,3 +219,4 @@ button.small{padding:6px 10px;font-size:13px;min-height:34px}
 .tel{color:var(--blue);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:5px}.tel svg{width:15px;height:15px}
 .prog{display:block;height:6px;border-radius:6px;background:var(--line);margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok)}
 .tbl td.lt,.lt{color:var(--bad);font-weight:600}
+.chip+.chip{margin-inline-start:4px}

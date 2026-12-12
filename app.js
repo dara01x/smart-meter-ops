@@ -405,15 +405,16 @@ async function renderMine() {
   const m = $('#main'); m.className = ''; m.innerHTML = `<p class="hint">${t('loading')}</p>`;
   const { data, error } = await sb.from('installations').select('*').eq('submitted_by', session.user.id).order('submitted_at', { ascending: false }).limit(100);
   if (error) { m.innerHTML = `<div class="msg bad">${ic('alert')}<span>${t('failed')}</span></div>`; return; }
-  const n = (s) => data.filter((r) => r.status === s && !r.is_encroachment).length;
+  const n = (s) => data.filter((r) => r.status === s).length;
   const encIds = data.filter((r) => r.is_encroachment).map((r) => r.id);
   const pays = {};
   if (encIds.length) { const { data: pr } = await sb.from('encroachment_payments').select('installation_id,amount,paid_on').in('installation_id', encIds); (pr || []).forEach((p) => { const o = pays[p.installation_id] || (pays[p.installation_id] = { paid: 0, left: 0 }); if (p.paid_on) o.paid += p.amount; else o.left += p.amount; }); }
-  const encCard = (r) => { const p = pays[r.id] || { paid: 0, left: 0 }; const tot = p.paid + p.left || 1; return `<button class="rc enc" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span class="chip enc">${t('encBadge')}</span></span>
+  const encCard = (r) => { const p = pays[r.id] || { paid: 0, left: 0 }; const tot = p.paid + p.left || 1; return `<button class="rc enc" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span>${statusChip(r)}</span></span>
      <span class="s">${esc(r.new_serial)}</span><span class="m2">${esc(r.customer_name || '')} · <bdi dir="ltr">${esc(r.customer_phone || '')}</bdi></span>
-     <span class="m2">${t('paidW')} ${money(p.paid)} · ${t('leftW')} ${money(p.left)}</span><span class="prog"><i style="width:${Math.round((p.paid / tot) * 100)}%"></i></span></button>`; };
+     <span class="m2">${t('paidW')} ${money(p.paid)} · ${t('leftW')} ${money(p.left)}</span><span class="prog"><i style="width:${Math.round((p.paid / tot) * 100)}%"></i></span>
+     ${r.review_note ? `<span class="why ${r.status === 'returned' ? '' : 'note'}" style="display:block">${t('reviewNote')}: ${esc(r.review_note)}</span>` : ''}</button>`; };
   m.innerHTML = `<div class="sum"><div class="p"><b>${n('pending')}</b><span>${t('pending')}</span></div><div class="a"><b>${n('approved')}</b><span>${t('approved')}</span></div><div class="r"><b>${n('returned')}</b><span>${t('returned')}</span></div></div>
-   ${data.length ? data.map((r) => r.is_encroachment ? encCard(r) : `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b>${statusChip(r)}</span>
+   ${data.length ? data.map((r) => r.is_encroachment ? encCard(r) : `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span>${statusChip(r)}</span></span>
      <span class="s">${esc(r.new_serial)}</span><span class="m2">${esc(r.area)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></span>
      ${r.review_note ? `<span class="why ${r.status === 'returned' ? '' : 'note'}" style="display:block">${t('reviewNote')}: ${esc(r.review_note)}</span>` : ''}</button>`).join('') : `<p class="hint">${t('empty')}</p>`}`;
   m.querySelectorAll('.rc').forEach((el) => (el.onclick = () => openRecord(el.dataset.id, data, false)));
@@ -426,7 +427,6 @@ const narrow = () => window.matchMedia('(max-width: 699px)').matches;
 async function renderRecords() {
   const m = $('#main'); m.className = 'wide'; m.innerHTML = `<p class="hint">${t('loading')}</p>`;
   let q = sb.from('installations').select('*').order('submitted_at', { ascending: false }).limit(2000);
-  if (profile.role !== 'viewer') q = q.eq('is_encroachment', false);
   const { data, error } = await q;
   if (error) { m.innerHTML = `<div class="msg bad">${ic('alert')}<span>${t('failed')}</span></div>`; return; }
   records = data;
@@ -463,7 +463,7 @@ function drawRecords() {
      <button class="ghost small" id="dtoday">${t('today')}</button>${filter.from || filter.to ? `<button class="ghost small" id="dclr" aria-label="${t('clearDates')}">${ic('x')}</button>` : ''}</span>
     <button class="ghost" id="ex">${ic('dl')}${t('exportCsv')}</button></div>
    <p class="hint" style="margin:0 0 8px">${list.length} ${t('ofLabel')} ${records.length}</p>
-   ${narrow() ? `<div>${list.map((r) => `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b>${statusChip(r)}</span>
+   ${narrow() ? `<div>${list.map((r) => `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span>${statusChip(r)}</span></span>
      <span class="s">${esc(r.new_serial)}</span><span class="m2">${esc(r.team)} · ${esc(r._by)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></span></button>`).join('')}</div>` : `<div class="scroll"><table class="tbl"><thead><tr><th>${t('taskId')}</th><th>${t('when')}</th><th>${t('team')}</th><th>${t('account')}</th><th>${t('newSerial')}</th><th>${t('area')}</th><th>${t('by')}</th><th>${t('status')}</th></tr></thead>
    <tbody>${list.map((r) => `<tr class="click ${selected === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td><bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></td><td>${esc(r.team)}</td><td>${esc(r.customer_account)}</td><td>${esc(r.new_serial)}</td><td>${esc(r.area)}</td><td>${esc(r._by)}</td><td>${statusChip(r)}</td></tr>`).join('')}</tbody></table></div>`}
    ${list.length ? '' : `<p class="hint">${t('empty')}</p>`}
@@ -486,9 +486,11 @@ function drawRecords() {
   if (sel) renderDetail(rp, sel, canReview, null, navFor(list, sel.id, (id) => { selected = id; drawRecords(); }));
   else rp.innerHTML = `<div class="empty">${ic('list')}<div>${t('pickRecord')}</div></div>`;
 }
-const statusChip = (r) => (r.is_encroachment ? `<span class="chip enc">${t('encBadge')}</span>` : `<span class="chip ${r.status}">${t(r.status)}</span>`);
+const statusChip = (r) => `<span class="chip ${r.status}">${t(r.status)}</span>${r.is_encroachment ? `<span class="chip enc">${t('encBadge')}</span>` : ''}`;
+/** The reviewer (office) does not see the payment parts of an encroachment record. */
+const seesPay = () => profile.role !== 'office';
 function exportCsv(list) {
-  const cols = [['submitted_at', 'Date'], ['team', 'Team'], ['technician', 'Technician'], ['task_id', 'Installation No.'], ['customer_account', 'Account'], ['customer_name', 'Customer'], ['customer_phone', 'Customer phone'], ['payment_plan', 'Encroachment plan'], ['area', 'Area'], ['feeder', 'Feeder'], ['transformer', 'Transformer'], ['meter_type', 'Meter type'], ['old_serial', 'Old serial'], ['old_reading', 'Old reading'], ['new_serial', 'New serial'], ['new_reading', 'New reading'], ['latitude', 'Latitude'], ['longitude', 'Longitude'], ['gps_accuracy_m', 'GPS accuracy m'], ['_by', 'Submitted by'], ['status', 'Status'], ['review_note', 'Review note'], ['notes', 'Notes']];
+  const cols = [['submitted_at', 'Date'], ['team', 'Team'], ['technician', 'Technician'], ['task_id', 'Installation No.'], ['customer_account', 'Account'], ['customer_name', 'Customer'], ['customer_phone', 'Customer phone'], ['payment_plan', 'Encroachment plan'], ['area', 'Area'], ['feeder', 'Feeder'], ['transformer', 'Transformer'], ['meter_type', 'Meter type'], ['old_serial', 'Old serial'], ['old_reading', 'Old reading'], ['new_serial', 'New serial'], ['new_reading', 'New reading'], ['latitude', 'Latitude'], ['longitude', 'Longitude'], ['gps_accuracy_m', 'GPS accuracy m'], ['_by', 'Submitted by'], ['status', 'Status'], ['review_note', 'Review note'], ['notes', 'Notes']].filter((c) => c[0] !== 'payment_plan' || seesPay());
   const cell = (v) => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
   const csv = '﻿' + [cols.map((c) => cell(c[1])).join(',')].concat(list.map((r) => cols.map((c) => cell(c[0] === 'submitted_at' ? new Date(r.submitted_at).toISOString() : r[c[0]])).join(','))).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -501,7 +503,7 @@ async function renderDetail(box, r, canReview, close, nav) {
   box.innerHTML = `<div class="db"><p class="hint">${t('loading')}</p></div>`;
   const { data: urls } = paths.length ? await sb.storage.from(BUCKET).createSignedUrls(paths.map(([k]) => r[k]), 3600) : { data: [] };
   const urlOf = (p) => ((urls || []).find((u) => u.path === p) || {}).signedUrl;
-  const kv = [[t('technician'), r.technician], [t('account'), r.customer_account], [t('cname'), r.customer_name], [t('phone'), r.is_encroachment ? r.customer_phone : null], [t('plan'), r.is_encroachment && r.payment_plan ? t('p' + r.payment_plan) : null], [t('mtype'), t(r.meter_type)], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer],
+  const kv = [[t('technician'), r.technician], [t('account'), r.customer_account], [t('cname'), r.customer_name], [t('phone'), r.is_encroachment ? r.customer_phone : null], [t('plan'), r.is_encroachment && r.payment_plan && seesPay() ? t('p' + r.payment_plan) : null], [t('mtype'), t(r.meter_type)], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer],
     [t('newSerial'), r.new_serial], [t('oldSerial'), r.old_serial], [t('oldReading'), r.old_reading], [t('newReading'), r.new_reading]].filter(([, v]) => v !== null && v !== undefined && v !== '');
   box.innerHTML = `<div class="dh"><div class="t"><b>${esc(r.task_id)}</b><span style="display:flex;gap:8px;align-items:center">${nav ? `<span class="nv"><button class="ghost small" id="pv" aria-label="${t('prevRec')}" title="${t('prevRec')}" ${nav.prev ? '' : 'disabled'}>${ic('chevl')}</button><span class="hint" dir="ltr">${nav.n} / ${nav.total}</span><button class="ghost small" id="nx" aria-label="${t('nextRec')}" title="${t('nextRec')}" ${nav.next ? '' : 'disabled'}>${ic('chevr')}</button></span>` : ''}${statusChip(r)}${close ? `<button class="ghost small" id="cl" aria-label="${t('close')}">${ic('x')}</button>` : ''}</span></div>
      <div class="mm">${esc(r._by || '')}${r._by ? ' · ' : ''}${esc(r.team)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></div></div>
