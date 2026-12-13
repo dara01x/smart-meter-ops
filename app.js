@@ -34,7 +34,7 @@ const T = {
     lat: 'Latitude', lng: 'Longitude',
     encT: 'Encroachment customer', encS: 'No account number · pays for the meter', phone: 'Customer phone number', phoneH: '11 digits starting with 07', s6: 'Payment', plan: 'How they pay', p1: 'In full', p2: '2 instalments', p3: '3 instalments', each: 'each',
     sched: 'Payment plan', nowLbl: 'Taken now', dueOn: 'Due', gotIt: 'I received the first payment from the customer', rcpt: 'Receipt number', encBadge: 'Encroachment', sentEnc: 'Saved as {no}. First payment recorded.',
-    needPhone: 'The phone must be 11 digits starting with 07.', needPlan: 'Choose how the customer pays.', needGot: 'Confirm that you received the first payment.',
+    needPhone: 'The phone must be 11 digits starting with 07.', needPlan: 'Choose how the customer pays.', needGot: 'Confirm that you received the first payment.', makeEnc: 'Make it an encroachment record', addedLater: 'Added later by the reviewer', firstDue: 'First due date', firstDueH: 'The next instalments fall due monthly after it.', gotBefore: 'The first payment was already received', encDone: 'Saved. It now shows in Payments.', badDue: 'Choose a first due date between the installation and two months from today.', badPaid: 'Choose a payment date between the installation and today.',
     payTab: 'Payments', paidW: 'Paid', leftW: 'Left', nextW: 'Next', owe: 'Still owes', late: 'Overdue', paidAll: 'Paid in full', received: 'Received', remain: 'Left to collect', allPlans: 'All plans', searchPay: 'Search by name, phone, meter or installation number...',
     colNo: 'Installation No.', colCust: 'Customer', colPhone: 'Phone', colMeter: 'Meter number', colPlan: 'Plan', colNext: 'Next due', instW: 'Instalments', instN: 'Instalment {i} of {n}', atInstall: 'Taken at installation', dueWord: 'Due',
     paidOn: 'Paid', lateD: '{n} days overdue', record: 'Record payment', recordT: 'Record instalment {i} of {n}', amountW: 'Amount', fixedAmt: 'The instalment amount is fixed', dateRecv: 'Date received', noteW: 'Note',
@@ -71,7 +71,7 @@ const T = {
     lat: 'خط العرض', lng: 'خط الطول',
     encT: 'مشترك تجاوز', encS: 'بدون رقم حساب · يدفع ثمن العداد', phone: 'رقم هاتف المشترك', phoneH: '11 رقماً تبدأ بـ 07', s6: 'الدفع', plan: 'طريقة الدفع', p1: 'كامل', p2: 'دفعتان', p3: '3 دفعات', each: 'لكل دفعة',
     sched: 'جدول الدفع', nowLbl: 'تُستلم الآن', dueOn: 'تستحق', gotIt: 'استلمت الدفعة الأولى من المشترك', rcpt: 'رقم الوصل', encBadge: 'تجاوز', sentEnc: 'تم الحفظ برقم {no}. سُجّلت الدفعة الأولى.',
-    needPhone: 'الهاتف يجب أن يكون 11 رقماً تبدأ بـ 07.', needPlan: 'اختر طريقة الدفع.', needGot: 'أكّد أنك استلمت الدفعة الأولى.',
+    needPhone: 'الهاتف يجب أن يكون 11 رقماً تبدأ بـ 07.', needPlan: 'اختر طريقة الدفع.', needGot: 'أكّد أنك استلمت الدفعة الأولى.', makeEnc: 'تحويل إلى تجاوز', addedLater: 'أضافها المراجع لاحقاً', firstDue: 'تاريخ استحقاق الدفعة الأولى', firstDueH: 'الدفعات التالية تستحق شهرياً بعده.', gotBefore: 'الدفعة الأولى مستلمة مسبقاً', encDone: 'تم الحفظ. يظهر الآن في الدفعات.', badDue: 'اختر تاريخ استحقاق بين يوم التركيب وشهرين من اليوم.', badPaid: 'اختر تاريخ دفع بين يوم التركيب واليوم.',
     payTab: 'الدفعات', paidW: 'مدفوع', leftW: 'متبقٍ', nextW: 'القادمة', owe: 'عليه أقساط', late: 'متأخر', paidAll: 'مسدد بالكامل', received: 'المستلم', remain: 'المتبقي', allPlans: 'كل طرق الدفع', searchPay: 'بحث بالاسم أو الهاتف أو رقم العداد أو رقم التركيب...',
     colNo: 'رقم التركيب', colCust: 'المشترك', colPhone: 'الهاتف', colMeter: 'رقم العداد', colPlan: 'الطريقة', colNext: 'القادمة', instW: 'الدفعات', instN: 'الدفعة {i} من {n}', atInstall: 'استُلمت عند التركيب', dueWord: 'تستحق',
     paidOn: 'دُفعت', lateD: 'متأخر {n} يوماً', record: 'تسجيل دفعة', recordT: 'تسجيل الدفعة {i} من {n}', amountW: 'المبلغ', fixedAmt: 'مبلغ الدفعة ثابت', dateRecv: 'تاريخ الاستلام', noteW: 'ملاحظة',
@@ -574,7 +574,7 @@ async function renderDetail(box, r, canReview, close, nav) {
       : r.review_note ? `<span class="lab">${t('reviewNote')}</span><p style="margin:0">${esc(r.review_note)}</p>` : ''}
    </div>
    ${canReview ? `<div class="df"><div class="rw"><button class="primary okb" id="ap">${ic('check')}${t('approve')}</button><button class="ghost bad" id="rt">${ic('undo')}${t('returnIt')}</button></div>
-     <button class="ghost" id="ed">${ic('pen')}${t('editDetails')}</button></div>` : ''}`;
+     <button class="ghost" id="ed">${ic('pen')}${t('editDetails')}</button>${canMark(r) ? `<button class="ghost" id="me">${ic('cash')}${t('makeEnc')}</button>` : ''}</div>` : ''}`;
   if (close) $('#cl', box).onclick = close;
   if (nav) { if (nav.prev) $('#pv', box).onclick = nav.prev; if (nav.next) $('#nx', box).onclick = nav.next; }
   if (!canReview) return;
@@ -588,6 +588,7 @@ async function renderDetail(box, r, canReview, close, nav) {
   };
   $('#ap', box).onclick = () => review('approved'); $('#rt', box).onclick = () => review('returned');
   $('#ed', box).onclick = () => { if (close) close(); editRecord(r); };
+  if ($('#me', box)) $('#me', box).onclick = () => { if (close) close(); markEnc(r); };
 }
 /** Previous / Next through the list as it is shown now (same filters and order). */
 function navFor(list, id, go) {
@@ -655,6 +656,46 @@ function editRecord(r) {
   };
 }
 
+
+/* ---------- Office: turn an older record into an encroachment record ---------- */
+const canMark = (r) => ['office', 'admin'].includes(profile.role) && !r.is_encroachment;
+function markEnc(r) {
+  const today = iraqDate(new Date().toISOString()), day0 = iraqDate(r.submitted_at);
+  const max = iraqDate(new Date(Date.now() + 62 * 86400000).toISOString());
+  const el = document.createElement('div'); el.className = 'modal';
+  el.innerHTML = `<div class="box pad"><h3>${t('makeEnc')} · ${esc(r.task_id)}</h3>
+   <label for="m-name">${t('cname')} <span class="req">*</span></label><input id="m-name" value="${esc(r.customer_name || '')}" autocomplete="off">
+   <label for="m-phone">${t('phone')} <span class="req">*</span></label><input id="m-phone" type="tel" inputmode="numeric" dir="ltr" autocomplete="off"><p class="hint">${t('phoneH')}</p>
+   <label>${t('plan')} <span class="req">*</span></label>
+   <div class="opts">${[1, 2, 3].map((n) => `<label><input type="radio" name="m-plan" value="${n}">${t('p' + n)}</label>`).join('')}</div>
+   <label for="m-start">${t('firstDue')} <span class="req">*</span></label><input id="m-start" type="date" value="${today}" min="${day0}" max="${max}"><p class="hint">${t('firstDueH')}</p>
+   <label class="ck"><input type="checkbox" id="m-got"><i></i><span>${t('gotBefore')}</span></label>
+   <div id="m-paid" hidden><label for="m-on">${t('dateRecv')} <span class="req">*</span></label><input id="m-on" type="date" value="${today}" min="${day0}" max="${today}">
+    <label for="m-rc">${t('rcpt')} <span class="op">(${t('optional')})</span></label><input id="m-rc" inputmode="numeric" dir="ltr" autocomplete="off"></div>
+   <p class="err" id="me-err"></p>
+   <div class="tools" style="margin:12px 0 0"><button class="primary" style="flex:1" id="ms">${t('save')}</button><button class="ghost" style="flex:1" id="mc">${t('cancel')}</button></div></div>`;
+  document.body.appendChild(el);
+  const close = () => el.remove();
+  $('#mc', el).onclick = close;
+  $('#m-got', el).onchange = (e) => { $('#m-paid', el).hidden = !e.target.checked; };
+  $('#ms', el).onclick = async () => {
+    const err = $('#me-err', el); err.textContent = '';
+    const name = $('#m-name', el).value.trim(), phone = cleanPhone($('#m-phone', el).value), pl = el.querySelector('input[name=m-plan]:checked');
+    const start = $('#m-start', el).value, got = $('#m-got', el).checked, on = $('#m-on', el).value;
+    if (!name) { err.textContent = `${t('required')}: ${t('cname')}`; return; }
+    if (!/^07[0-9]{9}$/.test(phone)) { err.textContent = t('needPhone'); return; }
+    if (!pl) { err.textContent = t('needPlan'); return; }
+    if (!start || start < day0 || start > max) { err.textContent = t('badDue'); return; }
+    if (got && (!on || on < day0 || on > today)) { err.textContent = t('badPaid'); return; }
+    $('#ms', el).disabled = true;
+    const { error } = await sb.rpc('mark_encroachment', { p_id: r.id, p_name: name, p_phone: phone, p_plan: Number(pl.value), p_start: start,
+      p_first_paid: got, p_paid_on: got ? on : null, p_receipt: got ? digits($('#m-rc', el).value) || null : null });
+    $('#ms', el).disabled = false;
+    if (error) { err.textContent = t('failed'); return; }
+    Object.assign(r, { is_encroachment: true, customer_name: name, customer_phone: phone, payment_plan: Number(pl.value) });
+    close(); toast(t('encDone')); drawRecords();
+  };
+}
 
 /* ---------- Payments officer: encroachment payments ---------- */
 const PAY_ORDER = { late: 0, owe: 1, paid: 2 };
@@ -744,7 +785,7 @@ async function renderPayDetail(box, r, close) {
    <div class="db"><div class="kv"><div><span>${t('colPhone')}</span><b><a class="tel" href="tel:${esc(r.customer_phone)}">${ic('phone')}<bdi dir="ltr">${esc(r.customer_phone)}</bdi></a></b></div><div><span>${t('colMeter')}</span><b dir="ltr" style="display:block;text-align:start">${esc(r.new_serial)}</b></div>
     <div><span>${t('paidW')}</span><b>${money(r.paid)}</b></div><div><span>${t('leftW')}</span><b>${money(r.left_to_pay)}</b></div></div>
     <span class="lab">${t('instW')} · ${t('p' + r.payment_plan)}</span>${rows}
-    ${logs.length ? `<span class="lab">${t('historyW')}</span>${logs.map((l) => `<p class="hint" style="margin:0 0 4px"><bdi dir="ltr">${fmtDate(l.at)}</bdi> · ${t(l.action === 'paid' ? 'logPaid' : 'logCancelled')} ${money(l.amount)}${l.note ? ` · ${l.note === 'At installation' ? t('atInstall') : esc(l.note)}` : ''}</p>`).join('')}` : ''}
+    ${logs.length ? `<span class="lab">${t('historyW')}</span>${logs.map((l) => `<p class="hint" style="margin:0 0 4px"><bdi dir="ltr">${fmtDate(l.at)}</bdi> · ${t(l.action === 'paid' ? 'logPaid' : 'logCancelled')} ${money(l.amount)}${l.note ? ` · ${l.note === 'At installation' ? t('atInstall') : l.note === 'Added later by the reviewer' ? t('addedLater') : esc(l.note)}` : ''}</p>`).join('')}` : ''}
     ${photoKeys.length ? `<span class="lab">${t('photosW')}</span><div class="photos">${photoKeys.map(([k, l]) => { const u = urlOf(inst[k]); return u ? `<figure><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${t(l)}"></a><figcaption>${t(l)}</figcaption></figure>` : ''; }).join('')}</div>` : ''}</div>
    <div class="df">${next ? `<button class="primary" id="rec">${ic('cash')}${t('record')} · ${money(next.amount)}</button>` : ''}${lastPaid ? `<button class="ghost bad" id="cnl">${ic('undo')}${t('cancelP')}</button>` : ''}</div>`;
   if (close) $('#cl', box).onclick = close;
