@@ -34,7 +34,7 @@ const T = {
     lat: 'Latitude', lng: 'Longitude',
     encT: 'Encroachment customer', encS: 'No account number · pays for the meter', phone: 'Customer phone number', phoneH: '11 digits starting with 07', s6: 'Payment', plan: 'How they pay', p1: 'In full', p2: '2 instalments', p3: '3 instalments', each: 'each',
     sched: 'Payment plan', nowLbl: 'Taken now', dueOn: 'Due', gotIt: 'I received the first payment from the customer', rcpt: 'Receipt number', encBadge: 'Encroachment', sentEnc: 'Saved as {no}. First payment recorded.',
-    needPhone: 'The phone must be 11 digits starting with 07.', needPlan: 'Choose how the customer pays.', needGot: 'Confirm that you received the first payment.', makeEnc: 'Make it an encroachment record', addedLater: 'Added later by the reviewer', firstDue: 'First due date', firstDueH: 'The next instalments fall due monthly after it.', gotBefore: 'The first payment was already received', encDone: 'Saved. It now shows in Payments.', badDue: 'Choose a first due date between the installation and two months from today.', badPaid: 'Choose a payment date between the installation and today.',
+    needPhone: 'The phone must be 11 digits starting with 07.', needPlan: 'Choose how the customer pays.', needGot: 'Confirm that you received the first payment.', makeEnc: 'Make it an encroachment record', addedLater: 'Added later by the reviewer', noPhone: 'No phone', editPhone: 'Add / change phone', firstDue: 'First due date', firstDueH: 'The next instalments fall due monthly after it.', gotBefore: 'The first payment was already received', encDone: 'Saved. It now shows in Payments.', badDue: 'Choose a first due date between the installation and two months from today.', badPaid: 'Choose a payment date between the installation and today.',
     payTab: 'Payments', paidW: 'Paid', leftW: 'Left', nextW: 'Next', owe: 'Still owes', late: 'Overdue', paidAll: 'Paid in full', received: 'Received', remain: 'Left to collect', allPlans: 'All plans', searchPay: 'Search by name, phone, meter or installation number...',
     colNo: 'Installation No.', colCust: 'Customer', colPhone: 'Phone', colMeter: 'Meter number', colPlan: 'Plan', colNext: 'Next due', instW: 'Instalments', instN: 'Instalment {i} of {n}', atInstall: 'Taken at installation', dueWord: 'Due',
     paidOn: 'Paid', lateD: '{n} days overdue', record: 'Record payment', recordT: 'Record instalment {i} of {n}', amountW: 'Amount', fixedAmt: 'The instalment amount is fixed', dateRecv: 'Date received', noteW: 'Note',
@@ -71,7 +71,7 @@ const T = {
     lat: 'خط العرض', lng: 'خط الطول',
     encT: 'مشترك تجاوز', encS: 'بدون رقم حساب · يدفع ثمن العداد', phone: 'رقم هاتف المشترك', phoneH: '11 رقماً تبدأ بـ 07', s6: 'الدفع', plan: 'طريقة الدفع', p1: 'كامل', p2: 'دفعتان', p3: '3 دفعات', each: 'لكل دفعة',
     sched: 'جدول الدفع', nowLbl: 'تُستلم الآن', dueOn: 'تستحق', gotIt: 'استلمت الدفعة الأولى من المشترك', rcpt: 'رقم الوصل', encBadge: 'تجاوز', sentEnc: 'تم الحفظ برقم {no}. سُجّلت الدفعة الأولى.',
-    needPhone: 'الهاتف يجب أن يكون 11 رقماً تبدأ بـ 07.', needPlan: 'اختر طريقة الدفع.', needGot: 'أكّد أنك استلمت الدفعة الأولى.', makeEnc: 'تحويل إلى تجاوز', addedLater: 'أضافها المراجع لاحقاً', firstDue: 'تاريخ استحقاق الدفعة الأولى', firstDueH: 'الدفعات التالية تستحق شهرياً بعده.', gotBefore: 'الدفعة الأولى مستلمة مسبقاً', encDone: 'تم الحفظ. يظهر الآن في الدفعات.', badDue: 'اختر تاريخ استحقاق بين يوم التركيب وشهرين من اليوم.', badPaid: 'اختر تاريخ دفع بين يوم التركيب واليوم.',
+    needPhone: 'الهاتف يجب أن يكون 11 رقماً تبدأ بـ 07.', needPlan: 'اختر طريقة الدفع.', needGot: 'أكّد أنك استلمت الدفعة الأولى.', makeEnc: 'تحويل إلى تجاوز', addedLater: 'أضافها المراجع لاحقاً', noPhone: 'لا يوجد هاتف', editPhone: 'إضافة / تعديل الهاتف', firstDue: 'تاريخ استحقاق الدفعة الأولى', firstDueH: 'الدفعات التالية تستحق شهرياً بعده.', gotBefore: 'الدفعة الأولى مستلمة مسبقاً', encDone: 'تم الحفظ. يظهر الآن في الدفعات.', badDue: 'اختر تاريخ استحقاق بين يوم التركيب وشهرين من اليوم.', badPaid: 'اختر تاريخ دفع بين يوم التركيب واليوم.',
     payTab: 'الدفعات', paidW: 'مدفوع', leftW: 'متبقٍ', nextW: 'القادمة', owe: 'عليه أقساط', late: 'متأخر', paidAll: 'مسدد بالكامل', received: 'المستلم', remain: 'المتبقي', allPlans: 'كل طرق الدفع', searchPay: 'بحث بالاسم أو الهاتف أو رقم العداد أو رقم التركيب...',
     colNo: 'رقم التركيب', colCust: 'المشترك', colPhone: 'الهاتف', colMeter: 'رقم العداد', colPlan: 'الطريقة', colNext: 'القادمة', instW: 'الدفعات', instN: 'الدفعة {i} من {n}', atInstall: 'استُلمت عند التركيب', dueWord: 'تستحق',
     paidOn: 'دُفعت', lateD: 'متأخر {n} يوماً', record: 'تسجيل دفعة', recordT: 'تسجيل الدفعة {i} من {n}', amountW: 'المبلغ', fixedAmt: 'مبلغ الدفعة ثابت', dateRecv: 'تاريخ الاستلام', noteW: 'ملاحظة',
@@ -244,7 +244,7 @@ function renderForm() {
     <label class="swr"><span class="x"><b>${t('encT')}</b><span>${t('encS')}</span></span><input type="checkbox" id="enc" ${enc.on ? 'checked' : ''}><span class="tg"></span></label>
     <label for="account">${t('account')} <span id="accstar"></span></label><input id="account" type="text" inputmode="numeric" autocomplete="off">
     <label for="cname">${t('cname')} <span id="namestar"></span></label><input id="cname" type="text" autocomplete="off">
-    <div id="encPhone">${field('phone', t('phone'), 'dir="ltr"', true, 'tel', 'numeric')}<p class="hint">${t('phoneH')}</p></div>
+    <div id="encPhone">${field('phone', t('phone'), 'dir="ltr"', false, 'tel', 'numeric')}<p class="hint">${t('phoneH')}</p></div>
     ${field('area', t('area'))}
     <div class="row"><div>${field('feeder', t('feeder'), 'list="dl-feeder"')}</div><div>${field('transformer', t('transformer'), 'list="dl-transformer"')}</div></div>
     ${datalist('dl-feeder', 'feeder')}${datalist('dl-transformer', 'transformer')}
@@ -305,10 +305,10 @@ function paintEnc() {
 function paintLeft() {
   const left = $('#left'); if (!left) return;
   const v = readDraft();
-  const fields = ['team', 'technician', ...(enc.on ? ['cname', 'phone'] : ['account']), 'area', 'feeder', 'transformer', 'new_serial', 'seal_top_no', 'seal_bottom_no'].filter((k) => !String(v[k] || '').trim()).length + (v.mtype ? 0 : 1) + (enc.on ? (enc.plan ? 0 : 1) + (enc.got ? 0 : 1) : 0);
+  const fields = ['team', 'technician', ...(enc.on ? ['cname'] : ['account']), 'area', 'feeder', 'transformer', 'new_serial', 'seal_top_no', 'seal_bottom_no'].filter((k) => !String(v[k] || '').trim()).length + (v.mtype ? 0 : 1) + (enc.on ? (enc.plan ? 0 : 1) + (enc.got ? 0 : 1) : 0);
   const need = PHOTO_LIST.filter(([k, , r]) => r || (k === 'old' && digits(v.old_serial))).map(([k]) => k);
   const ph = need.filter((k) => !photos[k]).length;
-  const total = 9 + (enc.on ? 3 : 0) + need.length + 1, done = total - fields - ph - (gps ? 0 : 1);
+  const total = 9 + (enc.on ? 2 : 0) + need.length + 1, done = total - fields - ph - (gps ? 0 : 1);
   const parts = [];
   if (fields) parts.push(plural(fields, t('f1'), t('f2'), t('fFew'), t('fMany')));
   if (ph) parts.push(plural(ph, t('ph1'), t('ph2'), t('phFew'), t('phMany')));
@@ -362,11 +362,11 @@ async function submitForm(e) {
   e.preventDefault(); if (sending) return;
   const err = $('#ferr'); err.textContent = '';
   const v = readDraft();
-  const need = [['team', t('team')], ['technician', t('technician')], ...(enc.on ? [['cname', t('cname')], ['phone', t('phone')]] : [['account', t('account')]]), ['area', t('area')], ['feeder', t('feeder')], ['transformer', t('transformer')], ['new_serial', t('newSerial')]];
+  const need = [['team', t('team')], ['technician', t('technician')], ...(enc.on ? [['cname', t('cname')]] : [['account', t('account')]]), ['area', t('area')], ['feeder', t('feeder')], ['transformer', t('transformer')], ['new_serial', t('newSerial')]];
   for (const [k, l] of need) if (!String(v[k] || '').trim()) { showErr(`${t('required')}: ${l}`); $('#' + k).focus(); return; }
   if (!v.mtype) { showErr(`${t('required')}: ${t('mtype')}`); return; }
   if (enc.on) {
-    if (!/^07[0-9]{9}$/.test(cleanPhone(v.phone))) { showErr(t('needPhone')); $('#phone').focus(); return; }
+    if (cleanPhone(v.phone) && !/^07[0-9]{9}$/.test(cleanPhone(v.phone))) { showErr(t('needPhone')); $('#phone').focus(); return; }
     if (!enc.plan) { showErr(t('needPlan')); return; }
     if (!enc.got) { showErr(t('needGot')); return; }
   }
@@ -402,7 +402,7 @@ async function submitForm(e) {
       photo_seal_bottom: paths.seal_bottom || null, photo_seal_top: paths.seal_top || null, photo_coupon: paths.coupon || null,
       seal_top_no: digits(v.seal_top_no), seal_bottom_no: digits(v.seal_bottom_no), notes: v.notes.trim() || null
     };
-    if (enc.on) Object.assign(row, { is_encroachment: true, customer_phone: cleanPhone(v.phone), payment_plan: enc.plan, first_receipt_no: digits(v.receipt) || null });
+    if (enc.on) Object.assign(row, { is_encroachment: true, customer_phone: cleanPhone(v.phone) || null, payment_plan: enc.plan, first_receipt_no: digits(v.receipt) || null });
     const { data: saved, error } = await sb.from('installations').insert(row).select('task_id').single();
     if (error) throw error;
     photos = { ...NO_PHOTOS }; gps = null; clearDraft();
@@ -568,7 +568,7 @@ async function renderDetail(box, r, canReview, close, nav) {
   box.innerHTML = `<div class="db"><p class="hint">${t('loading')}</p></div>`;
   const { data: urls } = paths.length ? await sb.storage.from(BUCKET).createSignedUrls(paths.map(([k]) => r[k]), 3600) : { data: [] };
   const urlOf = (p) => ((urls || []).find((u) => u.path === p) || {}).signedUrl;
-  const kv = [[t('technician'), r.technician], [t('account'), r.customer_account], [t('cname'), r.customer_name], [t('phone'), r.is_encroachment ? r.customer_phone : null], [t('plan'), r.is_encroachment && r.payment_plan && seesPay() ? t('p' + r.payment_plan) : null], [t('mtype'), t(r.meter_type)], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer],
+  const kv = [[t('technician'), r.technician], [t('account'), r.customer_account], [t('cname'), r.customer_name], [t('phone'), r.is_encroachment ? r.customer_phone || t('noPhone') : null], [t('plan'), r.is_encroachment && r.payment_plan && seesPay() ? t('p' + r.payment_plan) : null], [t('mtype'), t(r.meter_type)], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer],
     [t('newSerial'), r.new_serial], [t('oldSerial'), r.old_serial], [t('oldReading'), r.old_reading], [t('newReading'), r.new_reading], [t('sealTopNo'), r.seal_top_no], [t('sealBottomNo'), r.seal_bottom_no]].filter(([, v]) => v !== null && v !== undefined && v !== '');
   box.innerHTML = `<div class="dh"><div class="t"><b>${esc(r.task_id)}</b><span style="display:flex;gap:8px;align-items:center">${nav ? `<span class="nv"><button class="ghost small" id="pv" aria-label="${t('prevRec')}" title="${t('prevRec')}" ${nav.prev ? '' : 'disabled'}>${ic('chevl')}</button><span class="hint" dir="ltr">${nav.n} / ${nav.total}</span><button class="ghost small" id="nx" aria-label="${t('nextRec')}" title="${t('nextRec')}" ${nav.next ? '' : 'disabled'}>${ic('chevr')}</button></span>` : ''}${statusChip(r)}${close ? `<button class="ghost small" id="cl" aria-label="${t('close')}">${ic('x')}</button>` : ''}</span></div>
      <div class="mm">${esc(r._by || '')}${r._by ? ' · ' : ''}${esc(r.team)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></div></div>
@@ -630,14 +630,17 @@ const EDIT_FIELDS = [['team', 'team'], ['technician', 'technician'], ['customer_
 const EDIT_REQUIRED = ['team', 'customer_account', 'area', 'feeder', 'transformer', 'new_serial'];
 function editRecord(r) {
   const el = document.createElement('div'); el.className = 'modal';
+  /** An encroachment record has no account number; its customer's name is required instead. */
+  const isReq = (k) => (r.is_encroachment ? k === 'customer_name' || (EDIT_REQUIRED.includes(k) && k !== 'customer_account') : EDIT_REQUIRED.includes(k));
   const inp = (k, l) => k === 'notes'
     ? `<label for="e-${k}">${t(l)}</label><textarea id="e-${k}">${esc(r[k] ?? '')}</textarea>`
     : k === 'team'
       ? `<label for="e-team">${t('team')} <span class="req">*</span></label><select id="e-team">${[...new Set([r.team, ...options.team.map((o) => o.value)])].map((v) => `<option ${v === r.team ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`
-      : `<label for="e-${k}">${t(l)}${EDIT_REQUIRED.includes(k) ? ' <span class="req">*</span>' : ''}</label><input id="e-${k}" value="${esc(r[k] ?? '')}" ${['customer_account', 'old_serial', 'new_serial', 'seal_top_no', 'seal_bottom_no'].includes(k) ? 'inputmode="numeric" dir="ltr"' : k === 'old_reading' ? 'inputmode="decimal"' : ''} ${k === 'feeder' ? 'list="dl-feeder"' : k === 'transformer' ? 'list="dl-transformer"' : ''} autocomplete="off">`;
+      : `<label for="e-${k}">${t(l)}${isReq(k) ? ' <span class="req">*</span>' : ''}</label><input id="e-${k}" value="${esc(r[k] ?? '')}" ${['customer_account', 'old_serial', 'new_serial', 'seal_top_no', 'seal_bottom_no'].includes(k) ? 'inputmode="numeric" dir="ltr"' : k === 'old_reading' ? 'inputmode="decimal"' : ''} ${k === 'feeder' ? 'list="dl-feeder"' : k === 'transformer' ? 'list="dl-transformer"' : ''} autocomplete="off">`;
   el.innerHTML = `<div class="box pad"><h3>${t('editDetails')} · ${esc(r.task_id)}</h3>
    ${r.seal_from_photo ? `<p class="hint">${t('fromPhotoEdit')}</p>` : ''}
    ${EDIT_FIELDS.map(([k, l]) => inp(k, l)).join('')}
+   ${r.is_encroachment ? `<label for="e-phone">${t('phone')} <span class="op">(${t('optional')})</span></label><input id="e-phone" type="tel" inputmode="numeric" dir="ltr" value="${esc(r.customer_phone || '')}" autocomplete="off"><p class="hint">${t('phoneH')}</p>` : ''}
    <label>${t('mtype')} <span class="req">*</span></label>
    <div class="opts">${['single_phase', 'three_phase', 'ct'].map((v) => `<label><input type="radio" name="e-mtype" value="${v}" ${r.meter_type === v ? 'checked' : ''}>${t(v)}</label>`).join('')}</div>
    ${datalist('dl-feeder', 'feeder')}${datalist('dl-transformer', 'transformer')}
@@ -649,14 +652,21 @@ function editRecord(r) {
   $('#es', el).onclick = async () => {
     const err = $('#ee', el); err.textContent = '';
     const v = {}; EDIT_FIELDS.forEach(([k]) => (v[k] = $('#e-' + k, el).value));
-    for (const [k, l] of EDIT_FIELDS) if (EDIT_REQUIRED.includes(k) && !String(v[k]).trim()) { err.textContent = `${t('required')}: ${t(l)}`; return; }
+    for (const [k, l] of EDIT_FIELDS) if (isReq(k) && !String(v[k]).trim()) { err.textContent = `${t('required')}: ${t(l)}`; return; }
     const old = num(v.old_reading); if (Number.isNaN(old)) { err.textContent = `${t('required')}: ${t('oldReading')}`; return; }
     for (const k of ['seal_top_no', 'seal_bottom_no']) if (digits(v[k]) && !SEAL_RE.test(digits(v[k]))) { err.textContent = t('sealBad'); return; }
     const mt = el.querySelector('input[name=e-mtype]:checked');
     const row = { team: v.team, technician: v.technician.trim() || null, customer_account: digits(v.customer_account), customer_name: v.customer_name.trim() || null, area: v.area.trim(),
       feeder: v.feeder.trim(), transformer: v.transformer.trim(), meter_type: mt ? mt.value : r.meter_type, old_serial: digits(v.old_serial) || null,
       old_reading: old, new_serial: digits(v.new_serial), seal_top_no: digits(v.seal_top_no) || null, seal_bottom_no: digits(v.seal_bottom_no) || null, seal_from_photo: false, notes: v.notes.trim() || null };
+    const ph = r.is_encroachment ? cleanPhone($('#e-phone', el).value) : null;
+    if (ph && !/^07[0-9]{9}$/.test(ph)) { err.textContent = t('needPhone'); return; }
     $('#es', el).disabled = true;
+    if (r.is_encroachment && (ph || null) !== (r.customer_phone || null)) {
+      const { error: pe } = await sb.rpc('set_encroachment_phone', { p_id: r.id, p_phone: ph || null });
+      if (pe) { $('#es', el).disabled = false; err.textContent = t('failed'); return; }
+      r.customer_phone = ph || null;
+    }
     const { error } = await sb.from('installations').update(row).eq('id', r.id);
     $('#es', el).disabled = false;
     if (error) { err.textContent = error.code === '23505' ? t('dupSerial') : t('failed'); return; }
@@ -673,7 +683,7 @@ function markEnc(r) {
   const el = document.createElement('div'); el.className = 'modal';
   el.innerHTML = `<div class="box pad"><h3>${t('makeEnc')} · ${esc(r.task_id)}</h3>
    <label for="m-name">${t('cname')} <span class="req">*</span></label><input id="m-name" value="${esc(r.customer_name || '')}" autocomplete="off">
-   <label for="m-phone">${t('phone')} <span class="req">*</span></label><input id="m-phone" type="tel" inputmode="numeric" dir="ltr" autocomplete="off"><p class="hint">${t('phoneH')}</p>
+   <label for="m-phone">${t('phone')} <span class="op">(${t('optional')})</span></label><input id="m-phone" type="tel" inputmode="numeric" dir="ltr" autocomplete="off"><p class="hint">${t('phoneH')}</p>
    <label>${t('plan')} <span class="req">*</span></label>
    <div class="opts">${[1, 2, 3].map((n) => `<label><input type="radio" name="m-plan" value="${n}">${t('p' + n)}</label>`).join('')}</div>
    <label for="m-start">${t('firstDue')} <span class="req">*</span></label><input id="m-start" type="date" value="${today}" min="${day0}" max="${max}"><p class="hint">${t('firstDueH')}</p>
@@ -691,16 +701,16 @@ function markEnc(r) {
     const name = $('#m-name', el).value.trim(), phone = cleanPhone($('#m-phone', el).value), pl = el.querySelector('input[name=m-plan]:checked');
     const start = $('#m-start', el).value, got = $('#m-got', el).checked, on = $('#m-on', el).value;
     if (!name) { err.textContent = `${t('required')}: ${t('cname')}`; return; }
-    if (!/^07[0-9]{9}$/.test(phone)) { err.textContent = t('needPhone'); return; }
+    if (phone && !/^07[0-9]{9}$/.test(phone)) { err.textContent = t('needPhone'); return; }
     if (!pl) { err.textContent = t('needPlan'); return; }
     if (!start || start < day0 || start > max) { err.textContent = t('badDue'); return; }
     if (got && (!on || on < day0 || on > today)) { err.textContent = t('badPaid'); return; }
     $('#ms', el).disabled = true;
-    const { error } = await sb.rpc('mark_encroachment', { p_id: r.id, p_name: name, p_phone: phone, p_plan: Number(pl.value), p_start: start,
+    const { error } = await sb.rpc('mark_encroachment', { p_id: r.id, p_name: name, p_phone: phone || null, p_plan: Number(pl.value), p_start: start,
       p_first_paid: got, p_paid_on: got ? on : null, p_receipt: got ? digits($('#m-rc', el).value) || null : null });
     $('#ms', el).disabled = false;
     if (error) { err.textContent = t('failed'); return; }
-    Object.assign(r, { is_encroachment: true, customer_name: name, customer_phone: phone, payment_plan: Number(pl.value) });
+    Object.assign(r, { is_encroachment: true, customer_name: name, customer_phone: phone || null, payment_plan: Number(pl.value) });
     close(); toast(t('encDone')); drawRecords();
   };
 }
@@ -732,7 +742,7 @@ function drawPay() {
   const got = base.reduce((a, r) => a + r.paid, 0), left = base.reduce((a, r) => a + r.left_to_pay, 0);
   const teams = [...new Set(payRows.map((r) => r.team).filter(Boolean))].sort();
   const keepFocus = document.activeElement && document.activeElement.id === 'pq';
-  const tel = (r) => `<a class="tel" href="tel:${esc(r.customer_phone)}">${ic('phone')}<bdi dir="ltr">${esc(r.customer_phone)}</bdi></a>`;
+  const tel = (r) => telOrNone(r.customer_phone);
   m.innerHTML = `<div class="rev"><div>
    <div class="kp">${kp.map(([s, l, i, c]) => `<button data-st="${s}" class="${payFilter.status === s ? 'on' : ''}"><span class="ti ${c}" ${c === 'cr' ? 'style="background:var(--badbg);color:var(--bad)"' : ''}>${ic(i)}</span><span><b>${cnt[s]}</b><span>${l}</span></span></button>`).join('')}</div>
    <div class="money"><div class="g"><span>${t('received')}</span><b>${money(got)}</b></div><div><span>${t('remain')}</span><b>${money(left)}</b></div></div>
@@ -745,7 +755,7 @@ function drawPay() {
      <span class="m2">${esc(r.task_id)} · ${t('colMeter')} <bdi dir="ltr">${esc(r.new_serial)}</bdi></span><span class="m2">${tel(r)}</span>
      <span class="m2">${r.next_due ? `${t('nextW')}: ${dmy(r.next_due)} · ` : ''}${t('leftW')} ${money(r.left_to_pay)}</span></button>`).join('')
      : `<div class="scroll"><table class="tbl"><thead><tr>${['colNo', 'colCust', 'colPhone', 'colMeter', 'colPlan', 'leftW', 'colNext', 'status'].map((k) => `<th>${t(k)}</th>`).join('')}</tr></thead>
-     <tbody>${list.map((r) => `<tr class="click ${paySel === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td>${esc(r.customer_name)}</td><td><bdi dir="ltr">${esc(r.customer_phone)}</bdi></td><td><bdi dir="ltr">${esc(r.new_serial)}</bdi></td><td>${t('p' + r.payment_plan)}</td><td>${r.left_to_pay ? Number(r.left_to_pay).toLocaleString('en-US') : '—'}</td><td class="${r.pay_status === 'late' ? 'lt' : ''}">${r.next_due ? `<bdi dir="ltr">${dmy(r.next_due)}</bdi>` : '—'}</td><td>${payChip(r)}</td></tr>`).join('')}</tbody></table></div>`}
+     <tbody>${list.map((r) => `<tr class="click ${paySel === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td>${esc(r.customer_name)}</td><td>${r.customer_phone ? `<bdi dir="ltr">${esc(r.customer_phone)}</bdi>` : `<span class="chip pending">${t('noPhone')}</span>`}</td><td><bdi dir="ltr">${esc(r.new_serial)}</bdi></td><td>${t('p' + r.payment_plan)}</td><td>${r.left_to_pay ? Number(r.left_to_pay).toLocaleString('en-US') : '—'}</td><td class="${r.pay_status === 'late' ? 'lt' : ''}">${r.next_due ? `<bdi dir="ltr">${dmy(r.next_due)}</bdi>` : '—'}</td><td>${payChip(r)}</td></tr>`).join('')}</tbody></table></div>`}
    ${list.length ? '' : `<p class="hint">${t('empty')}</p>`}
   </div><aside class="rp" id="rp"></aside></div>`;
   $('#pq').oninput = (e) => { payFilter.q = e.target.value; drawPay(); };
@@ -790,7 +800,7 @@ async function renderPayDetail(box, r, close) {
       <span>${p.paid_on ? `${t('paidOn')} <bdi dir="ltr">${dmy(p.paid_on)}</bdi>${p.receipt_no ? ` · #${esc(p.receipt_no)}` : ''}` : `${t('dueWord')} <bdi dir="ltr">${dmy(p.due_date)}</bdi>`}${late ? ` · <b class="lt">${t('lateD').replace('{n}', r.days_overdue)}</b>` : ''}</span></span><span class="a">${money(p.amount)}</span></div>`; }).join('');
   box.innerHTML = `<div class="dh"><div class="t"><b>${esc(r.customer_name)}</b><span style="display:flex;gap:8px;align-items:center">${payChip(r)}${close ? `<button class="ghost small" id="cl" aria-label="${t('close')}">${ic('x')}</button>` : ''}</span></div>
     <div class="mm">${esc(r.task_id)} · ${esc(r.team)} · ${t('installedOn')} <bdi dir="ltr">${dmy(r.installed_on)}</bdi></div></div>
-   <div class="db"><div class="kv"><div><span>${t('colPhone')}</span><b><a class="tel" href="tel:${esc(r.customer_phone)}">${ic('phone')}<bdi dir="ltr">${esc(r.customer_phone)}</bdi></a></b></div><div><span>${t('colMeter')}</span><b dir="ltr" style="display:block;text-align:start">${esc(r.new_serial)}</b></div>
+   <div class="db"><div class="kv"><div><span>${t('colPhone')}</span><b>${telOrNone(r.customer_phone)} <button class="ghost small" id="eph" aria-label="${t('editPhone')}" title="${t('editPhone')}">${ic('pen')}</button></b></div><div><span>${t('colMeter')}</span><b dir="ltr" style="display:block;text-align:start">${esc(r.new_serial)}</b></div>
     <div><span>${t('paidW')}</span><b>${money(r.paid)}</b></div><div><span>${t('leftW')}</span><b>${money(r.left_to_pay)}</b></div></div>
     <span class="lab">${t('instW')} · ${t('p' + r.payment_plan)}</span>${rows}
     ${logs.length ? `<span class="lab">${t('historyW')}</span>${logs.map((l) => `<p class="hint" style="margin:0 0 4px"><bdi dir="ltr">${fmtDate(l.at)}</bdi> · ${t(l.action === 'paid' ? 'logPaid' : 'logCancelled')} ${money(l.amount)}${l.note ? ` · ${l.note === 'At installation' ? t('atInstall') : l.note === 'Added later by the reviewer' ? t('addedLater') : esc(l.note)}` : ''}</p>`).join('')}` : ''}
@@ -799,7 +809,29 @@ async function renderPayDetail(box, r, close) {
   if (close) $('#cl', box).onclick = close;
   const after = async () => { if (close) close(); await renderPay(); if (!close) { const x = payRows.find((q) => q.id === r.id); if (x) renderPayDetail($('#rp'), x, null); } };
   if (next) $('#rec', box).onclick = () => payDialog('rec', next, r, after);
+  $('#eph', box).onclick = () => phoneDialog(r, after);
   if (lastPaid) $('#cnl', box).onclick = () => payDialog('cancel', lastPaid, r, after);
+}
+const telOrNone = (ph) => ph ? `<a class="tel" href="tel:${esc(ph)}">${ic('phone')}<bdi dir="ltr">${esc(ph)}</bdi></a>` : `<span class="chip pending">${t('noPhone')}</span>`;
+/** Add, change or clear an encroachment customer's phone (payments officer, office, admin). */
+function phoneDialog(r, after) {
+  const el = document.createElement('div'); el.className = 'modal';
+  el.innerHTML = `<div class="box pad"><h3>${t('editPhone')}</h3><p class="hint" style="margin:0 0 6px">${esc(r.customer_name)} · ${esc(r.task_id)}</p>
+   <label for="ph-in">${t('phone')}</label><input id="ph-in" type="tel" inputmode="numeric" dir="ltr" value="${esc(r.customer_phone || '')}" autocomplete="off"><p class="hint">${t('phoneH')}</p>
+   <p class="err" id="ph-e"></p>
+   <div class="tools" style="margin:12px 0 0"><button class="primary" style="flex:1" id="ph-s">${t('save')}</button><button class="ghost" style="flex:1" id="ph-c">${t('cancel')}</button></div></div>`;
+  document.body.appendChild(el);
+  const close = () => el.remove();
+  $('#ph-c', el).onclick = close;
+  $('#ph-s', el).onclick = async () => {
+    const ph = cleanPhone($('#ph-in', el).value);
+    if (ph && !/^07[0-9]{9}$/.test(ph)) { $('#ph-e', el).textContent = t('needPhone'); return; }
+    $('#ph-s', el).disabled = true;
+    const { error } = await sb.rpc('set_encroachment_phone', { p_id: r.id, p_phone: ph || null });
+    $('#ph-s', el).disabled = false;
+    if (error) { $('#ph-e', el).textContent = t('failed'); return; }
+    close(); toast(t('saved')); await after();
+  };
 }
 function payDialog(kind, p, r, after) {
   const el = document.createElement('div'); el.className = 'modal';
