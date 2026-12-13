@@ -25,7 +25,7 @@ const T = {
     takePhoto: 'Take photo', retake: 'Change', notes: 'Notes or problems', submit: 'Submit installation',
     sending: 'Sending...', sent: 'Saved. Thank you.', sentNo: 'Saved as {no}. Thank you.', select: 'Choose...', optional: 'optional',
     required: 'Please fill in', needGps: 'Please get the GPS location.', needPhoto: 'Please add the photo',
-    dupSerial: 'This new meter serial number is already registered.', failed: 'Could not send. Check the internet and try again.',
+    dupSerial: 'This new meter serial number is already registered.', sealTopNo: 'Top seal number', sealBottomNo: 'Bottom seal number', sealBad: 'Seal number: digits only (3 to 15)', fromPhoto: 'Read from the photo, please check', fromPhotoEdit: 'These seal numbers were read from the photos. Saving confirms them.', exportSeals: 'Seals sheet (Excel)', failed: 'Could not send. Check the internet and try again.',
     status: 'Status', pending: 'Pending', approved: 'Approved', returned: 'Returned',
     empty: 'Nothing here yet.', search: 'Search...', all: 'All', exportCsv: 'Export to Excel',
     prevRec: 'Previous', nextRec: 'Next', editDetails: 'Edit details', save: 'Save', cancel: 'Cancel', saved: 'Saved.', approve: 'Approve', returnIt: 'Return', reason: 'Reason / note', close: 'Close', when: 'Date',
@@ -62,7 +62,7 @@ const T = {
     takePhoto: 'التقاط صورة', retake: 'تغيير', notes: 'ملاحظات أو مشاكل', submit: 'إرسال التركيب',
     sending: 'جارٍ الإرسال...', sent: 'تم الحفظ. شكراً.', sentNo: 'تم الحفظ برقم {no}. شكراً.', select: 'اختر...', optional: 'اختياري',
     required: 'يرجى ملء', needGps: 'يرجى تحديد موقع GPS.', needPhoto: 'يرجى إضافة',
-    dupSerial: 'الرقم التسلسلي للعداد الجديد مسجل مسبقاً.', failed: 'تعذر الإرسال. تحقق من الإنترنت وحاول مرة أخرى.',
+    dupSerial: 'الرقم التسلسلي للعداد الجديد مسجل مسبقاً.', sealTopNo: 'رقم الختم العلوي', sealBottomNo: 'رقم الختم السفلي', sealBad: 'رقم الختم: أرقام فقط (من 3 إلى 15)', fromPhoto: 'مقروء من الصورة، يرجى التأكد', fromPhotoEdit: 'أرقام الأختام هذه مقروءة من الصور. الحفظ يعني أنها صحيحة.', exportSeals: 'كشف الأختام (Excel)', failed: 'تعذر الإرسال. تحقق من الإنترنت وحاول مرة أخرى.',
     status: 'الحالة', pending: 'قيد المراجعة', approved: 'مقبول', returned: 'معاد',
     empty: 'لا يوجد شيء بعد.', search: 'بحث...', all: 'الكل', exportCsv: 'تصدير إلى Excel',
     prevRec: 'السابق', nextRec: 'التالي', editDetails: 'تعديل البيانات', save: 'حفظ', cancel: 'إلغاء', saved: 'تم الحفظ.', approve: 'قبول', returnIt: 'إرجاع', reason: 'السبب / ملاحظة', close: 'إغلاق', when: 'التاريخ',
@@ -258,6 +258,7 @@ function renderForm() {
    <div class="card">${sec(3, 'c3', 'pin', t('gps'))}<button type="button" class="gpsb" id="gpsb"></button></div>
    <div class="card">${sec(4, 'c4', 'cam', t('photos'), '<span class="cnt" id="pcount" dir="ltr"></span>')}
     <div class="pg">${PHOTO_LIST.map(([k, l, r]) => photoTile(k, t(l), r)).join('')}</div>
+    <div class="row"><div>${field('seal_top_no', t('sealTopNo'), 'dir="ltr"', true, 'text', 'numeric')}</div><div>${field('seal_bottom_no', t('sealBottomNo'), 'dir="ltr"', true, 'text', 'numeric')}</div></div>
    </div>
    <div class="card">${sec(5, 'c5', 'note', t('notes'))}<textarea id="notes" aria-label="${t('notes')}"></textarea></div>
    <p class="err" id="ferr" role="alert"></p>
@@ -296,10 +297,10 @@ function paintEnc() {
 function paintLeft() {
   const left = $('#left'); if (!left) return;
   const v = readDraft();
-  const fields = ['team', 'technician', ...(enc.on ? ['cname', 'phone'] : ['account']), 'area', 'feeder', 'transformer', 'new_serial'].filter((k) => !String(v[k] || '').trim()).length + (v.mtype ? 0 : 1) + (enc.on ? (enc.plan ? 0 : 1) + (enc.got ? 0 : 1) : 0);
+  const fields = ['team', 'technician', ...(enc.on ? ['cname', 'phone'] : ['account']), 'area', 'feeder', 'transformer', 'new_serial', 'seal_top_no', 'seal_bottom_no'].filter((k) => !String(v[k] || '').trim()).length + (v.mtype ? 0 : 1) + (enc.on ? (enc.plan ? 0 : 1) + (enc.got ? 0 : 1) : 0);
   const need = PHOTO_LIST.filter(([k, , r]) => r || (k === 'old' && digits(v.old_serial))).map(([k]) => k);
   const ph = need.filter((k) => !photos[k]).length;
-  const total = 7 + (enc.on ? 3 : 0) + need.length + 1, done = total - fields - ph - (gps ? 0 : 1);
+  const total = 9 + (enc.on ? 3 : 0) + need.length + 1, done = total - fields - ph - (gps ? 0 : 1);
   const parts = [];
   if (fields) parts.push(plural(fields, t('f1'), t('f2'), t('fFew'), t('fMany')));
   if (ph) parts.push(plural(ph, t('ph1'), t('ph2'), t('phFew'), t('phMany')));
@@ -343,7 +344,8 @@ async function onPhoto(e) {
     const keep = readDraft(); renderForm(); writeDraft(keep); paintLeft();
   } catch { toast(t('failed')); }
 }
-const DRAFT_IDS = ['phone', 'receipt', 'team', 'technician', 'account', 'cname', 'area', 'feeder', 'transformer', 'old_serial', 'old_reading', 'new_serial', 'notes'];
+const SEAL_RE = /^[0-9]{3,15}$/;
+const DRAFT_IDS = ['phone', 'receipt', 'team', 'technician', 'account', 'cname', 'area', 'feeder', 'transformer', 'old_serial', 'old_reading', 'new_serial', 'seal_top_no', 'seal_bottom_no', 'notes'];
 function readDraft() { const d = {}; DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el) d[i] = el.value; }); const r = document.querySelector('input[name=mtype]:checked'); d.mtype = r ? r.value : ''; return d; }
 function writeDraft(d) { DRAFT_IDS.forEach((i) => { const el = $('#' + i); if (el && d[i] !== undefined) el.value = d[i]; }); if (d.mtype) { const r = document.querySelector(`input[name=mtype][value=${d.mtype}]`); if (r) r.checked = true; } }
 
@@ -366,6 +368,10 @@ async function submitForm(e) {
   if (!photos.new) { showErr(`${t('needPhoto')}: ${t('pNew')}`); return; }
   if (!photos.final) { showErr(`${t('needPhoto')}: ${t('pFinal')}`); return; }
   for (const [k, l] of [['seal_top', 'pSealTop'], ['seal_bottom', 'pSealBottom'], ['coupon', 'pCoupon']]) if (!photos[k]) { showErr(`${t('needPhoto')}: ${t(l)}`); return; }
+  for (const [k, l] of [['seal_top_no', 'sealTopNo'], ['seal_bottom_no', 'sealBottomNo']]) {
+    if (!digits(v[k])) { showErr(`${t('required')}: ${t(l)}`); $('#' + k).focus(); return; }
+    if (!SEAL_RE.test(digits(v[k]))) { showErr(t('sealBad')); $('#' + k).focus(); return; }
+  }
   if (digits(v.old_serial) && !photos.old) { showErr(`${t('needPhoto')}: ${t('pOld')}`); return; }
 
   sending = true; $('#sub').disabled = true; $('#sub').innerHTML = `${ic('clock')}${t('sending')}`;
@@ -385,7 +391,8 @@ async function submitForm(e) {
       old_serial: digits(v.old_serial) || null, old_reading: oldReading, new_serial: digits(v.new_serial), 
       latitude: gps.lat, longitude: gps.lng, gps_accuracy_m: Math.round(gps.acc),
       photo_old: paths.old || null, photo_new: paths.new, photo_final: paths.final,
-      photo_seal_bottom: paths.seal_bottom || null, photo_seal_top: paths.seal_top || null, photo_coupon: paths.coupon || null, notes: v.notes.trim() || null
+      photo_seal_bottom: paths.seal_bottom || null, photo_seal_top: paths.seal_top || null, photo_coupon: paths.coupon || null,
+      seal_top_no: digits(v.seal_top_no), seal_bottom_no: digits(v.seal_bottom_no), notes: v.notes.trim() || null
     };
     if (enc.on) Object.assign(row, { is_encroachment: true, customer_phone: cleanPhone(v.phone), payment_plan: enc.plan, first_receipt_no: digits(v.receipt) || null });
     const { data: saved, error } = await sb.from('installations').insert(row).select('task_id').single();
@@ -461,7 +468,7 @@ function drawRecords() {
     <select id="mtf" aria-label="${t('mtype')}"><option value="">${t('allTypes')}</option>${['single_phase', 'three_phase', 'ct'].map((v) => `<option value="${v}" ${filter.mtype === v ? 'selected' : ''}>${t(v)}</option>`).join('')}</select>
     <span class="dates"><label for="df">${t('from')}</label><input id="df" type="date" value="${filter.from}"><label for="dt">${t('to')}</label><input id="dt" type="date" value="${filter.to}">
      <button class="ghost small" id="dtoday">${t('today')}</button>${filter.from || filter.to ? `<button class="ghost small" id="dclr" aria-label="${t('clearDates')}">${ic('x')}</button>` : ''}</span>
-    <button class="ghost" id="ex">${ic('dl')}${t('exportCsv')}</button></div>
+    <button class="ghost" id="ex">${ic('dl')}${t('exportCsv')}</button><button class="ghost" id="exs">${ic('dl')}${t('exportSeals')}</button></div>
    <p class="hint" style="margin:0 0 8px">${list.length} ${t('ofLabel')} ${records.length}</p>
    ${narrow() ? `<div>${list.map((r) => `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span>${statusChip(r)}</span></span>
      <span class="s">${esc(r.new_serial)}</span><span class="m2">${esc(r.team)} · ${esc(r._by)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></span></button>`).join('')}</div>` : `<div class="scroll"><table class="tbl"><thead><tr><th>${t('taskId')}</th><th>${t('when')}</th><th>${t('team')}</th><th>${t('account')}</th><th>${t('newSerial')}</th><th>${t('area')}</th><th>${t('by')}</th><th>${t('status')}</th></tr></thead>
@@ -478,6 +485,7 @@ function drawRecords() {
   if ($('#dclr')) $('#dclr').onclick = () => { filter.from = filter.to = ''; drawRecords(); };
   m.querySelectorAll('.kp button').forEach((b) => (b.onclick = () => { filter.status = b.dataset.st; drawRecords(); }));
   $('#ex').onclick = () => exportCsv(list);
+  $('#exs').onclick = () => exportSeals(list);
   const canReview = profile.role !== 'viewer';
   const open = (id) => { if (wideScreen()) { selected = id; drawRecords(); } else openRecord(id, list, canReview); };
   m.querySelectorAll('.rc').forEach((el) => (el.onclick = () => open(el.dataset.id)));
@@ -490,11 +498,60 @@ const statusChip = (r) => `<span class="chip ${r.status}">${t(r.status)}</span>$
 /** The reviewer (office) does not see the payment parts of an encroachment record. */
 const seesPay = () => profile.role !== 'office';
 function exportCsv(list) {
-  const cols = [['submitted_at', 'Date'], ['team', 'Team'], ['technician', 'Technician'], ['task_id', 'Installation No.'], ['customer_account', 'Account'], ['customer_name', 'Customer'], ['customer_phone', 'Customer phone'], ['payment_plan', 'Encroachment plan'], ['area', 'Area'], ['feeder', 'Feeder'], ['transformer', 'Transformer'], ['meter_type', 'Meter type'], ['old_serial', 'Old serial'], ['old_reading', 'Old reading'], ['new_serial', 'New serial'], ['new_reading', 'New reading'], ['latitude', 'Latitude'], ['longitude', 'Longitude'], ['gps_accuracy_m', 'GPS accuracy m'], ['_by', 'Submitted by'], ['status', 'Status'], ['review_note', 'Review note'], ['notes', 'Notes']].filter((c) => c[0] !== 'payment_plan' || seesPay());
+  const cols = [['submitted_at', 'Date'], ['team', 'Team'], ['technician', 'Technician'], ['task_id', 'Installation No.'], ['customer_account', 'Account'], ['customer_name', 'Customer'], ['customer_phone', 'Customer phone'], ['payment_plan', 'Encroachment plan'], ['area', 'Area'], ['feeder', 'Feeder'], ['transformer', 'Transformer'], ['meter_type', 'Meter type'], ['old_serial', 'Old serial'], ['old_reading', 'Old reading'], ['new_serial', 'New serial'], ['new_reading', 'New reading'], ['seal_top_no', 'Top seal'], ['seal_bottom_no', 'Bottom seal'], ['latitude', 'Latitude'], ['longitude', 'Longitude'], ['gps_accuracy_m', 'GPS accuracy m'], ['_by', 'Submitted by'], ['status', 'Status'], ['review_note', 'Review note'], ['notes', 'Notes']].filter((c) => c[0] !== 'payment_plan' || seesPay());
   const cell = (v) => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
   const csv = '﻿' + [cols.map((c) => cell(c[1])).join(',')].concat(list.map((r) => cols.map((c) => cell(c[0] === 'submitted_at' ? new Date(r.submitted_at).toISOString() : r[c[0]])).join(','))).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.download = `installations-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/** The seals sheet, laid out like the company's paper list: one row per record on screen, right to left. */
+function exportSeals(list) {
+  const head = ['ت', 'الاسم', 'رقم الحساب', 'رقم المقياس', 'رقم المقياس الجديد', 'رقم الختم العلوي', 'رقم الختم السفلي'];
+  const rows = [...list].sort((a, b) => String(a.submitted_at).localeCompare(String(b.submitted_at)))
+    .map((r, i) => [i + 1, r.customer_name, r.customer_account, r.old_serial, r.new_serial, r.seal_top_no, r.seal_bottom_no]);
+  const blob = xlsx([head, ...rows], [6, 28, 16, 18, 18, 16, 16]);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `seals-${new Date().toISOString().slice(0, 10)}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+/** A small real .xlsx (one right-to-left sheet, bordered cells, bold first row), zipped without compression. Numbers stay numbers; everything else is text. */
+function xlsx(rows, widths) {
+  const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const col = (i) => String.fromCharCode(65 + i);
+  const cell = (v, r, c) => { const ref = col(c) + (r + 1), st = r ? 2 : 1;
+    if (v === null || v === undefined || v === '') return `<c r="${ref}" s="${st}"/>`;
+    if (typeof v === 'number') return `<c r="${ref}" s="${st}"><v>${v}</v></c>`;
+    return `<c r="${ref}" s="${st}" t="inlineStr"><is><t>${x(v)}</t></is></c>`; };
+  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`
+    + `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>`
+    + rows.map((row, r) => `<row r="${r + 1}">${row.map((v, c) => cell(v, r, c)).join('')}</row>`).join('') + '</sheetData></worksheet>';
+  const files = {
+    '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+    '_rels/.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Seals" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
+    'xl/styles.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE7EBF0"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+    'xl/worksheets/sheet1.xml': sheet
+  };
+  return new Blob([zipStore(files)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+/** A zip with stored (uncompressed) entries. */
+function zipStore(files) {
+  const enc = new TextEncoder(), crcT = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; crcT[n] = c >>> 0; }
+  const crc = (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = crcT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  const parts = [], central = []; let off = 0;
+  const hdr = (n) => { const b = new DataView(new ArrayBuffer(n)); return b; };
+  for (const [name, text] of Object.entries(files)) {
+    const nb = enc.encode(name), data = enc.encode(text), c = crc(data);
+    const l = hdr(30); l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true); l.setUint16(6, 0x0800, true); l.setUint32(14, c, true); l.setUint32(18, data.length, true); l.setUint32(22, data.length, true); l.setUint16(26, nb.length, true);
+    const h = hdr(46); h.setUint32(0, 0x02014b50, true); h.setUint16(4, 20, true); h.setUint16(6, 20, true); h.setUint16(8, 0x0800, true); h.setUint32(16, c, true); h.setUint32(20, data.length, true); h.setUint32(24, data.length, true); h.setUint16(28, nb.length, true); h.setUint32(42, off, true);
+    parts.push(new Uint8Array(l.buffer), nb, data); central.push(new Uint8Array(h.buffer), nb);
+    off += 30 + nb.length + data.length;
+  }
+  const size = central.reduce((a, b) => a + b.length, 0), n = Object.keys(files).length;
+  const e = hdr(22); e.setUint32(0, 0x06054b50, true); e.setUint16(8, n, true); e.setUint16(10, n, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)]);
 }
 
 /** A record's details, photos and (for the reviewer) Approve / Return / Edit, drawn into the side panel or a pop-up. */
@@ -504,12 +561,13 @@ async function renderDetail(box, r, canReview, close, nav) {
   const { data: urls } = paths.length ? await sb.storage.from(BUCKET).createSignedUrls(paths.map(([k]) => r[k]), 3600) : { data: [] };
   const urlOf = (p) => ((urls || []).find((u) => u.path === p) || {}).signedUrl;
   const kv = [[t('technician'), r.technician], [t('account'), r.customer_account], [t('cname'), r.customer_name], [t('phone'), r.is_encroachment ? r.customer_phone : null], [t('plan'), r.is_encroachment && r.payment_plan && seesPay() ? t('p' + r.payment_plan) : null], [t('mtype'), t(r.meter_type)], [t('area'), r.area], [t('feeder'), r.feeder], [t('transformer'), r.transformer],
-    [t('newSerial'), r.new_serial], [t('oldSerial'), r.old_serial], [t('oldReading'), r.old_reading], [t('newReading'), r.new_reading]].filter(([, v]) => v !== null && v !== undefined && v !== '');
+    [t('newSerial'), r.new_serial], [t('oldSerial'), r.old_serial], [t('oldReading'), r.old_reading], [t('newReading'), r.new_reading], [t('sealTopNo'), r.seal_top_no], [t('sealBottomNo'), r.seal_bottom_no]].filter(([, v]) => v !== null && v !== undefined && v !== '');
   box.innerHTML = `<div class="dh"><div class="t"><b>${esc(r.task_id)}</b><span style="display:flex;gap:8px;align-items:center">${nav ? `<span class="nv"><button class="ghost small" id="pv" aria-label="${t('prevRec')}" title="${t('prevRec')}" ${nav.prev ? '' : 'disabled'}>${ic('chevl')}</button><span class="hint" dir="ltr">${nav.n} / ${nav.total}</span><button class="ghost small" id="nx" aria-label="${t('nextRec')}" title="${t('nextRec')}" ${nav.next ? '' : 'disabled'}>${ic('chevr')}</button></span>` : ''}${statusChip(r)}${close ? `<button class="ghost small" id="cl" aria-label="${t('close')}">${ic('x')}</button>` : ''}</span></div>
      <div class="mm">${esc(r._by || '')}${r._by ? ' · ' : ''}${esc(r.team)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></div></div>
    <div class="db"><span class="lab" style="margin-top:0">${t('details')}</span>
     <div class="kv">${kv.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}
      <div class="wide"><span>${t('gps')}</span><b><a class="maplink" href="https://www.google.com/maps?q=${r.latitude},${r.longitude}" target="_blank" rel="noopener">${t('openMap')} ↗</a> <span class="hint" dir="ltr">±${r.gps_accuracy_m ?? '?'} m</span></b></div>
+     ${r.seal_from_photo ? `<div class="wide"><span class="chip pending">${t('fromPhoto')}</span></div>` : ''}
      ${r.notes ? `<div class="wide"><span>${t('notes')}</span><b>${esc(r.notes)}</b></div>` : ''}</div>
     ${paths.length ? `<span class="lab">${t('photos')}</span><div class="photos">${paths.map(([k, l]) => { const u = urlOf(r[k]); return u ? `<figure><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(l)}"></a><figcaption>${esc(l)}</figcaption></figure>` : ''; }).join('')}</div>` : ''}
     ${canReview ? `<label for="rn" class="lab">${t('reason')}</label><textarea id="rn">${esc(r.review_note || '')}</textarea><p class="err" id="re"></p>`
@@ -559,7 +617,7 @@ async function openRecord(id, list = records, canReview = true) {
 
 /* ---------- Office: correct a record's typed details ---------- */
 const EDIT_FIELDS = [['team', 'team'], ['technician', 'technician'], ['customer_account', 'account'], ['customer_name', 'cname'], ['area', 'area'], ['feeder', 'feeder'], ['transformer', 'transformer'],
-  ['old_serial', 'oldSerial'], ['old_reading', 'oldReading'], ['new_serial', 'newSerial'], ['notes', 'notes']];
+  ['old_serial', 'oldSerial'], ['old_reading', 'oldReading'], ['new_serial', 'newSerial'], ['seal_top_no', 'sealTopNo'], ['seal_bottom_no', 'sealBottomNo'], ['notes', 'notes']];
 const EDIT_REQUIRED = ['team', 'customer_account', 'area', 'feeder', 'transformer', 'new_serial'];
 function editRecord(r) {
   const el = document.createElement('div'); el.className = 'modal';
@@ -567,8 +625,9 @@ function editRecord(r) {
     ? `<label for="e-${k}">${t(l)}</label><textarea id="e-${k}">${esc(r[k] ?? '')}</textarea>`
     : k === 'team'
       ? `<label for="e-team">${t('team')} <span class="req">*</span></label><select id="e-team">${[...new Set([r.team, ...options.team.map((o) => o.value)])].map((v) => `<option ${v === r.team ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`
-      : `<label for="e-${k}">${t(l)}${EDIT_REQUIRED.includes(k) ? ' <span class="req">*</span>' : ''}</label><input id="e-${k}" value="${esc(r[k] ?? '')}" ${['customer_account', 'old_serial', 'new_serial'].includes(k) ? 'inputmode="numeric"' : k === 'old_reading' ? 'inputmode="decimal"' : ''} ${k === 'feeder' ? 'list="dl-feeder"' : k === 'transformer' ? 'list="dl-transformer"' : ''} autocomplete="off">`;
+      : `<label for="e-${k}">${t(l)}${EDIT_REQUIRED.includes(k) ? ' <span class="req">*</span>' : ''}</label><input id="e-${k}" value="${esc(r[k] ?? '')}" ${['customer_account', 'old_serial', 'new_serial', 'seal_top_no', 'seal_bottom_no'].includes(k) ? 'inputmode="numeric" dir="ltr"' : k === 'old_reading' ? 'inputmode="decimal"' : ''} ${k === 'feeder' ? 'list="dl-feeder"' : k === 'transformer' ? 'list="dl-transformer"' : ''} autocomplete="off">`;
   el.innerHTML = `<div class="box pad"><h3>${t('editDetails')} · ${esc(r.task_id)}</h3>
+   ${r.seal_from_photo ? `<p class="hint">${t('fromPhotoEdit')}</p>` : ''}
    ${EDIT_FIELDS.map(([k, l]) => inp(k, l)).join('')}
    <label>${t('mtype')} <span class="req">*</span></label>
    <div class="opts">${['single_phase', 'three_phase', 'ct'].map((v) => `<label><input type="radio" name="e-mtype" value="${v}" ${r.meter_type === v ? 'checked' : ''}>${t(v)}</label>`).join('')}</div>
@@ -583,10 +642,11 @@ function editRecord(r) {
     const v = {}; EDIT_FIELDS.forEach(([k]) => (v[k] = $('#e-' + k, el).value));
     for (const [k, l] of EDIT_FIELDS) if (EDIT_REQUIRED.includes(k) && !String(v[k]).trim()) { err.textContent = `${t('required')}: ${t(l)}`; return; }
     const old = num(v.old_reading); if (Number.isNaN(old)) { err.textContent = `${t('required')}: ${t('oldReading')}`; return; }
+    for (const k of ['seal_top_no', 'seal_bottom_no']) if (digits(v[k]) && !SEAL_RE.test(digits(v[k]))) { err.textContent = t('sealBad'); return; }
     const mt = el.querySelector('input[name=e-mtype]:checked');
     const row = { team: v.team, technician: v.technician.trim() || null, customer_account: digits(v.customer_account), customer_name: v.customer_name.trim() || null, area: v.area.trim(),
       feeder: v.feeder.trim(), transformer: v.transformer.trim(), meter_type: mt ? mt.value : r.meter_type, old_serial: digits(v.old_serial) || null,
-      old_reading: old, new_serial: digits(v.new_serial), notes: v.notes.trim() || null };
+      old_reading: old, new_serial: digits(v.new_serial), seal_top_no: digits(v.seal_top_no) || null, seal_bottom_no: digits(v.seal_bottom_no) || null, seal_from_photo: false, notes: v.notes.trim() || null };
     $('#es', el).disabled = true;
     const { error } = await sb.from('installations').update(row).eq('id', r.id);
     $('#es', el).disabled = false;
