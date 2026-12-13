@@ -226,8 +226,14 @@ function datalist(id, kind) { return `<datalist id="${id}">${options[kind].map((
 const sec = (n, c, i, title, extra = '') => `<div class="sh"><span class="ti ${c}">${ic(i)}</span><b>${n}. ${title}</b>${extra}</div>`;
 const PHOTO_LIST = [['old', 'pOld', false], ['new', 'pNew', true], ['final', 'pFinal', true], ['seal_top', 'pSealTop', true], ['seal_bottom', 'pSealBottom', true], ['coupon', 'pCoupon', true]];
 
+/** What is typed in the form is kept (per user, on this phone) until it is sent, so switching tabs or reopening the page loses nothing. Photos stay in memory only. */
+const draftKey = () => `formDraft:${session.user.id}`;
+function loadDraft() { try { return JSON.parse(localStorage.getItem(draftKey()) || 'null'); } catch { return null; } }
+function saveDraft() { if ($('#f')) localStorage.setItem(draftKey(), JSON.stringify({ ...readDraft(), enc })); }
+function clearDraft() { localStorage.removeItem(draftKey()); }
 function renderForm() {
   const m = $('#main'); m.className = '';
+  const draft = loadDraft(); if (draft && draft.enc) enc = { on: !!draft.enc.on, plan: Number(draft.enc.plan) || 0, got: !!draft.enc.got };
   const teamOpts = options.team.map((o) => `<option ${profile.team === o.value ? 'selected' : ''}>${esc(o.value)}</option>`).join('');
   m.innerHTML = `${formMsg ? `<div class="msg ${formMsg.ok ? 'ok' : 'bad'}">${ic(formMsg.ok ? 'check' : 'alert')}<span>${esc(formMsg.text)}</span></div>` : ''}
   <form id="f" novalidate>
@@ -273,6 +279,8 @@ function renderForm() {
   m.querySelectorAll('input[type=file]').forEach((inp) => (inp.onchange = onPhoto));
   $('#f').onsubmit = submitForm;
   $('#f').addEventListener('input', paintLeft); $('#f').addEventListener('change', paintLeft);
+  $('#f').addEventListener('input', saveDraft); $('#f').addEventListener('change', saveDraft);
+  if (draft) { writeDraft(draft); paintEnc(); }
   paintLeft();
 }
 
@@ -397,7 +405,7 @@ async function submitForm(e) {
     if (enc.on) Object.assign(row, { is_encroachment: true, customer_phone: cleanPhone(v.phone), payment_plan: enc.plan, first_receipt_no: digits(v.receipt) || null });
     const { data: saved, error } = await sb.from('installations').insert(row).select('task_id').single();
     if (error) throw error;
-    photos = { ...NO_PHOTOS }; gps = null;
+    photos = { ...NO_PHOTOS }; gps = null; clearDraft();
     formMsg = { ok: true, text: saved && saved.task_id ? t(enc.on ? 'sentEnc' : 'sentNo').replace('{no}', saved.task_id) : t('sent') };
     enc = { on: false, plan: 0, got: false };
     sending = false; renderForm(); window.scrollTo(0, 0);
