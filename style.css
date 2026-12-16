@@ -133,6 +133,7 @@ button.small{padding:6px 10px;font-size:13px;min-height:34px}
 .tbl tr:last-child td{border-bottom:0}
 .tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#f8fafc}
 .tbl tr.sel td{background:var(--navy50)}
+.num i{display:inline-block;width:.63em;text-align:center;font-style:normal}
 .scroll{overflow-x:auto;border-radius:14px}
 .rp{position:sticky;top:120px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);max-height:calc(100vh - 140px);display:flex;flex-direction:column;overflow:hidden}
 .rp .empty{padding:40px 20px;text-align:center;color:var(--soft);font-size:13.5px}

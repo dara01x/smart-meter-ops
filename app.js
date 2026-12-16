@@ -88,6 +88,8 @@ const t = (k) => (T[lang] && T[lang][k]) || T.en[k] || k;
 /* ---------- Helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Long numbers in tables: each digit in a box of the same width, so numbers of the same length line up (Poppins has no equal-width digits).
+const eqNum = (v) => `<bdi dir="ltr" class="num">${esc(v).replace(/\d/g, '<i>$&</i>')}</bdi>`;
 const digits = (s) => String(s ?? '').replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim();
 const num = (s) => { const v = digits(s).replace(',', '.'); return v === '' ? null : Number(v); };
 let toastTimer;
@@ -480,7 +482,7 @@ function drawRecords() {
    <p class="hint" style="margin:0 0 8px">${list.length} ${t('ofLabel')} ${records.length}</p>
    ${narrow() ? `<div>${list.map((r) => `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span>${statusChip(r)}</span></span>
      <span class="s">${esc(r.new_serial)}</span><span class="m2">${esc(r.team)} · ${esc(r._by)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></span></button>`).join('')}</div>` : `<div class="scroll"><table class="tbl"><thead><tr><th>${t('taskId')}</th><th>${t('when')}</th><th>${t('team')}</th><th>${t('account')}</th><th>${t('newSerial')}</th><th>${t('area')}</th><th>${t('by')}</th><th>${t('status')}</th></tr></thead>
-   <tbody>${list.map((r) => `<tr class="click ${selected === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td><bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></td><td>${esc(r.team)}</td><td>${esc(r.customer_account)}</td><td>${esc(r.new_serial)}</td><td>${esc(r.area)}</td><td>${esc(r._by)}</td><td>${statusChip(r)}</td></tr>`).join('')}</tbody></table></div>`}
+   <tbody>${list.map((r) => `<tr class="click ${selected === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td><bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></td><td>${esc(r.team)}</td><td>${eqNum(r.customer_account)}</td><td>${eqNum(r.new_serial)}</td><td>${esc(r.area)}</td><td>${esc(r._by)}</td><td>${statusChip(r)}</td></tr>`).join('')}</tbody></table></div>`}
    ${list.length ? '' : `<p class="hint">${t('empty')}</p>`}
   </div><aside class="rp" id="rp"></aside></div>`;
   $('#q').oninput = (e) => { filter.q = e.target.value; drawRecords(); };
@@ -755,7 +757,7 @@ function drawPay() {
      <span class="m2">${esc(r.task_id)} · ${t('colMeter')} <bdi dir="ltr">${esc(r.new_serial)}</bdi></span><span class="m2">${tel(r)}</span>
      <span class="m2">${r.next_due ? `${t('nextW')}: ${dmy(r.next_due)} · ` : ''}${t('leftW')} ${money(r.left_to_pay)}</span></button>`).join('')
      : `<div class="scroll"><table class="tbl"><thead><tr>${['colNo', 'colCust', 'colPhone', 'colMeter', 'colPlan', 'leftW', 'colNext', 'status'].map((k) => `<th>${t(k)}</th>`).join('')}</tr></thead>
-     <tbody>${list.map((r) => `<tr class="click ${paySel === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td>${esc(r.customer_name)}</td><td>${r.customer_phone ? `<bdi dir="ltr">${esc(r.customer_phone)}</bdi>` : `<span class="chip pending">${t('noPhone')}</span>`}</td><td><bdi dir="ltr">${esc(r.new_serial)}</bdi></td><td>${t('p' + r.payment_plan)}</td><td>${r.left_to_pay ? Number(r.left_to_pay).toLocaleString('en-US') : '—'}</td><td class="${r.pay_status === 'late' ? 'lt' : ''}">${r.next_due ? `<bdi dir="ltr">${dmy(r.next_due)}</bdi>` : '—'}</td><td>${payChip(r)}</td></tr>`).join('')}</tbody></table></div>`}
+     <tbody>${list.map((r) => `<tr class="click ${paySel === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td>${esc(r.customer_name)}</td><td>${r.customer_phone ? eqNum(r.customer_phone) : `<span class="chip pending">${t('noPhone')}</span>`}</td><td>${eqNum(r.new_serial)}</td><td>${t('p' + r.payment_plan)}</td><td>${r.left_to_pay ? eqNum(Number(r.left_to_pay).toLocaleString('en-US')) : '—'}</td><td class="${r.pay_status === 'late' ? 'lt' : ''}">${r.next_due ? `<bdi dir="ltr">${dmy(r.next_due)}</bdi>` : '—'}</td><td>${payChip(r)}</td></tr>`).join('')}</tbody></table></div>`}
    ${list.length ? '' : `<p class="hint">${t('empty')}</p>`}
   </div><aside class="rp" id="rp"></aside></div>`;
   $('#pq').oninput = (e) => { payFilter.q = e.target.value; drawPay(); };
