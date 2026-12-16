@@ -445,10 +445,14 @@ const wideScreen = () => window.matchMedia('(min-width: 1000px)').matches;
 const narrow = () => window.matchMedia('(max-width: 699px)').matches;
 async function renderRecords() {
   const m = $('#main'); m.className = 'wide'; m.innerHTML = `<p class="hint">${t('loading')}</p>`;
-  let q = sb.from('installations').select('*').order('submitted_at', { ascending: false }).limit(2000);
-  const { data, error } = await q;
-  if (error) { m.innerHTML = `<div class="msg bad">${ic('alert')}<span>${t('failed')}</span></div>`; return; }
-  records = data;
+  // The database sends at most 1,000 rows per request: read in pages until every record is here.
+  const rows = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await sb.from('installations').select('*').order('submitted_at', { ascending: false }).order('id').range(from, from + 999);
+    if (error) { m.innerHTML = `<div class="msg bad">${ic('alert')}<span>${t('failed')}</span></div>`; return; }
+    rows.push(...data); if (data.length < 1000) break;
+  }
+  records = rows;
   const names = await profileNames(records.map((r) => r.submitted_by));
   records.forEach((r) => (r._by = names[r.submitted_by] || ''));
   drawRecords();
