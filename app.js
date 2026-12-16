@@ -34,6 +34,7 @@ const T = {
     lat: 'Latitude', lng: 'Longitude',
     encT: 'Encroachment customer', encS: 'No account number · pays for the meter', phone: 'Customer phone number', phoneH: '11 digits starting with 07', s6: 'Payment', plan: 'How they pay', p1: 'In full', p2: '2 instalments', p3: '3 instalments', each: 'each',
     sched: 'Payment plan', nowLbl: 'Taken now', dueOn: 'Due', gotIt: 'I received the first payment from the customer', rcpt: 'Receipt number', encBadge: 'Encroachment', sentEnc: 'Saved as {no}. First payment recorded.',
+    delForever: 'Delete forever', delAsk: 'Delete {c} forever?', delWarn: 'The record, its photos and its edit history will be erased and cannot be brought back.', delEncWarn: 'This is an encroachment record: its recorded payments will be erased too.', delReason: 'Why is it deleted?', delReasonH: 'For example: duplicate, wrong house, test entry.', delNeedReason: 'Type why this record is deleted.', delDone: 'Deleted.', delHexing: 'Cannot delete: the meter is in a HEXING file.', delTicket: 'Cannot delete: the meter has a ticket or a communication check.', delStock: 'Cannot delete: the meter is linked to a stock movement.',
     needPhone: 'The phone must be 11 digits starting with 07.', needPlan: 'Choose how the customer pays.', needGot: 'Confirm that you received the first payment.', makeEnc: 'Make it an encroachment record', addedLater: 'Added later by the reviewer', noPhone: 'No phone', editPhone: 'Add / change phone', firstDue: 'First due date', firstDueH: 'The next instalments fall due monthly after it.', gotBefore: 'The first payment was already received', encDone: 'Saved. It now shows in Payments.', badDue: 'Choose a first due date between the installation and two months from today.', badPaid: 'Choose a payment date between the installation and today.',
     payTab: 'Payments', paidW: 'Paid', leftW: 'Left', nextW: 'Next', owe: 'Still owes', late: 'Overdue', paidAll: 'Paid in full', received: 'Received', remain: 'Left to collect', allPlans: 'All plans', searchPay: 'Search by name, phone, meter or installation number...',
     colNo: 'Installation No.', colCust: 'Customer', colPhone: 'Phone', colMeter: 'Meter number', colPlan: 'Plan', colNext: 'Next due', instW: 'Instalments', instN: 'Instalment {i} of {n}', atInstall: 'Taken at installation', dueWord: 'Due',
@@ -71,6 +72,7 @@ const T = {
     lat: 'خط العرض', lng: 'خط الطول',
     encT: 'مشترك تجاوز', encS: 'بدون رقم حساب · يدفع ثمن العداد', phone: 'رقم هاتف المشترك', phoneH: '11 رقماً تبدأ بـ 07', s6: 'الدفع', plan: 'طريقة الدفع', p1: 'كامل', p2: 'دفعتان', p3: '3 دفعات', each: 'لكل دفعة',
     sched: 'جدول الدفع', nowLbl: 'تُستلم الآن', dueOn: 'تستحق', gotIt: 'استلمت الدفعة الأولى من المشترك', rcpt: 'رقم الوصل', encBadge: 'تجاوز', sentEnc: 'تم الحفظ برقم {no}. سُجّلت الدفعة الأولى.',
+    delForever: 'حذف نهائي', delAsk: 'حذف {c} نهائياً؟', delWarn: 'سيُحذف السجل وصوره وسجلّ تعديلاته ولا يمكن استرجاعه.', delEncWarn: 'هذا سجل تجاوز: ستُحذف دفعاته المسجّلة أيضاً.', delReason: 'سبب الحذف', delReasonH: 'مثلاً: مكرر، بيت خطأ، إدخال تجريبي.', delNeedReason: 'اكتب سبب حذف هذا السجل.', delDone: 'تم الحذف.', delHexing: 'لا يمكن الحذف: العداد ضمن ملف HEXING.', delTicket: 'لا يمكن الحذف: للعداد تذكرة أو متابعة اتصال.', delStock: 'لا يمكن الحذف: العداد مرتبط بحركة مخزون.',
     needPhone: 'الهاتف يجب أن يكون 11 رقماً تبدأ بـ 07.', needPlan: 'اختر طريقة الدفع.', needGot: 'أكّد أنك استلمت الدفعة الأولى.', makeEnc: 'تحويل إلى تجاوز', addedLater: 'أضافها المراجع لاحقاً', noPhone: 'لا يوجد هاتف', editPhone: 'إضافة / تعديل الهاتف', firstDue: 'تاريخ استحقاق الدفعة الأولى', firstDueH: 'الدفعات التالية تستحق شهرياً بعده.', gotBefore: 'الدفعة الأولى مستلمة مسبقاً', encDone: 'تم الحفظ. يظهر الآن في الدفعات.', badDue: 'اختر تاريخ استحقاق بين يوم التركيب وشهرين من اليوم.', badPaid: 'اختر تاريخ دفع بين يوم التركيب واليوم.',
     payTab: 'الدفعات', paidW: 'مدفوع', leftW: 'متبقٍ', nextW: 'القادمة', owe: 'عليه أقساط', late: 'متأخر', paidAll: 'مسدد بالكامل', received: 'المستلم', remain: 'المتبقي', allPlans: 'كل طرق الدفع', searchPay: 'بحث بالاسم أو الهاتف أو رقم العداد أو رقم التركيب...',
     colNo: 'رقم التركيب', colCust: 'المشترك', colPhone: 'الهاتف', colMeter: 'رقم العداد', colPlan: 'الطريقة', colNext: 'القادمة', instW: 'الدفعات', instN: 'الدفعة {i} من {n}', atInstall: 'استُلمت عند التركيب', dueWord: 'تستحق',
@@ -147,7 +149,7 @@ const ICONS = {
   pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   note: '<path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/>', send: '<path d="M4 12l16-8-6 16-3-7z"/>', check: '<path d="M5 12l5 5 9-10"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', undo: '<path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 0 10h-2"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
-  chevl: '<path d="M15 5l-7 7 7 7"/>', chevr: '<path d="M9 5l7 7-7 7"/>', dl: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>', cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'
+  chevl: '<path d="M15 5l-7 7 7 7"/>', chevr: '<path d="M9 5l7 7-7 7"/>', dl: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', trash: '<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/>', alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>', cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'
 };
 const ic = (k) => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 const plural = (n, one, two, few, many) => (lang !== 'ar' ? `${n} ${n === 1 ? one : many}` : n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`);
@@ -584,7 +586,7 @@ async function renderDetail(box, r, canReview, close, nav) {
       : r.review_note ? `<span class="lab">${t('reviewNote')}</span><p style="margin:0">${esc(r.review_note)}</p>` : ''}
    </div>
    ${canReview ? `<div class="df"><div class="rw"><button class="primary okb" id="ap">${ic('check')}${t('approve')}</button><button class="ghost bad" id="rt">${ic('undo')}${t('returnIt')}</button></div>
-     <button class="ghost" id="ed">${ic('pen')}${t('editDetails')}</button>${canMark(r) ? `<button class="ghost" id="me">${ic('cash')}${t('makeEnc')}</button>` : ''}</div>` : ''}`;
+     <button class="ghost" id="ed">${ic('pen')}${t('editDetails')}</button>${canMark(r) ? `<button class="ghost" id="me">${ic('cash')}${t('makeEnc')}</button>` : ''}${canDelete() ? `<button class="ghost bad" id="dl">${ic('trash')}${t('delForever')}</button>` : ''}</div>` : ''}`;
   if (close) $('#cl', box).onclick = close;
   if (nav) { if (nav.prev) $('#pv', box).onclick = nav.prev; if (nav.next) $('#nx', box).onclick = nav.next; }
   if (!canReview) return;
@@ -599,6 +601,7 @@ async function renderDetail(box, r, canReview, close, nav) {
   $('#ap', box).onclick = () => review('approved'); $('#rt', box).onclick = () => review('returned');
   $('#ed', box).onclick = () => { if (close) close(); editRecord(r); };
   if ($('#me', box)) $('#me', box).onclick = () => { if (close) close(); markEnc(r); };
+  if ($('#dl', box)) $('#dl', box).onclick = () => { if (close) close(); deleteRecord(r); };
 }
 /** Previous / Next through the list as it is shown now (same filters and order). */
 function navFor(list, id, go) {
@@ -714,6 +717,41 @@ function markEnc(r) {
     if (error) { err.textContent = t('failed'); return; }
     Object.assign(r, { is_encroachment: true, customer_name: name, customer_phone: phone || null, payment_plan: Number(pl.value) });
     close(); toast(t('encDone')); drawRecords();
+  };
+}
+
+/* ---------- Office: erase a record for good (with a reason; the database keeps one log line) ---------- */
+const canDelete = () => ['office', 'admin'].includes(profile.role);
+function deleteRecord(r) {
+  const el = document.createElement('div'); el.className = 'modal';
+  el.innerHTML = `<div class="box pad"><h3 style="color:var(--bad)">${esc(t('delAsk').replace('{c}', r.task_id))}</h3>
+   <div class="kv" style="margin:6px 0 0"><div><span>${t('newSerial')}</span><b>${eqNum(r.new_serial)}</b></div><div><span>${t('account')}</span><b>${r.customer_account ? eqNum(r.customer_account) : '—'}</b></div></div>
+   <div class="msg bad" style="margin:12px 0 0">${ic('alert')}<span>${t('delWarn')}</span></div>
+   ${r.is_encroachment ? `<div class="msg warn" style="margin:8px 0 0">${ic('alert')}<span>${t('delEncWarn')}</span></div>` : ''}
+   <label for="d-why">${t('delReason')} <span class="req">*</span></label><textarea id="d-why"></textarea><p class="hint">${t('delReasonH')}</p>
+   <p class="err" id="d-err"></p>
+   <div class="tools" style="margin:12px 0 0"><button class="primary" style="flex:1;background:var(--bad);border-color:var(--bad)" id="ds">${ic('trash')}${t('delForever')}</button><button class="ghost" style="flex:1" id="dc">${t('cancel')}</button></div></div>`;
+  document.body.appendChild(el);
+  const close = () => el.remove();
+  $('#dc', el).onclick = close;
+  $('#d-why', el).focus();
+  $('#ds', el).onclick = async () => {
+    const err = $('#d-err', el); err.textContent = '';
+    const why = $('#d-why', el).value.trim();
+    if (why.length < 3) { err.textContent = t('delNeedReason'); return; }
+    $('#ds', el).disabled = true;
+    const { data, error } = await sb.rpc('delete_installation', { p_id: r.id, p_reason: why });
+    $('#ds', el).disabled = false;
+    if (error) {
+      const m = error.message || '';
+      err.textContent = t(/HEXING/.test(m) ? 'delHexing' : /ticket/.test(m) ? 'delTicket' : /stock/.test(m) ? 'delStock' : /why/.test(m) ? 'delNeedReason' : 'failed');
+      return;
+    }
+    // The record is gone; now remove its photo files (the storage rule allows this only for photos no record uses).
+    if (data && data.length) { try { await sb.storage.from('installation-photos').remove(data); } catch (e) { /* files left behind are harmless */ } }
+    records = records.filter((x) => x.id !== r.id);
+    if (selected === r.id) selected = null;
+    close(); toast(t('delDone')); drawRecords();
   };
 }
 
