@@ -135,7 +135,9 @@ button.small{padding:6px 10px;font-size:13px;min-height:34px}
 .tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#f8fafc}
 .tbl tr.sel td{background:var(--navy50)}
 .num i{display:inline-block;width:.63em;text-align:center;font-style:normal}
-.scroll{overflow-x:auto;border-radius:14px}
+.scroll{overflow-x:auto;border-radius:14px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.hbar{position:sticky;bottom:0;z-index:2;overflow-x:auto;overflow-y:hidden;padding:4px 0;background:var(--bg)}.hbar[hidden]{display:none}.hbar i{display:block;height:1px}
+.hbar::-webkit-scrollbar{height:14px}.hbar::-webkit-scrollbar-track{background:#dfe5ec;border-radius:8px}.hbar::-webkit-scrollbar-thumb{background:#7f92a8;border-radius:8px;border:2px solid #dfe5ec}.hbar::-webkit-scrollbar-thumb:hover{background:var(--navy)}
 .rp{position:sticky;top:120px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);max-height:calc(100vh - 140px);display:flex;flex-direction:column;overflow:hidden}
 .rp .empty{padding:40px 20px;text-align:center;color:var(--soft);font-size:13.5px}
 .rp .empty svg{width:34px;height:34px;color:#b6c3d1;margin-bottom:8px}

@@ -448,6 +448,16 @@ async function renderMine() {
 
 /* ---------- Office: records ---------- */
 let selected = null;
+/** A wide list's sideways bar stays at the bottom of the screen (its own bar would sit under the last row), and the list keeps its place when it is drawn again. */
+const SIDE_BAR = '<div class="hbar" aria-hidden="true"><i></i></div>', sideAt = {};
+function keepSideBar(root, name) {
+  const box = $('.scroll', root), bar = $('.hbar', root); if (!box || !bar) return;
+  const size = () => { bar.hidden = box.scrollWidth <= box.clientWidth + 1; bar.firstChild.style.width = `${box.scrollWidth}px`; };
+  const follow = (from, to) => { if (Math.abs(to.scrollLeft - from.scrollLeft) > 1) to.scrollLeft = from.scrollLeft; };
+  size(); box.scrollLeft = sideAt[name] || 0; follow(box, bar);
+  box.onscroll = () => { sideAt[name] = box.scrollLeft; follow(box, bar); }; bar.onscroll = () => follow(bar, box);
+  new ResizeObserver(() => { size(); follow(box, bar); }).observe(box);
+}
 const wideScreen = () => window.matchMedia('(min-width: 1000px)').matches;
 const narrow = () => window.matchMedia('(max-width: 699px)').matches;
 async function renderRecords() {
@@ -495,9 +505,10 @@ function drawRecords() {
    <p class="hint" style="margin:0 0 8px">${list.length} ${t('ofLabel')} ${records.length}</p>
    ${narrow() ? `<div>${list.map((r) => `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span>${statusChip(r)}</span></span>
      <span class="s">${esc(r.new_serial)}</span><span class="m2">${esc(r.team)} · ${esc(r._by)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></span></button>`).join('')}</div>` : `<div class="scroll"><table class="tbl"><thead><tr><th>${t('taskId')}</th><th>${t('when')}</th><th>${t('team')}</th><th>${t('account')}</th><th>${t('newSerial')}</th><th>${t('area')}</th><th>${t('by')}</th><th>${t('status')}</th></tr></thead>
-   <tbody>${list.map((r) => `<tr class="click ${selected === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td><bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></td><td>${esc(r.team)}</td><td>${eqNum(r.customer_account)}</td><td>${eqNum(r.new_serial)}</td><td>${esc(r.area)}</td><td>${esc(r._by)}</td><td>${statusChip(r)}</td></tr>`).join('')}</tbody></table></div>`}
+   <tbody>${list.map((r) => `<tr class="click ${selected === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td><bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></td><td>${esc(r.team)}</td><td>${eqNum(r.customer_account)}</td><td>${eqNum(r.new_serial)}</td><td>${esc(r.area)}</td><td>${esc(r._by)}</td><td>${statusChip(r)}</td></tr>`).join('')}</tbody></table></div>${SIDE_BAR}`}
    ${list.length ? '' : `<p class="hint">${t('empty')}</p>`}
   </div><aside class="rp" id="rp"></aside></div>`;
+  keepSideBar(m, 'records');
   $('#q').oninput = (e) => { filter.q = e.target.value; drawRecords(); };
   if (keepFocus) { const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   $('#tmf').onchange = (e) => { filter.team = e.target.value; drawRecords(); };
@@ -920,9 +931,10 @@ function drawPay() {
      <span class="m2">${esc(r.task_id)} · ${t('colMeter')} <bdi dir="ltr">${esc(r.new_serial)}</bdi></span><span class="m2">${tel(r)}</span>
      <span class="m2">${r.next_due ? `${t('nextW')}: ${dmy(r.next_due)} · ` : ''}${t('leftW')} ${money(r.left_to_pay)}</span></button>`).join('')
      : `<div class="scroll"><table class="tbl"><thead><tr>${['colNo', 'colCust', 'colPhone', 'colMeter', 'colPlan', 'leftW', 'colNext', 'status'].map((k) => `<th>${t(k)}</th>`).join('')}</tr></thead>
-     <tbody>${list.map((r) => `<tr class="click ${paySel === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td>${esc(r.customer_name)}</td><td>${r.customer_phone ? eqNum(r.customer_phone) : `<span class="chip pending">${t('noPhone')}</span>`}</td><td>${eqNum(r.new_serial)}</td><td>${t('p' + r.payment_plan)}</td><td>${r.left_to_pay ? eqNum(Number(r.left_to_pay).toLocaleString('en-US')) : '—'}</td><td class="${r.pay_status === 'late' ? 'lt' : ''}">${r.next_due ? `<bdi dir="ltr">${dmy(r.next_due)}</bdi>` : '—'}</td><td>${payChip(r)}</td></tr>`).join('')}</tbody></table></div>`}
+     <tbody>${list.map((r) => `<tr class="click ${paySel === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td>${esc(r.customer_name)}</td><td>${r.customer_phone ? eqNum(r.customer_phone) : `<span class="chip pending">${t('noPhone')}</span>`}</td><td>${eqNum(r.new_serial)}</td><td>${t('p' + r.payment_plan)}</td><td>${r.left_to_pay ? eqNum(Number(r.left_to_pay).toLocaleString('en-US')) : '—'}</td><td class="${r.pay_status === 'late' ? 'lt' : ''}">${r.next_due ? `<bdi dir="ltr">${dmy(r.next_due)}</bdi>` : '—'}</td><td>${payChip(r)}</td></tr>`).join('')}</tbody></table></div>${SIDE_BAR}`}
    ${list.length ? '' : `<p class="hint">${t('empty')}</p>`}
   </div><aside class="rp" id="rp"></aside></div>`;
+  keepSideBar(m, 'payments');
   wirePayTabs(m);
   $('#pq').oninput = (e) => { payFilter.q = e.target.value; drawPay(); };
   if (keepFocus) { const q = $('#pq'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
