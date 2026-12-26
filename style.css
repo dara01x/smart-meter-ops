@@ -205,6 +205,7 @@ button.small{padding:6px 10px;font-size:13px;min-height:34px}
 .swr input:checked~.tg{background:var(--gold)}.swr input:checked~.tg::after{inset-inline-start:21px}
 .swr input:focus-visible~.tg{box-shadow:0 0 0 3px rgba(5,30,57,.2)}
 .card.enc{border-color:var(--gold)}
+.opts.two{grid-template-columns:1fr 1fr}.ins .x span strong{color:var(--ink);font-weight:600}
 .opts small{display:block;font-weight:400;font-size:11.5px;color:var(--soft);margin-top:2px}
 .opts label:has(input[name=plan]){flex-direction:column}
 .ins{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-top:6px;background:#fff}

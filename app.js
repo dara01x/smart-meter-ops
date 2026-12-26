@@ -33,9 +33,9 @@ const T = {
     newValue: 'New value', lang: 'عربي', loading: 'Loading...', ofLabel: 'of', needReason: 'Please write the reason for returning.',
     lat: 'Latitude', lng: 'Longitude',
     encT: 'Encroachment customer', encS: 'No account number · pays for the meter', phone: 'Customer phone number', phoneH: '11 digits starting with 07', s6: 'Payment', plan: 'How they pay', p1: 'In full', p2: '2 instalments', p3: '3 instalments', each: 'each',
-    sched: 'Payment plan', nowLbl: 'Taken now', dueOn: 'Due', gotIt: 'I received the first payment from the customer', rcpt: 'Receipt number', encBadge: 'Encroachment', sentEnc: 'Saved as {no}. First payment recorded.',
+    sched: 'Payment plan', nowLbl: 'Taken now', dueOn: 'Due', gotIt: 'The first payment was paid', placeQ1: 'Where was the first payment paid?', placeQ: 'Where was it paid?', atHome: 'At home', atCompany: 'At the company', needPlace: 'Choose where it was paid.', rcpt: 'Receipt number', encBadge: 'Encroachment', sentEnc: 'Saved as {no}. First payment recorded.',
     delForever: 'Delete forever', delAsk: 'Delete {c} forever?', delWarn: 'The record, its photos and its edit history will be erased and cannot be brought back.', delEncWarn: 'This is an encroachment record: its recorded payments will be erased too.', delReason: 'Why is it deleted?', delReasonH: 'For example: duplicate, wrong house, test entry.', delNeedReason: 'Type why this record is deleted.', delDone: 'Deleted.', delHexing: 'Cannot delete: the meter is in a HEXING file.', delTicket: 'Cannot delete: the meter has a ticket or a communication check.', delStock: 'Cannot delete: the meter is linked to a stock movement.',
-    needPhone: 'The phone must be 11 digits starting with 07.', needPlan: 'Choose how the customer pays.', needGot: 'Confirm that you received the first payment.', makeEnc: 'Make it an encroachment record', addedLater: 'Added later by the reviewer', noPhone: 'No phone', editPhone: 'Add / change phone', firstDue: 'First due date', firstDueH: 'The next instalments fall due monthly after it.', gotBefore: 'The first payment was already received', encDone: 'Saved. It now shows in Payments.', badDue: 'Choose a first due date between the installation and two months from today.', badPaid: 'Choose a payment date between the installation and today.',
+    needPhone: 'The phone must be 11 digits starting with 07.', needPlan: 'Choose how the customer pays.', needGot: 'Confirm that the first payment was paid.', makeEnc: 'Make it an encroachment record', addedLater: 'Added later by the reviewer', noPhone: 'No phone', editPhone: 'Add / change phone', firstDue: 'First due date', firstDueH: 'The next instalments fall due monthly after it.', gotBefore: 'The first payment was already received', encDone: 'Saved. It now shows in Payments.', badDue: 'Choose a first due date between the installation and two months from today.', badPaid: 'Choose a payment date between the installation and today.',
     payTab: 'Payments', paidW: 'Paid', leftW: 'Left', nextW: 'Next', owe: 'Still owes', late: 'Overdue', paidAll: 'Paid in full', received: 'Received', remain: 'Left to collect', allPlans: 'All plans', searchPay: 'Search by name, phone, meter or installation number...',
     colNo: 'Installation No.', colCust: 'Customer', colPhone: 'Phone', colMeter: 'Meter number', colPlan: 'Plan', colNext: 'Next due', instW: 'Instalments', instN: 'Instalment {i} of {n}', atInstall: 'Taken at installation', dueWord: 'Due',
     paidOn: 'Paid', lateD: '{n} days overdue', record: 'Record payment', recordT: 'Record instalment {i} of {n}', amountW: 'Amount', fixedAmt: 'The instalment amount is fixed', dateRecv: 'Date received', noteW: 'Note',
@@ -71,9 +71,9 @@ const T = {
     newValue: 'قيمة جديدة', lang: 'English', loading: 'جارٍ التحميل...', ofLabel: 'من', needReason: 'يرجى كتابة سبب الإرجاع.',
     lat: 'خط العرض', lng: 'خط الطول',
     encT: 'مشترك تجاوز', encS: 'بدون رقم حساب · يدفع ثمن العداد', phone: 'رقم هاتف المشترك', phoneH: '11 رقماً تبدأ بـ 07', s6: 'الدفع', plan: 'طريقة الدفع', p1: 'كامل', p2: 'دفعتان', p3: '3 دفعات', each: 'لكل دفعة',
-    sched: 'جدول الدفع', nowLbl: 'تُستلم الآن', dueOn: 'تستحق', gotIt: 'استلمت الدفعة الأولى من المشترك', rcpt: 'رقم الوصل', encBadge: 'تجاوز', sentEnc: 'تم الحفظ برقم {no}. سُجّلت الدفعة الأولى.',
+    sched: 'جدول الدفع', nowLbl: 'تُستلم الآن', dueOn: 'تستحق', gotIt: 'دُفعت الدفعة الأولى', placeQ1: 'أين دُفعت الدفعة الأولى؟', placeQ: 'أين دُفعت؟', atHome: 'في البيت', atCompany: 'في الشركة', needPlace: 'اختر أين دُفعت.', rcpt: 'رقم الوصل', encBadge: 'تجاوز', sentEnc: 'تم الحفظ برقم {no}. سُجّلت الدفعة الأولى.',
     delForever: 'حذف نهائي', delAsk: 'حذف {c} نهائياً؟', delWarn: 'سيُحذف السجل وصوره وسجلّ تعديلاته ولا يمكن استرجاعه.', delEncWarn: 'هذا سجل تجاوز: ستُحذف دفعاته المسجّلة أيضاً.', delReason: 'سبب الحذف', delReasonH: 'مثلاً: مكرر، بيت خطأ، إدخال تجريبي.', delNeedReason: 'اكتب سبب حذف هذا السجل.', delDone: 'تم الحذف.', delHexing: 'لا يمكن الحذف: العداد ضمن ملف HEXING.', delTicket: 'لا يمكن الحذف: للعداد تذكرة أو متابعة اتصال.', delStock: 'لا يمكن الحذف: العداد مرتبط بحركة مخزون.',
-    needPhone: 'الهاتف يجب أن يكون 11 رقماً تبدأ بـ 07.', needPlan: 'اختر طريقة الدفع.', needGot: 'أكّد أنك استلمت الدفعة الأولى.', makeEnc: 'تحويل إلى تجاوز', addedLater: 'أضافها المراجع لاحقاً', noPhone: 'لا يوجد هاتف', editPhone: 'إضافة / تعديل الهاتف', firstDue: 'تاريخ استحقاق الدفعة الأولى', firstDueH: 'الدفعات التالية تستحق شهرياً بعده.', gotBefore: 'الدفعة الأولى مستلمة مسبقاً', encDone: 'تم الحفظ. يظهر الآن في الدفعات.', badDue: 'اختر تاريخ استحقاق بين يوم التركيب وشهرين من اليوم.', badPaid: 'اختر تاريخ دفع بين يوم التركيب واليوم.',
+    needPhone: 'الهاتف يجب أن يكون 11 رقماً تبدأ بـ 07.', needPlan: 'اختر طريقة الدفع.', needGot: 'أكّد أن الدفعة الأولى دُفعت.', makeEnc: 'تحويل إلى تجاوز', addedLater: 'أضافها المراجع لاحقاً', noPhone: 'لا يوجد هاتف', editPhone: 'إضافة / تعديل الهاتف', firstDue: 'تاريخ استحقاق الدفعة الأولى', firstDueH: 'الدفعات التالية تستحق شهرياً بعده.', gotBefore: 'الدفعة الأولى مستلمة مسبقاً', encDone: 'تم الحفظ. يظهر الآن في الدفعات.', badDue: 'اختر تاريخ استحقاق بين يوم التركيب وشهرين من اليوم.', badPaid: 'اختر تاريخ دفع بين يوم التركيب واليوم.',
     payTab: 'الدفعات', paidW: 'مدفوع', leftW: 'متبقٍ', nextW: 'القادمة', owe: 'عليه أقساط', late: 'متأخر', paidAll: 'مسدد بالكامل', received: 'المستلم', remain: 'المتبقي', allPlans: 'كل طرق الدفع', searchPay: 'بحث بالاسم أو الهاتف أو رقم العداد أو رقم التركيب...',
     colNo: 'رقم التركيب', colCust: 'المشترك', colPhone: 'الهاتف', colMeter: 'رقم العداد', colPlan: 'الطريقة', colNext: 'القادمة', instW: 'الدفعات', instN: 'الدفعة {i} من {n}', atInstall: 'استُلمت عند التركيب', dueWord: 'تستحق',
     paidOn: 'دُفعت', lateD: 'متأخر {n} يوماً', record: 'تسجيل دفعة', recordT: 'تسجيل الدفعة {i} من {n}', amountW: 'المبلغ', fixedAmt: 'مبلغ الدفعة ثابت', dateRecv: 'تاريخ الاستلام', noteW: 'ملاحظة',
@@ -103,7 +103,7 @@ function applyLang() { document.documentElement.lang = lang; document.body.dir =
 let session = null, profile = null, tab = 'new', options = { team: [], feeder: [], transformer: [] };
 const NO_PHOTOS = { old: null, new: null, final: null, seal_bottom: null, seal_top: null, coupon: null };
 let gps = null, photos = { ...NO_PHOTOS }, formMsg = null, sending = false;
-let plans = { 1: 462500, 2: 231250, 3: 154000 }, enc = { on: false, plan: 0, got: false }, payRows = [], payFilter = { status: '', q: '', team: '', plan: '' }, paySel = null, payGone = null, payTab = 'live';
+let plans = { 1: 462500, 2: 231250, 3: 154000 }, enc = { on: false, plan: 0, place: '', got: false }, payRows = [], payFilter = { status: '', q: '', team: '', plan: '' }, paySel = null, payGone = null, payTab = 'live';
 let records = [], filter = { q: '', status: '', team: '', mtype: '', from: '', to: '' };
 
 /* ---------- Boot ---------- */
@@ -237,7 +237,7 @@ function saveDraft() { if ($('#f')) localStorage.setItem(draftKey(), JSON.string
 function clearDraft() { localStorage.removeItem(draftKey()); }
 function renderForm() {
   const m = $('#main'); m.className = '';
-  const draft = loadDraft(); if (draft && draft.enc) enc = { on: !!draft.enc.on, plan: Number(draft.enc.plan) || 0, got: !!draft.enc.got };
+  const draft = loadDraft(); if (draft && draft.enc) enc = { on: !!draft.enc.on, plan: Number(draft.enc.plan) || 0, place: PLACES.includes(draft.enc.place) ? draft.enc.place : '', got: !!draft.enc.got };
   const teamOpts = options.team.map((o) => `<option ${profile.team === o.value ? 'selected' : ''}>${esc(o.value)}</option>`).join('');
   m.innerHTML = `${formMsg ? `<div class="msg ${formMsg.ok ? 'ok' : 'bad'}">${ic(formMsg.ok ? 'check' : 'alert')}<span>${esc(formMsg.text)}</span></div>` : ''}
   <form id="f" novalidate>
@@ -263,6 +263,7 @@ function renderForm() {
     <label>${t('plan')} <span class="req">*</span></label>
     <div class="opts">${[1, 2, 3].map((p) => `<label><input type="radio" name="plan" value="${p}" ${enc.plan === p ? 'checked' : ''}>${t('p' + p)}<small>${money(p === 1 ? plans[1] : plans[p])}${p > 1 ? ' ' + t('each') : ''}</small></label>`).join('')}</div>
     <div id="sched"></div>
+    ${placeBox('place', t('placeQ1'), enc.place)}
     <label class="ck"><input type="checkbox" id="got" ${enc.got ? 'checked' : ''}><i></i><span id="gotT"></span></label>
     ${field('receipt', t('rcpt'), 'inputmode="numeric" dir="ltr"', false)}</div>
    <div class="card">${sec(3, 'c3', 'pin', t('gps'))}<button type="button" class="gpsb" id="gpsb"></button></div>
@@ -276,8 +277,9 @@ function renderForm() {
   <div class="sendbar"><div class="in"><span class="pr"><b id="left"></b><span class="bar"><i id="barf"></i></span></span>
    <button class="primary gold" id="sub" form="f" type="submit">${ic('send')}${t('submit')}</button></div></div>`;
   paintGps(); paintEnc();
-  $('#enc').onchange = (e) => { enc.on = e.target.checked; if (!enc.on) { enc.plan = 0; enc.got = false; } paintEnc(); paintLeft(); };
+  $('#enc').onchange = (e) => { enc.on = e.target.checked; if (!enc.on) { enc.plan = 0; enc.place = ''; enc.got = false; } paintEnc(); paintLeft(); };
   m.querySelectorAll('input[name=plan]').forEach((r) => (r.onchange = () => { enc.plan = Number(r.value); paintEnc(); paintLeft(); }));
+  m.querySelectorAll('input[name=place]').forEach((r) => (r.onchange = () => { enc.place = r.value; paintLeft(); }));
   $('#got').onchange = (e) => { enc.got = e.target.checked; paintLeft(); };
   $('#gpsb').onclick = getGps;
   m.querySelectorAll('input[type=file]').forEach((inp) => (inp.onchange = onPhoto));
@@ -288,6 +290,10 @@ function renderForm() {
   paintLeft();
 }
 
+const PLACES = ['home', 'company'];
+const placeText = (v) => t(v === 'home' ? 'atHome' : 'atCompany');
+/** Where an encroachment payment was paid: one of two, always needed (client edit 2026-12-26). */
+const placeBox = (name, label, value) => `<label>${label} <span class="req">*</span></label><div class="opts two" role="radiogroup" aria-label="${label}">${PLACES.map((v) => `<label><input type="radio" name="${name}" value="${v}" ${value === v ? 'checked' : ''}>${placeText(v)}</label>`).join('')}</div>`;
 const money = (n) => `<bdi dir="ltr">${Number(n).toLocaleString('en-US')}</bdi> ${lang === 'ar' ? 'د.ع' : 'IQD'}`;
 const plusMonths = (iso, k) => { const [y, m, d] = iso.split('-').map(Number); const last = new Date(Date.UTC(y, m + k, 0)).getUTCDate(); const x = new Date(Date.UTC(y, m - 1 + k, Math.min(d, last))); return x.toISOString().slice(0, 10); };
 const dmy = (iso) => iso.split('-').reverse().join('/');
@@ -309,10 +315,10 @@ function paintEnc() {
 function paintLeft() {
   const left = $('#left'); if (!left) return;
   const v = readDraft();
-  const fields = ['team', 'technician', ...(enc.on ? ['cname'] : ['account']), 'area', 'feeder', 'transformer', 'new_serial', 'seal_top_no', 'seal_bottom_no'].filter((k) => !String(v[k] || '').trim()).length + (v.mtype ? 0 : 1) + (enc.on ? (enc.plan ? 0 : 1) + (enc.got ? 0 : 1) : 0);
+  const fields = ['team', 'technician', ...(enc.on ? ['cname'] : ['account']), 'area', 'feeder', 'transformer', 'new_serial', 'seal_top_no', 'seal_bottom_no'].filter((k) => !String(v[k] || '').trim()).length + (v.mtype ? 0 : 1) + (enc.on ? (enc.plan ? 0 : 1) + (enc.place ? 0 : 1) + (enc.got ? 0 : 1) : 0);
   const need = PHOTO_LIST.filter(([k, , r]) => r || (k === 'old' && digits(v.old_serial))).map(([k]) => k);
   const ph = need.filter((k) => !photos[k]).length;
-  const total = 9 + (enc.on ? 2 : 0) + need.length + 1, done = total - fields - ph - (gps ? 0 : 1);
+  const total = 9 + (enc.on ? 3 : 0) + need.length + 1, done = total - fields - ph - (gps ? 0 : 1);
   const parts = [];
   if (fields) parts.push(plural(fields, t('f1'), t('f2'), t('fFew'), t('fMany')));
   if (ph) parts.push(plural(ph, t('ph1'), t('ph2'), t('phFew'), t('phMany')));
@@ -372,6 +378,7 @@ async function submitForm(e) {
   if (enc.on) {
     if (cleanPhone(v.phone) && !/^07[0-9]{9}$/.test(cleanPhone(v.phone))) { showErr(t('needPhone')); $('#phone').focus(); return; }
     if (!enc.plan) { showErr(t('needPlan')); return; }
+    if (!enc.place) { showErr(t('needPlace')); return; }
     if (!enc.got) { showErr(t('needGot')); return; }
   }
   const oldReading = num(v.old_reading);
@@ -406,12 +413,12 @@ async function submitForm(e) {
       photo_seal_bottom: paths.seal_bottom || null, photo_seal_top: paths.seal_top || null, photo_coupon: paths.coupon || null,
       seal_top_no: digits(v.seal_top_no), seal_bottom_no: digits(v.seal_bottom_no), notes: v.notes.trim() || null
     };
-    if (enc.on) Object.assign(row, { is_encroachment: true, customer_phone: cleanPhone(v.phone) || null, payment_plan: enc.plan, first_receipt_no: digits(v.receipt) || null });
+    if (enc.on) Object.assign(row, { is_encroachment: true, customer_phone: cleanPhone(v.phone) || null, payment_plan: enc.plan, first_receipt_no: digits(v.receipt) || null, first_paid_place: enc.place });
     const { data: saved, error } = await sb.from('installations').insert(row).select('task_id').single();
     if (error) throw error;
     photos = { ...NO_PHOTOS }; gps = null; clearDraft();
     formMsg = { ok: true, text: saved && saved.task_id ? t(enc.on ? 'sentEnc' : 'sentNo').replace('{no}', saved.task_id) : t('sent') };
-    enc = { on: false, plan: 0, got: false };
+    enc = { on: false, plan: 0, place: '', got: false };
     sending = false; renderForm(); window.scrollTo(0, 0);
   } catch (x) {
     sending = false; $('#sub').disabled = false; $('#sub').innerHTML = `${ic('send')}${t('submit')}`;
@@ -956,13 +963,13 @@ async function renderPayDetail(box, r, close) {
   const next = pays.find((p) => !p.paid_on), lastPaid = [...pays].reverse().find((p) => p.paid_on);
   const rows = pays.map((p) => { const late = !p.paid_on && p === next && r.pay_status === 'late';
     return `<div class="ins ${p.paid_on ? 'done' : late ? 'late' : ''}"><span class="n">${p.paid_on ? '✓' : p.n}</span><span class="x"><b>${t('instN').replace('{i}', p.n).replace('{n}', p.of_n)}</b>
-      <span>${p.paid_on ? `${t('paidOn')} <bdi dir="ltr">${dmy(p.paid_on)}</bdi>${p.receipt_no ? ` · #${esc(p.receipt_no)}` : ''}` : `${t('dueWord')} <bdi dir="ltr">${dmy(p.due_date)}</bdi>`}${late ? ` · <b class="lt">${t('lateD').replace('{n}', r.days_overdue)}</b>` : ''}</span></span><span class="a">${money(p.amount)}</span></div>`; }).join('');
+      <span>${p.paid_on ? `${t('paidOn')} <bdi dir="ltr">${dmy(p.paid_on)}</bdi>${p.receipt_no ? ` · #${esc(p.receipt_no)}` : ''}${p.paid_place ? ` · <strong>${placeText(p.paid_place)}</strong>` : ''}` : `${t('dueWord')} <bdi dir="ltr">${dmy(p.due_date)}</bdi>`}${late ? ` · <b class="lt">${t('lateD').replace('{n}', r.days_overdue)}</b>` : ''}</span></span><span class="a">${money(p.amount)}</span></div>`; }).join('');
   box.innerHTML = `<div class="dh"><div class="t"><b>${esc(r.customer_name)}</b><span style="display:flex;gap:8px;align-items:center">${payChip(r)}${close ? `<button class="ghost small" id="cl" aria-label="${t('close')}">${ic('x')}</button>` : ''}</span></div>
     <div class="mm">${esc(r.task_id)} · ${esc(r.team)} · ${t('installedOn')} <bdi dir="ltr">${dmy(r.installed_on)}</bdi></div></div>
    <div class="db"><div class="kv"><div><span>${t('colPhone')}</span><b>${telOrNone(r.customer_phone)} <button class="ghost small" id="eph" aria-label="${t('editPhone')}" title="${t('editPhone')}">${ic('pen')}</button></b></div><div><span>${t('colMeter')}</span><b dir="ltr" style="display:block;text-align:start">${esc(r.new_serial)}</b></div>
     <div><span>${t('paidW')}</span><b>${money(r.paid)}</b></div><div><span>${t('leftW')}</span><b>${money(r.left_to_pay)}</b></div></div>
     <span class="lab">${t('instW')} · ${t('p' + r.payment_plan)}</span>${rows}
-    ${logs.length ? `<span class="lab">${t('historyW')}</span>${logs.map((l) => `<p class="hint" style="margin:0 0 4px"><bdi dir="ltr">${fmtDate(l.at)}</bdi> · ${t(l.action === 'paid' ? 'logPaid' : 'logCancelled')} ${money(l.amount)}${l.note ? ` · ${l.note === 'At installation' ? t('atInstall') : l.note === 'Added later by the reviewer' ? t('addedLater') : esc(l.note)}` : ''}</p>`).join('')}` : ''}
+    ${logs.length ? `<span class="lab">${t('historyW')}</span>${logs.map((l) => `<p class="hint" style="margin:0 0 4px"><bdi dir="ltr">${fmtDate(l.at)}</bdi> · ${t(l.action === 'paid' ? 'logPaid' : 'logCancelled')} ${money(l.amount)}${l.paid_place ? ` · ${placeText(l.paid_place)}` : ''}${l.note ? ` · ${l.note === 'At installation' ? t('atInstall') : l.note === 'Added later by the reviewer' ? t('addedLater') : esc(l.note)}` : ''}</p>`).join('')}` : ''}
     ${photoKeys.length ? `<span class="lab">${t('photosW')}</span><div class="photos">${photoKeys.map(([k, l]) => { const u = urlOf(inst[k]); return u ? `<figure><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${t(l)}"></a><figcaption>${t(l)}</figcaption></figure>` : ''; }).join('')}</div>` : ''}</div>
    <div class="df">${next ? `<button class="primary" id="rec">${ic('cash')}${t('record')} · ${money(next.amount)}</button>` : ''}${lastPaid ? `<button class="ghost" id="cnl">${ic('undo')}${t('cancelP')}</button>` : ''}<button class="ghost bad" id="gone">${ic('trash')}${t('goneDo')}</button></div>`;
   if (close) $('#cl', box).onclick = close;
@@ -999,6 +1006,7 @@ function payDialog(kind, p, r, after) {
   el.innerHTML = kind === 'rec'
     ? `<div class="box pad"><h3>${t('recordT').replace('{i}', p.n).replace('{n}', p.of_n)}</h3><p class="hint" style="margin:0 0 6px">${esc(r.customer_name)} · ${esc(r.task_id)}</p>
        <label>${t('amountW')}</label><input value="${Number(p.amount).toLocaleString('en-US')}" dir="ltr" readonly style="background:#f4f6fa;font-weight:600"><p class="hint">${t('fixedAmt')}</p>
+       ${placeBox('pplace', t('placeQ'), '')}
        <div class="row"><div><label for="pd">${t('dateRecv')} <span class="req">*</span></label><input id="pd" type="date" value="${today}" min="${r.installed_on}" max="${today}"></div><div>${field('pr', t('rcpt'), 'dir="ltr"', false)}</div></div>
        ${field('pn', t('noteW'), '', false)}<p class="err" id="pe"></p>
        <div class="tools" style="margin:12px 0 0"><button class="primary okb" style="flex:1" id="ps">${ic('check')}${t('saveP')}</button><button class="ghost" id="pc">${t('cancel')}</button></div></div>`
@@ -1010,7 +1018,7 @@ function payDialog(kind, p, r, after) {
   $('#ps', el).onclick = async () => {
     const err = $('#pe', el); err.textContent = '';
     let res;
-    if (kind === 'rec') { const d = $('#pd', el).value; if (!d) { err.textContent = `${t('required')}: ${t('dateRecv')}`; return; } $('#ps', el).disabled = true; res = await sb.rpc('record_encroachment_payment', { p_payment: p.id, p_paid_on: d, p_receipt: digits($('#pr', el).value) || null, p_note: $('#pn', el).value.trim() || null }); }
+    if (kind === 'rec') { const d = $('#pd', el).value; const pl = $('input[name=pplace]:checked', el); if (!pl) { err.textContent = t('needPlace'); return; } if (!d) { err.textContent = `${t('required')}: ${t('dateRecv')}`; return; } $('#ps', el).disabled = true; res = await sb.rpc('record_encroachment_payment', { p_place: pl.value, p_payment: p.id, p_paid_on: d, p_receipt: digits($('#pr', el).value) || null, p_note: $('#pn', el).value.trim() || null }); }
     else { const why = $('#pn', el).value.trim(); if (!why) { err.textContent = `${t('required')}: ${t('cancelWhy')}`; return; } $('#ps', el).disabled = true; res = await sb.rpc('cancel_encroachment_payment', { p_payment: p.id, p_reason: why }); }
     $('#ps', el).disabled = false;
     if (res.error) { err.textContent = t('failedPay'); return; }
