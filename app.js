@@ -39,7 +39,7 @@ const T = {
     payTab: 'Payments', paidW: 'Paid', leftW: 'Left', nextW: 'Next', owe: 'Still owes', late: 'Overdue', paidAll: 'Paid in full', received: 'Received', remain: 'Left to collect', allPlans: 'All plans', searchPay: 'Search by name, phone, meter or installation number...',
     colNo: 'Installation No.', colCust: 'Customer', colPhone: 'Phone', colMeter: 'Meter number', colPlan: 'Plan', colNext: 'Next due', instW: 'Instalments', instN: 'Instalment {i} of {n}', atInstall: 'Taken at installation', dueWord: 'Due',
     paidOn: 'Paid', lateD: '{n} days overdue', record: 'Record payment', recordT: 'Record instalment {i} of {n}', amountW: 'Amount', fixedAmt: 'The instalment amount is fixed', dateRecv: 'Date received', noteW: 'Note',
-    saveP: 'Save payment', cancelP: 'Cancel this payment', cancelWhy: 'Why is it cancelled?', goneTab: 'Deleted', custTab: 'Customers', goneDo: 'Delete from payments', goneT: 'Delete from payments?', gonePaid: '{a} was paid. It leaves the received total.', goneStay: 'The meter, its photos and its HEXING file stay.', goneWhy: 'Why delete it?', goneTwice: 'Entered twice', goneWrong: 'Wrong customer', goneOther: 'Other reason', goneHint: 'Example: entered twice, the right one is INS-0001', goneNeed: 'Write why it is deleted.', goneGo: 'Delete', goneDone: 'Deleted from payments', goneReason: 'Why:', goneBy: 'Deleted by', goneBack: 'Bring back to payments', goneBackDone: 'Back in payments', goneEmpty: 'No deleted customers.', cancelDo: 'Cancel payment', historyW: 'History', logPaid: 'Paid', logCancelled: 'Cancelled', installedOn: 'Installed on', photosW: 'Installation photos', callW: 'Call',
+    saveP: 'Save payment', cancelP: 'Cancel this payment', cancelWhy: 'Why is it cancelled?', phEdit: 'Change photo', phAdd: 'Add photo', phNow: 'Now', phNew: 'New', phNone: 'No photo', phPick: 'Upload a photo', phOther: 'Choose another', phSave: 'Save photo', phDel: 'Delete without a new one', phSure: 'Delete this photo?', phDelGo: 'Yes, delete it', phKeep: 'Keep it', phKept: 'The old photo stays in the history.', phSaved: 'Photo saved', phDeleted: 'Photo deleted', phStale: 'This photo was just changed. Refresh the page and open the record again.', phBad: 'This file is not a photo.', phHist: 'Photo changes', phBefore: 'Before', phAfter: 'After', goneTab: 'Deleted', custTab: 'Customers', goneDo: 'Delete from payments', goneT: 'Delete from payments?', gonePaid: '{a} was paid. It leaves the received total.', goneStay: 'The meter, its photos and its HEXING file stay.', goneWhy: 'Why delete it?', goneTwice: 'Entered twice', goneWrong: 'Wrong customer', goneOther: 'Other reason', goneHint: 'Example: entered twice, the right one is INS-0001', goneNeed: 'Write why it is deleted.', goneGo: 'Delete', goneDone: 'Deleted from payments', goneReason: 'Why:', goneBy: 'Deleted by', goneBack: 'Bring back to payments', goneBackDone: 'Back in payments', goneEmpty: 'No deleted customers.', cancelDo: 'Cancel payment', historyW: 'History', logPaid: 'Paid', logCancelled: 'Cancelled', installedOn: 'Installed on', photosW: 'Installation photos', callW: 'Call',
     plansT: 'Encroachment payment plans', plansHint: 'Amount of each instalment (IQD). Changing it affects new customers only.', onePlan: 'In full', twoPlan: '2 instalments', threePlan: '3 instalments', failedPay: 'Could not save. Check the details and try again.',
     createAccount: 'Create account', haveAccount: 'I already have an account', noAccount: 'New here? Create an account', fullName: 'Full name', teamCode: 'Team code',
     signUp: 'Create account', wrongCode: 'Wrong team code, or details already used. Check and try again.', emailUsed: 'This email already has an account. Sign in instead.',
@@ -77,7 +77,7 @@ const T = {
     payTab: 'الدفعات', paidW: 'مدفوع', leftW: 'متبقٍ', nextW: 'القادمة', owe: 'عليه أقساط', late: 'متأخر', paidAll: 'مسدد بالكامل', received: 'المستلم', remain: 'المتبقي', allPlans: 'كل طرق الدفع', searchPay: 'بحث بالاسم أو الهاتف أو رقم العداد أو رقم التركيب...',
     colNo: 'رقم التركيب', colCust: 'المشترك', colPhone: 'الهاتف', colMeter: 'رقم العداد', colPlan: 'الطريقة', colNext: 'القادمة', instW: 'الدفعات', instN: 'الدفعة {i} من {n}', atInstall: 'استُلمت عند التركيب', dueWord: 'تستحق',
     paidOn: 'دُفعت', lateD: 'متأخر {n} يوماً', record: 'تسجيل دفعة', recordT: 'تسجيل الدفعة {i} من {n}', amountW: 'المبلغ', fixedAmt: 'مبلغ الدفعة ثابت', dateRecv: 'تاريخ الاستلام', noteW: 'ملاحظة',
-    saveP: 'حفظ الدفعة', cancelP: 'إلغاء هذه الدفعة', cancelWhy: 'لماذا تُلغى؟', goneTab: 'المحذوفة', custTab: 'الزبائن', goneDo: 'حذف الزبون من الدفعات', goneT: 'حذف من الدفعات؟', gonePaid: 'دُفع {a}. سيخرج من مجموع المستلم.', goneStay: 'العداد وصوره وملف HEXING تبقى كما هي.', goneWhy: 'لماذا تحذفه؟', goneTwice: 'أُدخل مرتين', goneWrong: 'زبون خطأ', goneOther: 'سبب آخر', goneHint: 'مثال: أُدخل مرتين، والصحيح هو INS-0001', goneNeed: 'اكتب سبب الحذف.', goneGo: 'حذف', goneDone: 'حُذف من الدفعات', goneReason: 'السبب:', goneBy: 'حذفه', goneBack: 'إرجاع إلى الدفعات', goneBackDone: 'رجع إلى الدفعات', goneEmpty: 'لا يوجد زبائن محذوفون.', cancelDo: 'إلغاء الدفعة', historyW: 'السجل', logPaid: 'دفعة', logCancelled: 'إلغاء', installedOn: 'تاريخ التركيب', photosW: 'صور التركيب', callW: 'اتصال',
+    saveP: 'حفظ الدفعة', cancelP: 'إلغاء هذه الدفعة', cancelWhy: 'لماذا تُلغى؟', phEdit: 'تغيير الصورة', phAdd: 'إضافة صورة', phNow: 'الحالية', phNew: 'الجديدة', phNone: 'لا توجد صورة', phPick: 'رفع صورة', phOther: 'اختيار صورة أخرى', phSave: 'حفظ الصورة', phDel: 'حذف الصورة بدون بديل', phSure: 'حذف هذه الصورة؟', phDelGo: 'نعم، احذفها', phKeep: 'تراجع', phKept: 'الصورة القديمة تبقى محفوظة في السجل.', phSaved: 'حُفظت الصورة', phDeleted: 'حُذفت الصورة', phStale: 'تغيّرت هذه الصورة قبل قليل. حدّث الصفحة وافتح السجل من جديد.', phBad: 'هذا الملف ليس صورة.', phHist: 'تغييرات الصور', phBefore: 'قبل', phAfter: 'بعد', goneTab: 'المحذوفة', custTab: 'الزبائن', goneDo: 'حذف الزبون من الدفعات', goneT: 'حذف من الدفعات؟', gonePaid: 'دُفع {a}. سيخرج من مجموع المستلم.', goneStay: 'العداد وصوره وملف HEXING تبقى كما هي.', goneWhy: 'لماذا تحذفه؟', goneTwice: 'أُدخل مرتين', goneWrong: 'زبون خطأ', goneOther: 'سبب آخر', goneHint: 'مثال: أُدخل مرتين، والصحيح هو INS-0001', goneNeed: 'اكتب سبب الحذف.', goneGo: 'حذف', goneDone: 'حُذف من الدفعات', goneReason: 'السبب:', goneBy: 'حذفه', goneBack: 'إرجاع إلى الدفعات', goneBackDone: 'رجع إلى الدفعات', goneEmpty: 'لا يوجد زبائن محذوفون.', cancelDo: 'إلغاء الدفعة', historyW: 'السجل', logPaid: 'دفعة', logCancelled: 'إلغاء', installedOn: 'تاريخ التركيب', photosW: 'صور التركيب', callW: 'اتصال',
     plansT: 'خطط دفع التجاوزات', plansHint: 'مبلغ كل دفعة (د.ع). التغيير يخص المشتركين الجدد فقط.', onePlan: 'كامل', twoPlan: 'دفعتان', threePlan: '3 دفعات', failedPay: 'تعذر الحفظ. تحقق من البيانات وحاول مرة أخرى.',
     createAccount: 'إنشاء حساب', haveAccount: 'لدي حساب بالفعل', noAccount: 'جديد هنا؟ أنشئ حساباً', fullName: 'الاسم الكامل', teamCode: 'رمز الفريق',
     signUp: 'إنشاء حساب', wrongCode: 'رمز الفريق خاطئ أو البيانات مستخدمة. تحقق وحاول مرة أخرى.', emailUsed: 'هذا البريد لديه حساب بالفعل. سجّل الدخول.',
@@ -571,8 +571,67 @@ function zipStore(files) {
 }
 
 /** A record's details, photos and (for the reviewer) Approve / Return / Edit, drawn into the side panel or a pop-up. */
+const PHOTO_COLS = [['photo_old', 'pOld'], ['photo_new', 'pNew'], ['photo_final', 'pFinal'], ['photo_seal_top', 'pSealTop'], ['photo_seal_bottom', 'pSealBottom'], ['photo_coupon', 'pCoupon']];
+/** Every record has these two photos: they can be replaced, not deleted. */
+const PHOTO_MUST = ['photo_new', 'photo_final'];
+/** The reviewer replaces, adds or deletes one photo. The old one stays in the record's history. */
+function photoDialog(r, col, label, url, after) {
+  const el = document.createElement('div'); el.className = 'modal top';
+  let fresh = null, sure = false, busy = false;
+  const close = () => { if (fresh) URL.revokeObjectURL(fresh.url); el.remove(); };
+  const say = (m) => { const e = $('#ph-er', el); if (e) e.textContent = m; };
+  const send = async (blob) => {
+    if (busy) return; busy = true; el.querySelectorAll('button').forEach((b) => (b.disabled = true));
+    const path = blob ? `${session.user.id}/${crypto.randomUUID()}/${col.slice(6)}.jpg` : null;
+    let error = null;
+    try {
+      if (blob) ({ error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: 'image/jpeg', upsert: false }));
+      if (!error) {
+        ({ error } = await sb.rpc('change_installation_photo', { p_id: r.id, p_photo: col.slice(6), p_from: r[col] || null, p_path: path }));
+        // Refused: take the uploaded file back (only photos no record uses can be removed).
+        if (error && path) { try { await sb.storage.from(BUCKET).remove([path]); } catch (e) { /* harmless */ } }
+      }
+    } catch (e) { error = e; }
+    busy = false;
+    if (error) { draw(); say(t(/changed meanwhile/.test(error.message || '') ? 'phStale' : 'failed')); return; }
+    r[col] = path; close(); toast(t(blob ? 'phSaved' : 'phDeleted')); await after();
+  };
+  const draw = () => {
+    el.innerHTML = `<div class="box pad"><h3>${esc(label)}</h3>
+     <div class="ph2"><div><span class="lab">${t('phNow')}</span><div class="pf">${r[col] ? (url ? `<img src="${url}" alt="${t('phNow')}">` : '') : `<span>${t('phNone')}</span>`}</div></div>
+      <div><span class="lab">${t('phNew')}</span><button type="button" class="pf ${fresh ? 'ok' : 'add'}" data-pick aria-label="${t('phPick')}">${fresh ? `<img src="${fresh.url}" alt="${t('phNew')}">` : '<span class="pl">+</span>'}</button></div></div>
+     <input type="file" accept="image/*" id="ph-f" hidden>
+     <button type="button" class="ghost" style="width:100%" data-pick>${ic('cam')}${t(fresh ? 'phOther' : 'phPick')}</button>
+     ${r[col] && !PHOTO_MUST.includes(col) ? (sure ? `<div class="msg bad" style="margin:8px 0 0;display:block"><b>${t('phSure')}</b><div class="tools" style="margin:8px 0 0"><button type="button" class="primary" style="flex:1;background:var(--bad)" id="ph-dg">${t('phDelGo')}</button><button type="button" class="ghost" id="ph-dk">${t('phKeep')}</button></div></div>`
+       : `<button type="button" class="ghost bad" style="width:100%;margin-top:8px" id="ph-d">${ic('trash')}${t('phDel')}</button>`) : ''}
+     ${r[col] ? `<p class="hint">${t('phKept')}</p>` : ''}<p class="err" id="ph-er"></p>
+     <div class="tools" style="margin:12px 0 0"><button type="button" class="primary okb" style="flex:1" id="ph-s" ${fresh ? '' : 'disabled'}>${ic('check')}${t('phSave')}</button><button type="button" class="ghost" id="ph-c">${t('cancel')}</button></div></div>`;
+    el.querySelectorAll('[data-pick]').forEach((b) => (b.onclick = () => $('#ph-f', el).click()));
+    $('#ph-f', el).onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      try { const blob = await shrink(f); if (fresh) URL.revokeObjectURL(fresh.url); fresh = { blob, url: URL.createObjectURL(blob) }; sure = false; draw(); } catch (x) { say(t('phBad')); }
+    };
+    if ($('#ph-d', el)) $('#ph-d', el).onclick = () => { sure = true; draw(); };
+    if ($('#ph-dk', el)) $('#ph-dk', el).onclick = () => { sure = false; draw(); };
+    if ($('#ph-dg', el)) $('#ph-dg', el).onclick = () => send(null);
+    $('#ph-s', el).onclick = () => fresh && send(fresh.blob);
+    $('#ph-c', el).onclick = close;
+  };
+  draw(); document.body.appendChild(el);
+}
+/** The photos changed on this record: before and after, newest first (from the record's history). */
+async function photoHistory(slot, r) {
+  const { data } = await sb.from('installation_events').select('at,by_user,changes').eq('installation_id', r.id).not('changes', 'is', null).order('at', { ascending: false });
+  const list = (data || []).flatMap((e) => PHOTO_COLS.filter(([k]) => e.changes[k]).map(([k, l]) => ({ at: e.at, by: e.by_user, l, a: e.changes[k][0], b: e.changes[k][1] })));
+  if (!list.length || !slot.isConnected) return;
+  const files = [...new Set(list.flatMap((x) => [x.a, x.b]).filter(Boolean))];
+  const [{ data: urls }, names] = await Promise.all([sb.storage.from(BUCKET).createSignedUrls(files, 3600), profileNames(list.map((x) => x.by).filter(Boolean))]);
+  const pic = (p, l) => { const u = ((urls || []).find((x) => x.path === p) || {}).signedUrl; return `<figure>${u ? `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${t(l)}"></a>` : `<span class="np">${t('phNone')}</span>`}<figcaption>${t(l)}</figcaption></figure>`; };
+  slot.innerHTML = `<span class="lab">${t('phHist')}</span>${list.map((x) => `<p class="hint" style="margin:6px 0 4px"><b>${t(x.l)}</b> · ${esc(names[x.by] || '—')} · <bdi dir="ltr">${fmtDate(x.at)}</bdi></p><div class="photos two">${pic(x.a, 'phBefore')}${pic(x.b, 'phAfter')}</div>`).join('')}`;
+}
 async function renderDetail(box, r, canReview, close, nav) {
-  const paths = [['photo_old', t('pOld')], ['photo_new', t('pNew')], ['photo_final', t('pFinal')], ['photo_seal_top', t('pSealTop')], ['photo_seal_bottom', t('pSealBottom')], ['photo_coupon', t('pCoupon')]].filter(([k]) => r[k]);
+  const paths = PHOTO_COLS.map(([k, l]) => [k, t(l)]).filter(([k]) => r[k]);
+  const missing = canReview ? PHOTO_COLS.map(([k, l]) => [k, t(l)]).filter(([k]) => !r[k]) : [];
   box.innerHTML = `<div class="db"><p class="hint">${t('loading')}</p></div>`;
   const { data: urls } = paths.length ? await sb.storage.from(BUCKET).createSignedUrls(paths.map(([k]) => r[k]), 3600) : { data: [] };
   const urlOf = (p) => ((urls || []).find((u) => u.path === p) || {}).signedUrl;
@@ -585,7 +644,8 @@ async function renderDetail(box, r, canReview, close, nav) {
      <div class="wide"><span>${t('gps')}</span><b><a class="maplink" href="https://www.google.com/maps?q=${r.latitude},${r.longitude}" target="_blank" rel="noopener">${t('openMap')} ↗</a> <span class="hint" dir="ltr">±${r.gps_accuracy_m ?? '?'} m</span></b></div>
      ${r.seal_from_photo ? `<div class="wide"><span class="chip pending">${t('fromPhoto')}</span></div>` : ''}
      ${r.notes ? `<div class="wide"><span>${t('notes')}</span><b>${esc(r.notes)}</b></div>` : ''}</div>
-    ${paths.length ? `<span class="lab">${t('photos')}</span><div class="photos">${paths.map(([k, l]) => { const u = urlOf(r[k]); return u ? `<figure><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(l)}"></a><figcaption>${esc(l)}</figcaption></figure>` : ''; }).join('')}</div>` : ''}
+    ${paths.length || missing.length ? `<span class="lab">${t('photos')}</span><div class="photos">${paths.map(([k, l]) => { const u = urlOf(r[k]); const pen = canReview ? `<button type="button" class="pe" data-pe="${k}" aria-label="${t('phEdit')}: ${esc(l)}" title="${t('phEdit')}">${ic('pen')}</button>` : ''; return u || canReview ? `<figure>${u ? `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(l)}"></a>` : '<span class="np"></span>'}<figcaption>${esc(l)}</figcaption>${pen}</figure>` : ''; }).join('')}${missing.map(([k, l]) => `<button type="button" class="addp" data-pe="${k}"><b>+ ${t('phAdd')}</b><span>${esc(l)}</span></button>`).join('')}</div>` : ''}
+    ${canReview ? '<div id="phh"></div>' : ''}
     ${canReview ? `<label for="rn" class="lab">${t('reason')}</label><textarea id="rn">${esc(r.review_note || '')}</textarea><p class="err" id="re"></p>`
       : r.review_note ? `<span class="lab">${t('reviewNote')}</span><p style="margin:0">${esc(r.review_note)}</p>` : ''}
    </div>
@@ -594,6 +654,9 @@ async function renderDetail(box, r, canReview, close, nav) {
   if (close) $('#cl', box).onclick = close;
   if (nav) { if (nav.prev) $('#pv', box).onclick = nav.prev; if (nav.next) $('#nx', box).onclick = nav.next; }
   if (!canReview) return;
+  photoHistory($('#phh', box), r).catch(() => {});
+  box.querySelectorAll('[data-pe]').forEach((b) => (b.onclick = () => { const k = b.dataset.pe, note = () => ($('#rn', box) || {}).value;
+    photoDialog(r, k, t(PHOTO_COLS.find(([c]) => c === k)[1]), urlOf(r[k]), async () => { const typed = note(); if (!box.isConnected) return; await renderDetail(box, r, canReview, close, nav); if (typed && $('#rn', box)) $('#rn', box).value = typed; }); }));
   const review = async (status) => {
     const note = $('#rn', box).value.trim();
     if (status === 'returned' && !note) { $('#re', box).textContent = t('needReason'); return; }
@@ -622,6 +685,7 @@ async function openRecord(id, list = records, canReview = true) {
   let cur = id;
   const show = () => renderDetail($('.box', el), list.find((x) => x.id === cur), canReview, close, navFor(list, cur, (nid) => { cur = nid; show(); }));
   const onKey = (e) => {
+    if (document.querySelector('.modal.top')) return; // the photo window is open above this record
     if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''))) return;
     const nv = navFor(list, cur, (nid) => { cur = nid; show(); }); if (!nv) return;
     const rtl = document.body.dir === 'rtl';

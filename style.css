@@ -232,3 +232,15 @@ button.small{padding:6px 10px;font-size:13px;min-height:34px}
 .gone .t{display:flex;justify-content:space-between;align-items:center;gap:8px}.gone .t .hint{margin:0;flex:none}
 .gone .why{background:var(--badbg);border-radius:10px;padding:9px 12px;font-size:13.5px;overflow-wrap:anywhere}.gone .why b{color:var(--bad)}
 .gq{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.gq .ghost{border-radius:999px}.gq .ghost.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* The reviewer changes a photo: pencil, add, the window, before / after */
+.photos .pe{position:absolute;top:4px;inset-inline-end:4px;width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(3,20,42,.35)}
+.photos .pe svg{width:15px;height:15px}
+.photos .np{display:grid;place-items:center;height:84px;font-size:11px;color:var(--soft)}
+.photos .addp{min-height:84px;border:2px dashed var(--line);border-radius:10px;background:#fff;color:var(--navy);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px}
+.photos .addp span{color:var(--soft)}
+.photos.two{grid-template-columns:repeat(2,1fr);max-width:280px}
+.ph2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}.ph2 .lab{margin-top:0}
+.pf{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:3/4;border:0;border-radius:12px;background:#e9eef2;overflow:hidden;padding:0;font-size:13px;color:var(--soft)}
+.pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf.add{border:2px dashed var(--line);background:#fff;cursor:pointer}.pf.ok{outline:3px solid var(--ok);cursor:pointer}.pf .pl{font-size:34px;color:var(--navy)}
