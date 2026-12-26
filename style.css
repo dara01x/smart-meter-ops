@@ -125,6 +125,9 @@ button.small{padding:6px 10px;font-size:13px;min-height:34px}
 .tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .tools input{flex:1;min-width:200px;width:auto}
 .tools select{width:auto;min-width:130px}
+.tools select{max-width:200px}
+.fls{display:flex;gap:6px;flex-wrap:wrap}.fl{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 13px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.fl b{font-weight:600;color:var(--soft)}.fl.on{background:var(--navy);border-color:var(--navy);color:#fff}.fl.on b{color:#fff}
+.lrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}.lrow .hint{margin:0}.lrow .sp{flex:1}
 .tools .dates{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tools .dates label{margin:0;font-size:12.5px}
 .tools .dates input{width:auto;min-width:0;padding:8px 10px;min-height:42px}
@@ -189,7 +192,7 @@ button.small{padding:6px 10px;font-size:13px;min-height:34px}
 #toast.show{opacity:1}
 
 @media (max-width:999px){.rev{grid-template-columns:1fr}.rp{display:none}}
-@media (max-width:640px){.kp{grid-template-columns:1fr 1fr}.tbl{font-size:13px}}
+@media (max-width:640px){.tools select{flex:1 1 40%;max-width:none}.kp{grid-template-columns:1fr 1fr}.tbl{font-size:13px}}
 @media (max-width:420px){.row{grid-template-columns:1fr}}
 
 .nv{display:flex;align-items:center;gap:4px}.nv button{padding:5px 8px}.nv button:disabled{opacity:.35;cursor:default}[dir=rtl] .nv svg{transform:scaleX(-1)}

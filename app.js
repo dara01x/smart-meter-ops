@@ -11,7 +11,7 @@ const T = {
     company: 'Nawafith Alemaar', welcome: 'Welcome', signInHint: 'Sign in with your account.', signUpHint: 'Use the team code your supervisor gave you.',
     s1: 'Customer and place', s2: 'The meter', tapPhoto: 'Tap to take', gpsFound: 'Location found', gpsHint: 'Stand at the meter, then tap.',
     left: 'Left', ready: 'Ready to send', f1: '1 field', f2: '2 fields', fFew: 'fields', fMany: 'fields', ph1: '1 photo', ph2: '2 photos', phFew: 'photos', phMany: 'photos', gpsWord: 'GPS',
-    allTypes: 'All meter types', from: 'From', to: 'To', today: 'Today', clearDates: 'Clear dates', allTeams: 'All teams', pickRecord: 'Choose a record to see its details.', details: 'Details', openMap: 'Open map',
+    allTypes: 'All meter types', from: 'From', to: 'To', today: 'Today', clearDates: 'Clear dates', allTeams: 'All teams', allSup: 'All supervisors', allFeeders: 'All feeders', supervisorW: 'Supervisor', normalK: 'Normal', hasNote: 'Has a note', clearAll: 'Clear filters', moreFilters: 'More filters', pickRecord: 'Choose a record to see its details.', details: 'Details', openMap: 'Open map',
     title: 'Smart Meter Installations', signIn: 'Sign in', email: 'Email', password: 'Password', signOut: 'Sign out',
     badLogin: 'Wrong email or password.', noProfile: 'This account has no role yet. Ask the administrator.',
     newInst: 'New installation', myRecords: 'My records', records: 'Records', lists: 'Lists',
@@ -49,7 +49,7 @@ const T = {
     company: 'نوافذ الإعمار', welcome: 'مرحباً بك', signInHint: 'سجّل الدخول بحسابك.', signUpHint: 'استخدم رمز الفريق الذي أعطاك إياه المشرف.',
     s1: 'المشترك والموقع', s2: 'العداد', tapPhoto: 'اضغط للتصوير', gpsFound: 'تم تحديد الموقع', gpsHint: 'قف عند العداد ثم اضغط.',
     left: 'بقي', ready: 'جاهز للإرسال', f1: 'حقل واحد', f2: 'حقلان', fFew: 'حقول', fMany: 'حقلاً', ph1: 'صورة واحدة', ph2: 'صورتان', phFew: 'صور', phMany: 'صورة', gpsWord: 'الموقع',
-    allTypes: 'كل أنواع العدادات', from: 'من', to: 'إلى', today: 'اليوم', clearDates: 'مسح التاريخ', allTeams: 'كل الفرق', pickRecord: 'اختر سجلاً لترى تفاصيله.', details: 'التفاصيل', openMap: 'فتح الخريطة',
+    allTypes: 'كل أنواع العدادات', from: 'من', to: 'إلى', today: 'اليوم', clearDates: 'مسح التاريخ', allTeams: 'كل الفرق', allSup: 'كل المشرفين', allFeeders: 'كل المغذيات', supervisorW: 'المشرف', normalK: 'عادي', hasNote: 'فيه ملاحظة', clearAll: 'مسح الفلاتر', moreFilters: 'فلاتر أخرى', pickRecord: 'اختر سجلاً لترى تفاصيله.', details: 'التفاصيل', openMap: 'فتح الخريطة',
     title: 'تركيب العدادات الذكية', signIn: 'تسجيل الدخول', email: 'البريد الإلكتروني', password: 'كلمة المرور', signOut: 'خروج',
     badLogin: 'البريد أو كلمة المرور غير صحيحة.', noProfile: 'هذا الحساب بلا صلاحية بعد. راجع المسؤول.',
     newInst: 'تركيب جديد', myRecords: 'سجلاتي', records: 'السجلات', lists: 'القوائم',
@@ -104,7 +104,8 @@ let session = null, profile = null, tab = 'new', options = { team: [], feeder: [
 const NO_PHOTOS = { old: null, new: null, final: null, seal_bottom: null, seal_top: null, coupon: null };
 let gps = null, photos = { ...NO_PHOTOS }, formMsg = null, sending = false;
 let plans = { 1: 462500, 2: 231250, 3: 154000 }, enc = { on: false, plan: 0, place: '', got: false }, payRows = [], payFilter = { status: '', q: '', team: '', plan: '' }, paySel = null, payGone = null, payTab = 'live';
-let records = [], filter = { q: '', status: '', team: '', mtype: '', from: '', to: '' };
+const NO_FILTER = { q: '', status: '', team: '', mtype: '', from: '', to: '', by: '', feeder: '', kind: '', note: '' };
+let records = [], filter = { ...NO_FILTER };
 
 /* ---------- Boot ---------- */
 const app = $('#app');
@@ -481,15 +482,35 @@ async function profileNames(ids) {
 }
 /** The Iraq date of a record (YYYY-MM-DD), for the date filter. */
 const iraqDate = (iso) => new Date(new Date(iso).getTime() + 3 * 3600 * 1000).toISOString().slice(0, 10);
-function matching(withStatus = true) {
-  const q = filter.q.toLowerCase();
-  return records.filter((r) => (!withStatus || !filter.status || r.status === filter.status) && (!filter.team || r.team === filter.team) && (!filter.mtype || r.meter_type === filter.mtype) &&
-    (!filter.from || iraqDate(r.submitted_at) >= filter.from) && (!filter.to || iraqDate(r.submitted_at) <= filter.to) &&
-    (!q || [r.task_id, r.customer_account, r.customer_name, r.new_serial, r.old_serial, r.area, r.feeder, r.transformer, r.team, r.technician, r._by].some((x) => String(x || '').toLowerCase().includes(q))));
+/** The feeder is typed by hand, so one feeder has many spellings (01 - الشهيد, الشهيد ٠١, شهيد١). Its key: the name without ال, and the number. */
+function feederKey(v) {
+  const x = digits(v).replace(/[\u0640\u064B-\u0652]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/[یى]/g, 'ي').replace(/ک/g, 'ك').replace(/ة/g, 'ه').toLowerCase();
+  const no = x.match(/\d+/), name = x.replace(/[^\p{L}]+/gu, ' ').trim().split(' ').map((w) => w.replace(/^ال(?=..)/, '')).join(' ');
+  return { name, key: no ? `${name}|${Number(no[0])}` : name };
 }
-function filtered() { return matching(true); }
+/** Every record gets its feeder's key (_feeder); the list shows each feeder once, in its most used spelling. A name without a number joins the one numbered feeder of that name. */
+function groupFeeders(rows) {
+  const numbered = {}, groups = {};
+  const keys = rows.map((r) => feederKey(r.feeder)); keys.forEach((k) => { if (k.key !== k.name) (numbered[k.name] ||= new Set()).add(k.key); });
+  rows.forEach((r, i) => { const { name, key } = keys[i], same = numbered[name]; r._feeder = key === name && same && same.size === 1 ? [...same][0] : key;
+    if (!r._feeder) return; const g = (groups[r._feeder] ||= {}), w = String(r.feeder).trim(); g[w] = (g[w] || 0) + 1; });
+  return Object.entries(groups).map(([key, g]) => [key, Object.entries(g).sort((a, b) => b[1] - a[1])[0][0]]).sort((a, b) => a[1].localeCompare(b[1], 'ar'));
+}
+const FILTERS = {
+  status: (r) => !filter.status || r.status === filter.status, team: (r) => !filter.team || r.team === filter.team, mtype: (r) => !filter.mtype || r.meter_type === filter.mtype,
+  by: (r) => !filter.by || r.submitted_by === filter.by, feeder: (r) => !filter.feeder || r._feeder === filter.feeder,
+  kind: (r) => !filter.kind || (filter.kind === 'enc') === !!r.is_encroachment, note: (r) => !filter.note || !!String(r.notes || '').trim(),
+  dates: (r) => (!filter.from || iraqDate(r.submitted_at) >= filter.from) && (!filter.to || iraqDate(r.submitted_at) <= filter.to),
+  q: (r) => { const q = filter.q.toLowerCase(); return !q || [r.task_id, r.customer_account, r.customer_name, r.new_serial, r.old_serial, r.area, r.feeder, r.transformer, r.team, r.technician, r._by].some((x) => String(x || '').toLowerCase().includes(q)); },
+};
+/** The records that pass every filter, except the one named in skip (so its own buttons can show their numbers). */
+const matching = (skip) => records.filter((r) => Object.entries(FILTERS).every(([k, ok]) => k === skip || ok(r)));
 function drawRecords() {
-  const m = $('#main'); const list = filtered(); const base = matching(false);
+  const m = $('#main'), feeders = groupFeeders(records), supers = [...new Map(records.map((r) => [r.submitted_by, r._by]))].filter(([, n]) => n).sort((a, b) => a[1].localeCompare(b[1], 'ar'));
+  if (!feeders.some(([k]) => k === filter.feeder)) filter.feeder = ''; if (!supers.some(([k]) => k === filter.by)) filter.by = '';
+  const list = matching(), base = matching('status'), kinds = matching('kind'), noted = matching('note').filter((r) => String(r.notes || '').trim()).length;
+  const pick = (id, label, all, opts, on) => `<select id="${id}" aria-label="${label}"><option value="">${all}</option>${opts.map(([v, n]) => `<option value="${esc(v)}" ${on === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+  const tick = (k, v, label, n) => `<button class="fl ${filter[k] === v ? 'on' : ''}" data-fl="${k}" data-v="${v}" aria-pressed="${filter[k] === v}">${label}<b>${n}</b></button>`;
   const keepFocus = document.activeElement && document.activeElement.id === 'q';
   const teams = [...new Set(records.map((r) => r.team).filter(Boolean))].sort();
   const kp = [['', t('all'), 'list', 'c1'], ['pending', t('pending'), 'clock', 'c2'], ['approved', t('approved'), 'check', 'c5'], ['returned', t('returned'), 'undo', 'cr']];
@@ -499,10 +520,12 @@ function drawRecords() {
    <div class="tools"><input id="q" type="search" placeholder="${t('search')}" value="${esc(filter.q)}" aria-label="${t('search')}">
     <select id="tmf" aria-label="${t('team')}"><option value="">${t('allTeams')}</option>${teams.map((x) => `<option ${filter.team === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
     <select id="mtf" aria-label="${t('mtype')}"><option value="">${t('allTypes')}</option>${['single_phase', 'three_phase', 'ct'].map((v) => `<option value="${v}" ${filter.mtype === v ? 'selected' : ''}>${t(v)}</option>`).join('')}</select>
+    ${pick('byf', t('supervisorW'), t('allSup'), supers, filter.by)}${pick('fdf', t('feeder'), t('allFeeders'), feeders, filter.feeder)}
+    <span class="fls" role="group" aria-label="${t('moreFilters')}">${tick('kind', 'enc', t('encBadge'), kinds.filter((r) => r.is_encroachment).length)}${tick('kind', 'normal', t('normalK'), kinds.filter((r) => !r.is_encroachment).length)}${tick('note', '1', t('hasNote'), noted)}</span>
     <span class="dates"><label for="df">${t('from')}</label><input id="df" type="date" value="${filter.from}"><label for="dt">${t('to')}</label><input id="dt" type="date" value="${filter.to}">
-     <button class="ghost small" id="dtoday">${t('today')}</button>${filter.from || filter.to ? `<button class="ghost small" id="dclr" aria-label="${t('clearDates')}">${ic('x')}</button>` : ''}</span>
-    <button class="ghost" id="ex">${ic('dl')}${t('exportCsv')}</button><button class="ghost" id="exs">${ic('dl')}${t('exportSeals')}</button></div>
-   <p class="hint" style="margin:0 0 8px">${list.length} ${t('ofLabel')} ${records.length}</p>
+     <button class="ghost small" id="dtoday">${t('today')}</button>${filter.from || filter.to ? `<button class="ghost small" id="dclr" aria-label="${t('clearDates')}">${ic('x')}</button>` : ''}</span></div>
+   <div class="lrow"><p class="hint">${list.length} ${t('ofLabel')} ${records.length}</p>${Object.values(filter).some(Boolean) ? `<button class="ghost small" id="fclr">${ic('x')}${t('clearAll')}</button>` : ''}<span class="sp"></span>
+    <button class="ghost small" id="ex">${ic('dl')}${t('exportCsv')}</button><button class="ghost small" id="exs">${ic('dl')}${t('exportSeals')}</button></div>
    ${narrow() ? `<div>${list.map((r) => `<button class="rc ${r.status}" data-id="${r.id}"><span class="t"><b>${esc(r.task_id)}</b><span>${statusChip(r)}</span></span>
      <span class="s">${esc(r.new_serial)}</span><span class="m2">${esc(r.team)} · ${esc(r._by)} · <bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></span></button>`).join('')}</div>` : `<div class="scroll"><table class="tbl"><thead><tr><th>${t('taskId')}</th><th>${t('when')}</th><th>${t('team')}</th><th>${t('account')}</th><th>${t('newSerial')}</th><th>${t('area')}</th><th>${t('by')}</th><th>${t('status')}</th></tr></thead>
    <tbody>${list.map((r) => `<tr class="click ${selected === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td><bdi dir="ltr">${fmtDate(r.submitted_at)}</bdi></td><td>${esc(r.team)}</td><td>${eqNum(r.customer_account)}</td><td>${eqNum(r.new_serial)}</td><td>${esc(r.area)}</td><td>${esc(r._by)}</td><td>${statusChip(r)}</td></tr>`).join('')}</tbody></table></div>${SIDE_BAR}`}
@@ -513,6 +536,10 @@ function drawRecords() {
   if (keepFocus) { const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   $('#tmf').onchange = (e) => { filter.team = e.target.value; drawRecords(); };
   $('#mtf').onchange = (e) => { filter.mtype = e.target.value; drawRecords(); };
+  $('#byf').onchange = (e) => { filter.by = e.target.value; drawRecords(); };
+  $('#fdf').onchange = (e) => { filter.feeder = e.target.value; drawRecords(); };
+  m.querySelectorAll('[data-fl]').forEach((b) => (b.onclick = () => { const { fl, v } = b.dataset; filter[fl] = filter[fl] === v ? '' : v; drawRecords(); $(`[data-fl="${fl}"][data-v="${v}"]`).focus(); }));
+  if ($('#fclr')) $('#fclr').onclick = () => { filter = { ...NO_FILTER }; drawRecords(); };
   $('#df').onchange = (e) => { filter.from = e.target.value; drawRecords(); };
   $('#dt').onchange = (e) => { filter.to = e.target.value; drawRecords(); };
   $('#dtoday').onclick = () => { filter.from = filter.to = iraqDate(new Date().toISOString()); drawRecords(); };
