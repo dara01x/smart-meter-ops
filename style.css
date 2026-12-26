@@ -222,3 +222,13 @@ button.small{padding:6px 10px;font-size:13px;min-height:34px}
 .prog{display:block;height:6px;border-radius:6px;background:var(--line);margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok)}
 .tbl td.lt,.lt{color:var(--bad);font-weight:600}
 .chip+.chip{margin-inline-start:4px}
+
+/* Payments: customers / deleted, and the delete note */
+.ptabs{display:flex;gap:8px;margin-bottom:12px}
+.ptabs button{flex:1;max-width:220px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.ptabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.gone{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.gone .card{margin:0;display:flex;flex-direction:column;gap:8px}.gone .card p{margin:0}.gone .card .ghost{margin-top:auto}
+.gone .t{display:flex;justify-content:space-between;align-items:center;gap:8px}.gone .t .hint{margin:0;flex:none}
+.gone .why{background:var(--badbg);border-radius:10px;padding:9px 12px;font-size:13.5px;overflow-wrap:anywhere}.gone .why b{color:var(--bad)}
+.gq{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.gq .ghost{border-radius:999px}.gq .ghost.on{background:var(--navy);border-color:var(--navy);color:#fff}

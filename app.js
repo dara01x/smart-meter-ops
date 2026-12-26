@@ -39,7 +39,7 @@ const T = {
     payTab: 'Payments', paidW: 'Paid', leftW: 'Left', nextW: 'Next', owe: 'Still owes', late: 'Overdue', paidAll: 'Paid in full', received: 'Received', remain: 'Left to collect', allPlans: 'All plans', searchPay: 'Search by name, phone, meter or installation number...',
     colNo: 'Installation No.', colCust: 'Customer', colPhone: 'Phone', colMeter: 'Meter number', colPlan: 'Plan', colNext: 'Next due', instW: 'Instalments', instN: 'Instalment {i} of {n}', atInstall: 'Taken at installation', dueWord: 'Due',
     paidOn: 'Paid', lateD: '{n} days overdue', record: 'Record payment', recordT: 'Record instalment {i} of {n}', amountW: 'Amount', fixedAmt: 'The instalment amount is fixed', dateRecv: 'Date received', noteW: 'Note',
-    saveP: 'Save payment', cancelP: 'Cancel this payment', cancelWhy: 'Why is it cancelled?', cancelDo: 'Cancel payment', historyW: 'History', logPaid: 'Paid', logCancelled: 'Cancelled', installedOn: 'Installed on', photosW: 'Installation photos', callW: 'Call',
+    saveP: 'Save payment', cancelP: 'Cancel this payment', cancelWhy: 'Why is it cancelled?', goneTab: 'Deleted', custTab: 'Customers', goneDo: 'Delete from payments', goneT: 'Delete from payments?', gonePaid: '{a} was paid. It leaves the received total.', goneStay: 'The meter, its photos and its HEXING file stay.', goneWhy: 'Why delete it?', goneTwice: 'Entered twice', goneWrong: 'Wrong customer', goneOther: 'Other reason', goneHint: 'Example: entered twice, the right one is INS-0001', goneNeed: 'Write why it is deleted.', goneGo: 'Delete', goneDone: 'Deleted from payments', goneReason: 'Why:', goneBy: 'Deleted by', goneBack: 'Bring back to payments', goneBackDone: 'Back in payments', goneEmpty: 'No deleted customers.', cancelDo: 'Cancel payment', historyW: 'History', logPaid: 'Paid', logCancelled: 'Cancelled', installedOn: 'Installed on', photosW: 'Installation photos', callW: 'Call',
     plansT: 'Encroachment payment plans', plansHint: 'Amount of each instalment (IQD). Changing it affects new customers only.', onePlan: 'In full', twoPlan: '2 instalments', threePlan: '3 instalments', failedPay: 'Could not save. Check the details and try again.',
     createAccount: 'Create account', haveAccount: 'I already have an account', noAccount: 'New here? Create an account', fullName: 'Full name', teamCode: 'Team code',
     signUp: 'Create account', wrongCode: 'Wrong team code, or details already used. Check and try again.', emailUsed: 'This email already has an account. Sign in instead.',
@@ -77,7 +77,7 @@ const T = {
     payTab: 'الدفعات', paidW: 'مدفوع', leftW: 'متبقٍ', nextW: 'القادمة', owe: 'عليه أقساط', late: 'متأخر', paidAll: 'مسدد بالكامل', received: 'المستلم', remain: 'المتبقي', allPlans: 'كل طرق الدفع', searchPay: 'بحث بالاسم أو الهاتف أو رقم العداد أو رقم التركيب...',
     colNo: 'رقم التركيب', colCust: 'المشترك', colPhone: 'الهاتف', colMeter: 'رقم العداد', colPlan: 'الطريقة', colNext: 'القادمة', instW: 'الدفعات', instN: 'الدفعة {i} من {n}', atInstall: 'استُلمت عند التركيب', dueWord: 'تستحق',
     paidOn: 'دُفعت', lateD: 'متأخر {n} يوماً', record: 'تسجيل دفعة', recordT: 'تسجيل الدفعة {i} من {n}', amountW: 'المبلغ', fixedAmt: 'مبلغ الدفعة ثابت', dateRecv: 'تاريخ الاستلام', noteW: 'ملاحظة',
-    saveP: 'حفظ الدفعة', cancelP: 'إلغاء هذه الدفعة', cancelWhy: 'لماذا تُلغى؟', cancelDo: 'إلغاء الدفعة', historyW: 'السجل', logPaid: 'دفعة', logCancelled: 'إلغاء', installedOn: 'تاريخ التركيب', photosW: 'صور التركيب', callW: 'اتصال',
+    saveP: 'حفظ الدفعة', cancelP: 'إلغاء هذه الدفعة', cancelWhy: 'لماذا تُلغى؟', goneTab: 'المحذوفة', custTab: 'الزبائن', goneDo: 'حذف الزبون من الدفعات', goneT: 'حذف من الدفعات؟', gonePaid: 'دُفع {a}. سيخرج من مجموع المستلم.', goneStay: 'العداد وصوره وملف HEXING تبقى كما هي.', goneWhy: 'لماذا تحذفه؟', goneTwice: 'أُدخل مرتين', goneWrong: 'زبون خطأ', goneOther: 'سبب آخر', goneHint: 'مثال: أُدخل مرتين، والصحيح هو INS-0001', goneNeed: 'اكتب سبب الحذف.', goneGo: 'حذف', goneDone: 'حُذف من الدفعات', goneReason: 'السبب:', goneBy: 'حذفه', goneBack: 'إرجاع إلى الدفعات', goneBackDone: 'رجع إلى الدفعات', goneEmpty: 'لا يوجد زبائن محذوفون.', cancelDo: 'إلغاء الدفعة', historyW: 'السجل', logPaid: 'دفعة', logCancelled: 'إلغاء', installedOn: 'تاريخ التركيب', photosW: 'صور التركيب', callW: 'اتصال',
     plansT: 'خطط دفع التجاوزات', plansHint: 'مبلغ كل دفعة (د.ع). التغيير يخص المشتركين الجدد فقط.', onePlan: 'كامل', twoPlan: 'دفعتان', threePlan: '3 دفعات', failedPay: 'تعذر الحفظ. تحقق من البيانات وحاول مرة أخرى.',
     createAccount: 'إنشاء حساب', haveAccount: 'لدي حساب بالفعل', noAccount: 'جديد هنا؟ أنشئ حساباً', fullName: 'الاسم الكامل', teamCode: 'رمز الفريق',
     signUp: 'إنشاء حساب', wrongCode: 'رمز الفريق خاطئ أو البيانات مستخدمة. تحقق وحاول مرة أخرى.', emailUsed: 'هذا البريد لديه حساب بالفعل. سجّل الدخول.',
@@ -103,7 +103,7 @@ function applyLang() { document.documentElement.lang = lang; document.body.dir =
 let session = null, profile = null, tab = 'new', options = { team: [], feeder: [], transformer: [] };
 const NO_PHOTOS = { old: null, new: null, final: null, seal_bottom: null, seal_top: null, coupon: null };
 let gps = null, photos = { ...NO_PHOTOS }, formMsg = null, sending = false;
-let plans = { 1: 462500, 2: 231250, 3: 154000 }, enc = { on: false, plan: 0, got: false }, payRows = [], payFilter = { status: '', q: '', team: '', plan: '' }, paySel = null;
+let plans = { 1: 462500, 2: 231250, 3: 154000 }, enc = { on: false, plan: 0, got: false }, payRows = [], payFilter = { status: '', q: '', team: '', plan: '' }, paySel = null, payGone = null, payTab = 'live';
 let records = [], filter = { q: '', status: '', team: '', mtype: '', from: '', to: '' };
 
 /* ---------- Boot ---------- */
@@ -765,19 +765,69 @@ const payChip = (r) => `<span class="chip ${r.pay_status}">${r.pay_status === 'l
 async function renderPay() {
   const m = $('#main'); m.className = 'wide'; m.innerHTML = `<p class="hint">${t('loading')}</p>`;
   const rows = [];
+  // The deleted customers load beside the list; if they fail, the list still opens.
+  const goneP = Promise.resolve(sb.rpc('encroachment_removed')).then(({ data, error }) => (error ? null : data)).catch(() => null);
   for (let from = 0; ; from += 1000) {
     const { data, error } = await sb.from('encroachment_accounts').select('*').order('submitted_at', { ascending: false }).range(from, from + 999);
     if (error) { m.innerHTML = `<div class="msg bad">${ic('alert')}<span>${t('failed')}</span></div>`; return; }
     rows.push(...data); if (data.length < 1000) break;
   }
-  payRows = rows; drawPay();
+  payGone = await goneP; payRows = rows; drawPay();
 }
 function payList() {
   const w = (payFilter.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
   return payRows.filter((r) => (!payFilter.team || r.team === payFilter.team) && (!payFilter.plan || String(r.payment_plan) === payFilter.plan)
     && (!w.length || w.every((x) => `${r.customer_name} ${r.customer_phone} ${r.new_serial} ${r.task_id}`.toLowerCase().includes(x))));
 }
+const payTabs = () => `<div class="ptabs" role="tablist">${[['live', 'custTab', payRows.length], ['gone', 'goneTab', payGone ? payGone.length : '']].map(([k, l, n]) => `<button role="tab" aria-selected="${payTab === k}" data-pt="${k}" class="${payTab === k ? 'on' : ''}">${t(l)} ${n}</button>`).join('')}</div>`;
+const wirePayTabs = (m) => m.querySelectorAll('[data-pt]').forEach((b) => (b.onclick = () => { payTab = b.dataset.pt; drawPay(); }));
+/** The customers deleted from Payments: the note, who and when; each can be brought back. */
+function drawGone() {
+  const m = $('#main');
+  m.innerHTML = payTabs() + (!payGone ? `<div class="msg bad">${ic('alert')}<span>${t('failed')}</span></div>` : !payGone.length ? `<p class="hint">${t('goneEmpty')}</p>`
+    : `<div class="gone">${payGone.map((r) => `<div class="card"><div class="t"><b>${esc(r.customer_name)}</b><span class="hint">${esc(r.task_id)}</span></div>
+      <p class="hint">${t('colMeter')} <bdi dir="ltr">${esc(r.new_serial)}</bdi> · ${t('paidW')} ${money(r.paid)}</p>
+      <p class="why"><b>${t('goneReason')}</b> <bdi>${esc(r.reason)}</bdi></p>
+      <p class="hint">${t('goneBy')} <bdi>${esc(r.removed_by_name || '—')}</bdi> · <bdi dir="ltr">${fmtDate(r.removed_at)}</bdi></p>
+      <button class="ghost" data-back="${r.id}">${ic('undo')}${t('goneBack')}</button></div>`).join('')}</div>`);
+  wirePayTabs(m);
+  m.querySelectorAll('[data-back]').forEach((b) => (b.onclick = async () => {
+    b.disabled = true;
+    const { error } = await sb.rpc('restore_encroachment', { p_id: b.dataset.back });
+    toast(t(error ? 'failedPay' : 'goneBackDone')); await renderPay();
+  }));
+}
+/** Delete a customer from Payments with a note. The meter, its photos and its HEXING file stay. */
+function goneDialog(r, after) {
+  const el = document.createElement('div'); el.className = 'modal';
+  const quick = [t('goneTwice'), t('goneWrong')];
+  el.innerHTML = `<div class="box pad"><h3>${t('goneT')}</h3><p class="hint" style="margin:0 0 8px">${esc(r.customer_name)} · ${esc(r.task_id)}</p>
+   ${r.paid > 0 ? `<div class="msg warn">${ic('alert')}<span>${t('gonePaid').replace('{a}', money(r.paid))}</span></div>` : ''}
+   <p class="hint" style="margin:0 0 10px">${t('goneStay')}</p>
+   <label for="gw">${t('goneWhy')} <span class="req">*</span></label>
+   <div class="gq">${[...quick, t('goneOther')].map((x, i) => `<button type="button" class="ghost" data-q="${i}">${x}</button>`).join('')}</div>
+   <textarea id="gw" rows="3" maxlength="500" placeholder="${t('goneHint')}"></textarea><p class="err" id="ge"></p>
+   <div class="tools" style="margin:12px 0 0"><button class="primary" style="flex:1;background:var(--bad)" id="gs">${ic('trash')}${t('goneGo')}</button><button class="ghost" id="gc">${t('cancel')}</button></div></div>`;
+  document.body.appendChild(el);
+  const close = () => el.remove(), w = $('#gw', el);
+  $('#gc', el).onclick = close;
+  el.querySelectorAll('[data-q]').forEach((b) => (b.onclick = () => {
+    if (!w.value.trim() || quick.includes(w.value.trim())) w.value = quick[b.dataset.q] || '';
+    el.querySelectorAll('[data-q]').forEach((x) => x.classList.toggle('on', x === b)); $('#ge', el).textContent = '';
+    if (b.dataset.q === '2') w.focus();
+  }));
+  $('#gs', el).onclick = async () => {
+    const why = w.value.replace(/\s+/g, ' ').trim();
+    if (why.length < 3) { $('#ge', el).textContent = t('goneNeed'); return; }
+    $('#gs', el).disabled = true;
+    const { error } = await sb.rpc('remove_encroachment', { p_id: r.id, p_reason: why });
+    $('#gs', el).disabled = false;
+    if (error) { $('#ge', el).textContent = t('failedPay'); return; }
+    close(); toast(t('goneDone')); paySel = null; await after();
+  };
+}
 function drawPay() {
+  if (payTab === 'gone') { drawGone(); return; }
   const m = $('#main'); const base = payList();
   const list = base.filter((r) => !payFilter.status || (payFilter.status === 'owe' ? r.pay_status !== 'paid' : r.pay_status === payFilter.status))
     .sort((a, b) => PAY_ORDER[a.pay_status] - PAY_ORDER[b.pay_status] || String(a.next_due || '9').localeCompare(String(b.next_due || '9')));
@@ -787,7 +837,7 @@ function drawPay() {
   const teams = [...new Set(payRows.map((r) => r.team).filter(Boolean))].sort();
   const keepFocus = document.activeElement && document.activeElement.id === 'pq';
   const tel = (r) => telOrNone(r.customer_phone);
-  m.innerHTML = `<div class="rev"><div>
+  m.innerHTML = `${payTabs()}<div class="rev"><div>
    <div class="kp">${kp.map(([s, l, i, c]) => `<button data-st="${s}" class="${payFilter.status === s ? 'on' : ''}"><span class="ti ${c}" ${c === 'cr' ? 'style="background:var(--badbg);color:var(--bad)"' : ''}>${ic(i)}</span><span><b>${cnt[s]}</b><span>${l}</span></span></button>`).join('')}</div>
    <div class="money"><div class="g"><span>${t('received')}</span><b>${money(got)}</b></div><div><span>${t('remain')}</span><b>${money(left)}</b></div></div>
    <div class="tools"><input id="pq" type="search" placeholder="${t('searchPay')}" value="${esc(payFilter.q)}" aria-label="${t('searchPay')}">
@@ -802,6 +852,7 @@ function drawPay() {
      <tbody>${list.map((r) => `<tr class="click ${paySel === r.id ? 'sel' : ''}" data-id="${r.id}" tabindex="0"><td><b>${esc(r.task_id)}</b></td><td>${esc(r.customer_name)}</td><td>${r.customer_phone ? eqNum(r.customer_phone) : `<span class="chip pending">${t('noPhone')}</span>`}</td><td>${eqNum(r.new_serial)}</td><td>${t('p' + r.payment_plan)}</td><td>${r.left_to_pay ? eqNum(Number(r.left_to_pay).toLocaleString('en-US')) : '—'}</td><td class="${r.pay_status === 'late' ? 'lt' : ''}">${r.next_due ? `<bdi dir="ltr">${dmy(r.next_due)}</bdi>` : '—'}</td><td>${payChip(r)}</td></tr>`).join('')}</tbody></table></div>`}
    ${list.length ? '' : `<p class="hint">${t('empty')}</p>`}
   </div><aside class="rp" id="rp"></aside></div>`;
+  wirePayTabs(m);
   $('#pq').oninput = (e) => { payFilter.q = e.target.value; drawPay(); };
   if (keepFocus) { const q = $('#pq'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   $('#ptm').onchange = (e) => { payFilter.team = e.target.value; drawPay(); };
@@ -849,11 +900,12 @@ async function renderPayDetail(box, r, close) {
     <span class="lab">${t('instW')} · ${t('p' + r.payment_plan)}</span>${rows}
     ${logs.length ? `<span class="lab">${t('historyW')}</span>${logs.map((l) => `<p class="hint" style="margin:0 0 4px"><bdi dir="ltr">${fmtDate(l.at)}</bdi> · ${t(l.action === 'paid' ? 'logPaid' : 'logCancelled')} ${money(l.amount)}${l.note ? ` · ${l.note === 'At installation' ? t('atInstall') : l.note === 'Added later by the reviewer' ? t('addedLater') : esc(l.note)}` : ''}</p>`).join('')}` : ''}
     ${photoKeys.length ? `<span class="lab">${t('photosW')}</span><div class="photos">${photoKeys.map(([k, l]) => { const u = urlOf(inst[k]); return u ? `<figure><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${t(l)}"></a><figcaption>${t(l)}</figcaption></figure>` : ''; }).join('')}</div>` : ''}</div>
-   <div class="df">${next ? `<button class="primary" id="rec">${ic('cash')}${t('record')} · ${money(next.amount)}</button>` : ''}${lastPaid ? `<button class="ghost bad" id="cnl">${ic('undo')}${t('cancelP')}</button>` : ''}</div>`;
+   <div class="df">${next ? `<button class="primary" id="rec">${ic('cash')}${t('record')} · ${money(next.amount)}</button>` : ''}${lastPaid ? `<button class="ghost" id="cnl">${ic('undo')}${t('cancelP')}</button>` : ''}<button class="ghost bad" id="gone">${ic('trash')}${t('goneDo')}</button></div>`;
   if (close) $('#cl', box).onclick = close;
   const after = async () => { if (close) close(); await renderPay(); if (!close) { const x = payRows.find((q) => q.id === r.id); if (x) renderPayDetail($('#rp'), x, null); } };
   if (next) $('#rec', box).onclick = () => payDialog('rec', next, r, after);
   $('#eph', box).onclick = () => phoneDialog(r, after);
+  $('#gone', box).onclick = () => goneDialog(r, after);
   if (lastPaid) $('#cnl', box).onclick = () => payDialog('cancel', lastPaid, r, after);
 }
 const telOrNone = (ph) => ph ? `<a class="tel" href="tel:${esc(ph)}">${ic('phone')}<bdi dir="ltr">${esc(ph)}</bdi></a>` : `<span class="chip pending">${t('noPhone')}</span>`;
